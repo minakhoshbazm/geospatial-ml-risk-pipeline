@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyCharm / IntelliJ
+.idea/
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Temp folders and logs
+tmp/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Agent directories
+.agents/
+
+# Exclude output folder with CVs/cover letters
+output/
+
+# Confidential data and manuscript directories
+data/
+manuscript/
+generate_academic_report.py
+results/HPAI_ICDM_academic_report.pdf
+
+
+
+

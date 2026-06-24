@@ -1,0 +1,17 @@
+model,risk_tier,risk_fraction,n_flagged,positives_found,total_positives,recall_at_risk_tier,precision_at_risk_tier,mean_predicted_risk
+Set 1 Static Baseline,Top 1% predicted risk,0.01,3,3,53,0.05660377358490566,1.0,0.9986634
+Set 1 Static Baseline,Top 5% predicted risk,0.05,11,11,53,0.20754716981132076,1.0,0.997658
+Set 1 Static Baseline,Top 10% predicted risk,0.1,22,22,53,0.41509433962264153,1.0,0.99520737
+Set 1 Static Baseline,Top 20% predicted risk,0.2,43,40,53,0.7547169811320755,0.9302325581395349,0.9553896
+Set 2 Static + Weather,Top 1% predicted risk,0.01,3,3,53,0.05660377358490566,1.0,0.996582
+Set 2 Static + Weather,Top 5% predicted risk,0.05,11,11,53,0.20754716981132076,1.0,0.99602604
+Set 2 Static + Weather,Top 10% predicted risk,0.1,22,22,53,0.41509433962264153,1.0,0.99107474
+Set 2 Static + Weather,Top 20% predicted risk,0.2,43,39,53,0.7358490566037735,0.9069767441860465,0.95417094
+Set 3 Static + Weather + Dynamic Satellite,Top 1% predicted risk,0.01,3,3,53,0.05660377358490566,1.0,0.9997523
+Set 3 Static + Weather + Dynamic Satellite,Top 5% predicted risk,0.05,11,11,53,0.20754716981132076,1.0,0.9996517
+Set 3 Static + Weather + Dynamic Satellite,Top 10% predicted risk,0.1,22,22,53,0.41509433962264153,1.0,0.99889237
+Set 3 Static + Weather + Dynamic Satellite,Top 20% predicted risk,0.2,43,42,53,0.7924528301886793,0.9767441860465116,0.9865975
+Set 4 Full Dynamic Model,Top 1% predicted risk,0.01,3,3,53,0.05660377358490566,1.0,0.9992454
+Set 4 Full Dynamic Model,Top 5% predicted risk,0.05,11,11,53,0.20754716981132076,1.0,0.9988428
+Set 4 Full Dynamic Model,Top 10% predicted risk,0.1,22,22,53,0.41509433962264153,1.0,0.99739766
+Set 4 Full Dynamic Model,Top 20% predicted risk,0.2,43,43,53,0.8113207547169812,1.0,0.97715265

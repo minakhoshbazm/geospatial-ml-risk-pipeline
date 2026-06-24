@@ -1,0 +1,144 @@
+model,feature,selected_final_temporal
+Set 1 Static Baseline,built_14d_r10,True
+Set 1 Static Baseline,built_14d_r25,True
+Set 1 Static Baseline,built_14d_r50,True
+Set 1 Static Baseline,built_30d_r50,True
+Set 1 Static Baseline,built_90d_r25,True
+Set 1 Static Baseline,seasonal_frac_rkm,True
+Set 1 Static Baseline,permanent_frac_rkm,True
+Set 1 Static Baseline,log10_ch_10km,True
+Set 1 Static Baseline,log10_dk_10km,True
+Set 1 Static Baseline,phi_index_10km,True
+Set 1 Static Baseline,dist_highway_km,True
+Set 1 Static Baseline,road_dens_10km,True
+Set 1 Static Baseline,road_dens_30km,True
+Set 1 Static Baseline,dist_seasonal_km,True
+Set 1 Static Baseline,dist_permanent_km,True
+Set 2 Static + Weather,temp_mean_c_7d,True
+Set 2 Static + Weather,precip_mm_7d,True
+Set 2 Static + Weather,wind_spd_ms_7d,True
+Set 2 Static + Weather,wind_dir_deg_7d,True
+Set 2 Static + Weather,precip_mm_14d,True
+Set 2 Static + Weather,wind_spd_ms_14d,True
+Set 2 Static + Weather,wind_dir_deg_14d,True
+Set 2 Static + Weather,precip_mm_30d,True
+Set 2 Static + Weather,wind_spd_ms_30d,True
+Set 2 Static + Weather,wind_dir_deg_30d,True
+Set 2 Static + Weather,temp_mean_c_90d,True
+Set 2 Static + Weather,precip_mm_90d,True
+Set 2 Static + Weather,wind_spd_ms_90d,True
+Set 2 Static + Weather,wind_dir_deg_90d,True
+Set 2 Static + Weather,built_14d_r10,True
+Set 2 Static + Weather,built_14d_r25,True
+Set 2 Static + Weather,built_14d_r50,True
+Set 2 Static + Weather,built_30d_r50,True
+Set 2 Static + Weather,built_90d_r25,True
+Set 2 Static + Weather,seasonal_frac_rkm,True
+Set 2 Static + Weather,permanent_frac_rkm,True
+Set 2 Static + Weather,log10_ch_10km,True
+Set 2 Static + Weather,log10_dk_10km,True
+Set 2 Static + Weather,phi_index_10km,True
+Set 2 Static + Weather,dist_highway_km,True
+Set 2 Static + Weather,road_dens_10km,True
+Set 2 Static + Weather,road_dens_30km,True
+Set 2 Static + Weather,dist_seasonal_km,True
+Set 2 Static + Weather,dist_permanent_km,True
+Set 3 Static + Weather + Dynamic Satellite,temp_mean_c_7d,True
+Set 3 Static + Weather + Dynamic Satellite,precip_mm_7d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_spd_ms_7d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_dir_deg_7d,True
+Set 3 Static + Weather + Dynamic Satellite,precip_mm_14d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_spd_ms_14d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_dir_deg_14d,True
+Set 3 Static + Weather + Dynamic Satellite,precip_mm_30d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_spd_ms_30d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_dir_deg_30d,True
+Set 3 Static + Weather + Dynamic Satellite,temp_mean_c_90d,True
+Set 3 Static + Weather + Dynamic Satellite,precip_mm_90d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_spd_ms_90d,True
+Set 3 Static + Weather + Dynamic Satellite,wind_dir_deg_90d,True
+Set 3 Static + Weather + Dynamic Satellite,built_14d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,built_14d_r25,True
+Set 3 Static + Weather + Dynamic Satellite,built_14d_r50,True
+Set 3 Static + Weather + Dynamic Satellite,built_30d_r50,True
+Set 3 Static + Weather + Dynamic Satellite,built_90d_r25,True
+Set 3 Static + Weather + Dynamic Satellite,crops_14d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,flooded_vegetation_14d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,flooded_vegetation_14d_r50,True
+Set 3 Static + Weather + Dynamic Satellite,flooded_vegetation_30d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,flooded_vegetation_90d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,flooded_vegetation_90d_r25,True
+Set 3 Static + Weather + Dynamic Satellite,snow_and_ice_30d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,snow_and_ice_90d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,water_14d_r10,True
+Set 3 Static + Weather + Dynamic Satellite,water_14d_r25,True
+Set 3 Static + Weather + Dynamic Satellite,water_14d_r50,True
+Set 3 Static + Weather + Dynamic Satellite,water_30d_r50,True
+Set 3 Static + Weather + Dynamic Satellite,seasonal_frac_rkm,True
+Set 3 Static + Weather + Dynamic Satellite,permanent_frac_rkm,True
+Set 3 Static + Weather + Dynamic Satellite,log10_ch_10km,True
+Set 3 Static + Weather + Dynamic Satellite,log10_dk_10km,True
+Set 3 Static + Weather + Dynamic Satellite,phi_index_10km,True
+Set 3 Static + Weather + Dynamic Satellite,dist_highway_km,True
+Set 3 Static + Weather + Dynamic Satellite,road_dens_10km,True
+Set 3 Static + Weather + Dynamic Satellite,road_dens_30km,True
+Set 3 Static + Weather + Dynamic Satellite,dist_seasonal_km,True
+Set 3 Static + Weather + Dynamic Satellite,dist_permanent_km,True
+Set 3 Static + Weather + Dynamic Satellite,NDVI_14d_r10,True
+Set 4 Full Dynamic Model,log_wb_10km_lag0,True
+Set 4 Full Dynamic Model,log_wb_10km_lag1,True
+Set 4 Full Dynamic Model,log_wb_10km_lag2,True
+Set 4 Full Dynamic Model,log_wb_10km_lag3,True
+Set 4 Full Dynamic Model,log_wb_10km_lag4,True
+Set 4 Full Dynamic Model,log_wb_25km_lag0,True
+Set 4 Full Dynamic Model,log_wb_25km_lag1,True
+Set 4 Full Dynamic Model,log_wb_25km_lag2,True
+Set 4 Full Dynamic Model,log_wb_25km_lag3,True
+Set 4 Full Dynamic Model,log_wb_25km_lag4,True
+Set 4 Full Dynamic Model,log_wb_50km_lag0,True
+Set 4 Full Dynamic Model,log_wb_50km_lag3,True
+Set 4 Full Dynamic Model,log_wb_50km_lag4,True
+Set 4 Full Dynamic Model,temp_mean_c_7d,True
+Set 4 Full Dynamic Model,precip_mm_7d,True
+Set 4 Full Dynamic Model,wind_spd_ms_7d,True
+Set 4 Full Dynamic Model,wind_dir_deg_7d,True
+Set 4 Full Dynamic Model,precip_mm_14d,True
+Set 4 Full Dynamic Model,wind_spd_ms_14d,True
+Set 4 Full Dynamic Model,wind_dir_deg_14d,True
+Set 4 Full Dynamic Model,precip_mm_30d,True
+Set 4 Full Dynamic Model,wind_spd_ms_30d,True
+Set 4 Full Dynamic Model,wind_dir_deg_30d,True
+Set 4 Full Dynamic Model,temp_mean_c_90d,True
+Set 4 Full Dynamic Model,precip_mm_90d,True
+Set 4 Full Dynamic Model,wind_spd_ms_90d,True
+Set 4 Full Dynamic Model,wind_dir_deg_90d,True
+Set 4 Full Dynamic Model,log_dist_7d,True
+Set 4 Full Dynamic Model,log_dist_14d,True
+Set 4 Full Dynamic Model,built_14d_r10,True
+Set 4 Full Dynamic Model,built_14d_r25,True
+Set 4 Full Dynamic Model,built_14d_r50,True
+Set 4 Full Dynamic Model,built_30d_r50,True
+Set 4 Full Dynamic Model,built_90d_r25,True
+Set 4 Full Dynamic Model,crops_14d_r10,True
+Set 4 Full Dynamic Model,flooded_vegetation_14d_r10,True
+Set 4 Full Dynamic Model,flooded_vegetation_14d_r50,True
+Set 4 Full Dynamic Model,flooded_vegetation_30d_r10,True
+Set 4 Full Dynamic Model,flooded_vegetation_90d_r10,True
+Set 4 Full Dynamic Model,flooded_vegetation_90d_r25,True
+Set 4 Full Dynamic Model,snow_and_ice_30d_r10,True
+Set 4 Full Dynamic Model,snow_and_ice_90d_r10,True
+Set 4 Full Dynamic Model,water_14d_r10,True
+Set 4 Full Dynamic Model,water_14d_r25,True
+Set 4 Full Dynamic Model,water_14d_r50,True
+Set 4 Full Dynamic Model,water_30d_r50,True
+Set 4 Full Dynamic Model,seasonal_frac_rkm,True
+Set 4 Full Dynamic Model,permanent_frac_rkm,True
+Set 4 Full Dynamic Model,log10_ch_10km,True
+Set 4 Full Dynamic Model,log10_dk_10km,True
+Set 4 Full Dynamic Model,phi_index_10km,True
+Set 4 Full Dynamic Model,dist_highway_km,True
+Set 4 Full Dynamic Model,road_dens_10km,True
+Set 4 Full Dynamic Model,road_dens_30km,True
+Set 4 Full Dynamic Model,dist_seasonal_km,True
+Set 4 Full Dynamic Model,dist_permanent_km,True
+Set 4 Full Dynamic Model,NDVI_14d_r10,True

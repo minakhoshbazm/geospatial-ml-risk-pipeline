@@ -1,0 +1,98 @@
+feature,importance_mean,importance_std,feature_group,scoring
+NDVI_14d_r10,0.2988664762302262,0.055335691267500216,NDVI dynamics,average_precision
+snow_and_ice_30d_r10,0.015974461439001518,0.005169028667327222,Dynamic satellite land-cover,average_precision
+dist_highway_km,0.006800367669267948,0.00515748947318472,Road accessibility,average_precision
+built_90d_r25,0.006711187453897094,0.001945835538807968,Built infrastructure,average_precision
+log10_dk_10km,0.006396548754994002,0.005736879565981077,Static poultry density/diversity,average_precision
+crops_14d_r10,0.005222575565514864,0.002390812469991431,Dynamic satellite land-cover,average_precision
+log_dist_14d,0.004306784162632438,0.0028403839760207383,Recent outbreak distance,average_precision
+built_14d_r10,0.0035326808062854376,0.0014387491159421107,Built infrastructure,average_precision
+log10_ch_10km,0.0030528320582203115,0.002755115542498141,Static poultry density/diversity,average_precision
+flooded_vegetation_90d_r25,0.002735439530120809,0.0014313910189888586,Dynamic satellite land-cover,average_precision
+water_14d_r10,0.0008415543356318222,0.0005621796153613633,Dynamic satellite land-cover,average_precision
+snow_and_ice_90d_r10,0.0007861057652555958,0.000735194606263373,Dynamic satellite land-cover,average_precision
+phi_index_10km,0.0007783170255537541,0.002050685060945893,Static poultry density/diversity,average_precision
+flooded_vegetation_14d_r50,0.0006903130850115735,0.00038852750589492106,Dynamic satellite land-cover,average_precision
+built_30d_r50,0.0006439165867589524,0.0006218408575551999,Built infrastructure,average_precision
+flooded_vegetation_14d_r10,0.0005526595990963834,0.00047325782437441827,Dynamic satellite land-cover,average_precision
+road_dens_10km,0.0005344677215038729,0.0009190263362713967,Road accessibility,average_precision
+permanent_frac_rkm,0.0005212341157175837,0.0004573266407692083,Static water/wetland proximity,average_precision
+seasonal_frac_rkm,0.0005145817490760374,0.0014895344224117309,Static water/wetland proximity,average_precision
+dist_permanent_km,0.00032552652787491975,0.0006811882213683424,Static water/wetland proximity,average_precision
+wind_dir_deg_7d,0.00030227819007184743,0.00019439068415577157,Weather windows,average_precision
+precip_mm_14d,0.0002743260900077038,0.00039482179909998096,Weather windows,average_precision
+temp_mean_c_90d,0.0002545066932423845,0.00025150408037992493,Weather windows,average_precision
+log_wb_50km_lag3,0.00025061047319676624,0.0002348446139616432,Wild bird abundance lags,average_precision
+wind_dir_deg_90d,0.000247919014306297,0.0002065116925053373,Weather windows,average_precision
+wind_dir_deg_30d,0.00024141162788016146,0.00012441146095379407,Weather windows,average_precision
+water_14d_r25,0.00023071726231203016,0.00068452474255489,Dynamic satellite land-cover,average_precision
+log_wb_50km_lag4,6.377721041348484e-05,0.00011381451894136657,Wild bird abundance lags,average_precision
+flooded_vegetation_90d_r10,7.461767628447191e-07,0.0012149235219378177,Dynamic satellite land-cover,average_precision
+log_wb_50km_lag2,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_50km_lag1,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_10km_lag1,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_10km_lag0,0.0,0.0,Wild bird abundance lags,average_precision
+NDVI_30d_r50,0.0,0.0,NDVI dynamics,average_precision
+NDVI_90d_r10,0.0,0.0,NDVI dynamics,average_precision
+water_90d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+snow_and_ice_30d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_90d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+flooded_vegetation_14d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+flooded_vegetation_30d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+snow_and_ice_30d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_90d_r10,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_90d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+built_90d_r50,0.0,0.0,Built infrastructure,average_precision
+water_30d_r10,0.0,0.0,Dynamic satellite land-cover,average_precision
+snow_and_ice_90d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+temp_mean_c_30d,0.0,0.0,Weather windows,average_precision
+log_wb_50km_lag0,0.0,0.0,Wild bird abundance lags,average_precision
+temp_mean_c_14d,0.0,0.0,Weather windows,average_precision
+log_wb_25km_lag0,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_10km_lag4,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_25km_lag4,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_25km_lag2,0.0,0.0,Wild bird abundance lags,average_precision
+log_wb_10km_lag2,0.0,0.0,Wild bird abundance lags,average_precision
+crops_14d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_30d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_30d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+flooded_vegetation_90d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+flooded_vegetation_30d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_14d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+crops_30d_r10,0.0,0.0,Dynamic satellite land-cover,average_precision
+built_30d_r25,0.0,0.0,Built infrastructure,average_precision
+built_90d_r10,0.0,0.0,Built infrastructure,average_precision
+built_30d_r10,0.0,0.0,Built infrastructure,average_precision
+log_dist_30d,0.0,0.0,Recent outbreak distance,average_precision
+NDVI_90d_r25,0.0,0.0,NDVI dynamics,average_precision
+NDVI_90d_r50,0.0,0.0,NDVI dynamics,average_precision
+NDVI_30d_r10,0.0,0.0,NDVI dynamics,average_precision
+water_90d_r10,0.0,0.0,Dynamic satellite land-cover,average_precision
+log10_ch_25km,0.0,0.0,Static poultry density/diversity,average_precision
+log10_dk_25km,0.0,0.0,Static poultry density/diversity,average_precision
+NDVI_14d_r50,0.0,0.0,NDVI dynamics,average_precision
+NDVI_14d_r25,0.0,0.0,NDVI dynamics,average_precision
+NDVI_30d_r25,0.0,0.0,NDVI dynamics,average_precision
+water_90d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+water_30d_r25,0.0,0.0,Dynamic satellite land-cover,average_precision
+snow_and_ice_90d_r50,0.0,0.0,Dynamic satellite land-cover,average_precision
+log_wb_10km_lag3,-5.543119070463565e-05,0.0001108623814092713,Wild bird abundance lags,average_precision
+log_wb_25km_lag3,-6.352836541514417e-05,0.00012705673083028833,Wild bird abundance lags,average_precision
+log_wb_25km_lag1,-6.972309968980017e-05,0.00013944619937960033,Wild bird abundance lags,average_precision
+temp_mean_c_7d,-8.483817861579813e-05,0.00020104622493191866,Weather windows,average_precision
+precip_mm_7d,-0.00015509827613213734,0.00030078071813408795,Weather windows,average_precision
+water_30d_r50,-0.00016263447277642396,0.0002758872382442744,Dynamic satellite land-cover,average_precision
+log_dist_7d,-0.0002483499977162351,0.0007017499081061767,Recent outbreak distance,average_precision
+wind_spd_ms_90d,-0.0002491357419781348,0.0005458057429731963,Weather windows,average_precision
+built_14d_r50,-0.00027523082605585003,0.0002559818671340138,Built infrastructure,average_precision
+road_dens_30km,-0.00030060667458218224,0.001141287821395868,Road accessibility,average_precision
+flooded_vegetation_30d_r10,-0.0004272528070369486,0.00015525109262333822,Dynamic satellite land-cover,average_precision
+wind_dir_deg_14d,-0.000448742006746472,0.00016632059455853489,Weather windows,average_precision
+water_14d_r50,-0.0004944402185709685,0.00044239843831127637,Dynamic satellite land-cover,average_precision
+precip_mm_30d,-0.0005517726715712045,0.0006108540385627367,Weather windows,average_precision
+precip_mm_90d,-0.0005553229465019571,0.001373278886822464,Weather windows,average_precision
+wind_spd_ms_30d,-0.0006193914253769473,0.00032978464065207264,Weather windows,average_precision
+wind_spd_ms_7d,-0.0006224635542326995,0.0002671372817657532,Weather windows,average_precision
+built_14d_r25,-0.0006340254696723724,0.00033193321611956595,Built infrastructure,average_precision
+wind_spd_ms_14d,-0.0008486537809087258,0.0004431744562496503,Weather windows,average_precision
+dist_seasonal_km,-0.002039446345033502,0.0004059598456290284,Static water/wetland proximity,average_precision

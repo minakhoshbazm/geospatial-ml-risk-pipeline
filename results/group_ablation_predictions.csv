@@ -1,0 +1,1485 @@
+experiment,row_index,y_true,y_prob,y_pred,analysis
+Full model,8,1,0.34851748,0,group_ablation
+Full model,12,1,0.95314443,1,group_ablation
+Full model,13,1,0.75303847,1,group_ablation
+Full model,23,1,0.9857993,1,group_ablation
+Full model,32,1,0.19076595,0,group_ablation
+Full model,44,1,0.95961565,1,group_ablation
+Full model,45,1,0.9907012,1,group_ablation
+Full model,46,1,0.9984536,1,group_ablation
+Full model,47,1,0.2807736,0,group_ablation
+Full model,64,1,0.63545805,1,group_ablation
+Full model,73,1,0.84890866,1,group_ablation
+Full model,78,1,0.75558984,1,group_ablation
+Full model,89,1,0.99769884,1,group_ablation
+Full model,108,1,0.9750616,1,group_ablation
+Full model,119,1,0.99315697,1,group_ablation
+Full model,124,1,0.9693001,1,group_ablation
+Full model,125,1,0.9971192,1,group_ablation
+Full model,137,1,0.9987142,1,group_ablation
+Full model,138,1,0.9980849,1,group_ablation
+Full model,150,1,0.99439704,1,group_ablation
+Full model,158,1,0.46047017,0,group_ablation
+Full model,159,1,0.86846066,1,group_ablation
+Full model,164,1,0.95380956,1,group_ablation
+Full model,207,1,0.6552525,1,group_ablation
+Full model,215,1,0.9636975,1,group_ablation
+Full model,227,1,0.9792586,1,group_ablation
+Full model,233,1,0.93796885,1,group_ablation
+Full model,246,1,0.9991279,1,group_ablation
+Full model,247,1,0.9987651,1,group_ablation
+Full model,255,1,0.9950193,1,group_ablation
+Full model,269,1,0.9983594,1,group_ablation
+Full model,270,1,0.99868625,1,group_ablation
+Full model,271,1,0.9983845,1,group_ablation
+Full model,293,1,0.9844035,1,group_ablation
+Full model,329,1,0.9990422,1,group_ablation
+Full model,333,1,0.99453074,1,group_ablation
+Full model,346,1,0.9203438,1,group_ablation
+Full model,367,1,0.9896059,1,group_ablation
+Full model,368,1,0.4900204,0,group_ablation
+Full model,386,1,0.9981925,1,group_ablation
+Full model,387,1,0.9980744,1,group_ablation
+Full model,388,1,0.9457594,1,group_ablation
+Full model,409,1,0.9326719,1,group_ablation
+Full model,413,1,0.96680206,1,group_ablation
+Full model,414,1,0.9948408,1,group_ablation
+Full model,450,1,0.999238,1,group_ablation
+Full model,451,1,0.9993229,1,group_ablation
+Full model,452,1,0.99917537,1,group_ablation
+Full model,457,1,0.87856233,1,group_ablation
+Full model,460,1,0.9943651,1,group_ablation
+Full model,479,1,0.9556622,1,group_ablation
+Full model,485,1,0.99029267,1,group_ablation
+Full model,491,1,0.97388965,1,group_ablation
+Full model,502,0,0.03271404,0,group_ablation
+Full model,505,0,0.07144942,0,group_ablation
+Full model,532,0,0.0072208755,0,group_ablation
+Full model,537,0,0.008336768,0,group_ablation
+Full model,542,0,0.0012340554,0,group_ablation
+Full model,554,0,0.14887665,0,group_ablation
+Full model,573,0,0.0011194721,0,group_ablation
+Full model,596,0,0.007418862,0,group_ablation
+Full model,598,0,0.012269293,0,group_ablation
+Full model,611,0,0.00061168184,0,group_ablation
+Full model,618,0,0.0010568913,0,group_ablation
+Full model,625,0,0.008952264,0,group_ablation
+Full model,643,0,0.008995434,0,group_ablation
+Full model,650,0,0.023754632,0,group_ablation
+Full model,659,0,0.4797542,0,group_ablation
+Full model,687,0,0.00029936535,0,group_ablation
+Full model,710,0,0.17389792,0,group_ablation
+Full model,720,0,0.096759744,0,group_ablation
+Full model,736,0,0.00048915326,0,group_ablation
+Full model,737,0,0.012567322,0,group_ablation
+Full model,746,0,0.0014292601,0,group_ablation
+Full model,749,0,0.00046348237,0,group_ablation
+Full model,761,0,0.061006505,0,group_ablation
+Full model,792,0,0.0035329151,0,group_ablation
+Full model,805,0,0.1404675,0,group_ablation
+Full model,811,0,0.0010386548,0,group_ablation
+Full model,814,0,0.0006789989,0,group_ablation
+Full model,818,0,0.4937099,0,group_ablation
+Full model,824,0,0.008706284,0,group_ablation
+Full model,831,0,0.0019597774,0,group_ablation
+Full model,871,0,0.0014316365,0,group_ablation
+Full model,891,0,0.00525728,0,group_ablation
+Full model,895,0,0.003070123,0,group_ablation
+Full model,901,0,0.0017564017,0,group_ablation
+Full model,916,0,0.0020088167,0,group_ablation
+Full model,922,0,0.46186942,0,group_ablation
+Full model,929,0,0.00034292496,0,group_ablation
+Full model,941,0,0.0050186752,0,group_ablation
+Full model,948,0,0.0006105953,0,group_ablation
+Full model,958,0,0.06838862,0,group_ablation
+Full model,964,0,0.09270031,0,group_ablation
+Full model,969,0,0.001945804,0,group_ablation
+Full model,971,0,0.0019759987,0,group_ablation
+Full model,980,0,0.81364393,1,group_ablation
+Full model,982,0,0.0479157,0,group_ablation
+Full model,1007,0,0.00060610636,0,group_ablation
+Full model,1014,0,0.002935334,0,group_ablation
+Full model,1019,0,0.0025225026,0,group_ablation
+Full model,1023,0,0.2792906,0,group_ablation
+Full model,1024,0,0.0003957998,0,group_ablation
+Full model,1029,0,0.0007654619,0,group_ablation
+Full model,1032,0,0.0008954266,0,group_ablation
+Full model,1047,0,0.032560598,0,group_ablation
+Full model,1049,0,0.0017700974,0,group_ablation
+Full model,1063,0,0.004162813,0,group_ablation
+Full model,1087,0,0.043718252,0,group_ablation
+Full model,1099,0,0.00020071249,0,group_ablation
+Full model,1101,0,0.0010284568,0,group_ablation
+Full model,1103,0,0.21035177,0,group_ablation
+Full model,1107,0,0.04179044,0,group_ablation
+Full model,1123,0,0.0018663692,0,group_ablation
+Full model,1149,0,0.00054812623,0,group_ablation
+Full model,1171,0,0.17026243,0,group_ablation
+Full model,1174,0,0.00071554806,0,group_ablation
+Full model,1177,0,0.011894336,0,group_ablation
+Full model,1191,0,0.001488826,0,group_ablation
+Full model,1193,0,0.002018598,0,group_ablation
+Full model,1195,0,0.34669933,0,group_ablation
+Full model,1212,0,0.00047237915,0,group_ablation
+Full model,1246,0,0.0026601725,0,group_ablation
+Full model,1252,0,0.0021251633,0,group_ablation
+Full model,1275,0,0.0022121884,0,group_ablation
+Full model,1276,0,0.005262532,0,group_ablation
+Full model,1278,0,0.00036252267,0,group_ablation
+Full model,1289,0,0.05538061,0,group_ablation
+Full model,1299,0,0.38836724,0,group_ablation
+Full model,1314,0,0.016104884,0,group_ablation
+Full model,1315,0,0.016228933,0,group_ablation
+Full model,1332,0,0.0051620617,0,group_ablation
+Full model,1339,0,0.036049195,0,group_ablation
+Full model,1354,0,0.2584977,0,group_ablation
+Full model,1364,0,0.00016722312,0,group_ablation
+Full model,1375,0,0.00021158859,0,group_ablation
+Full model,1391,0,0.0044809124,0,group_ablation
+Full model,1398,0,0.006864161,0,group_ablation
+Full model,1406,0,0.0045013423,0,group_ablation
+Full model,1407,0,0.0038399056,0,group_ablation
+Full model,1408,0,0.21830589,0,group_ablation
+Full model,1411,0,0.0058997427,0,group_ablation
+Full model,1420,0,0.011140257,0,group_ablation
+Full model,1424,0,0.05600931,0,group_ablation
+Full model,1429,0,0.0005401346,0,group_ablation
+Full model,1435,0,0.0063919113,0,group_ablation
+Full model,1437,0,0.11600944,0,group_ablation
+Full model,1438,0,0.28061065,0,group_ablation
+Full model,1442,0,0.02114025,0,group_ablation
+Full model,1452,0,0.001760127,0,group_ablation
+Full model,1458,0,0.28748205,0,group_ablation
+Full model,1463,0,0.00059681013,0,group_ablation
+Full model,1473,0,0.0019288264,0,group_ablation
+Full model,1474,0,0.0001774405,0,group_ablation
+Full model,1475,0,9.401312e-05,0,group_ablation
+Full model,1479,0,0.063101016,0,group_ablation
+Full model,1482,0,0.00036242642,0,group_ablation
+Full model,1487,0,0.0024987652,0,group_ablation
+Full model,1507,0,0.0008793875,0,group_ablation
+Full model,1510,0,0.002905986,0,group_ablation
+Full model,1517,0,0.0003147976,0,group_ablation
+Full model,1523,0,0.019253887,0,group_ablation
+Full model,1547,0,0.00038916993,0,group_ablation
+Full model,1549,0,0.0061380165,0,group_ablation
+Full model,1552,0,0.003147746,0,group_ablation
+Full model,1559,0,0.0024113273,0,group_ablation
+Full model,1572,0,0.002929406,0,group_ablation
+Full model,1576,0,0.0036541738,0,group_ablation
+Full model,1580,0,0.004304016,0,group_ablation
+Full model,1592,0,0.0018886396,0,group_ablation
+Full model,1597,0,0.001262897,0,group_ablation
+Full model,1602,0,0.0018309697,0,group_ablation
+Full model,1608,0,0.0034832105,0,group_ablation
+Full model,1612,0,0.00071311236,0,group_ablation
+Full model,1621,0,0.000869027,0,group_ablation
+Full model,1632,0,0.0014080161,0,group_ablation
+Full model,1634,0,0.010169418,0,group_ablation
+Full model,1641,0,0.68644714,1,group_ablation
+Full model,1653,0,0.00068041164,0,group_ablation
+Full model,1655,0,0.005081874,0,group_ablation
+Full model,1662,0,0.0009727154,0,group_ablation
+Full model,1665,0,0.0050387853,0,group_ablation
+Full model,1668,0,0.12750094,0,group_ablation
+Full model,1672,0,0.0033497023,0,group_ablation
+Full model,1674,0,0.010354852,0,group_ablation
+Full model,1676,0,0.001958561,0,group_ablation
+Full model,1681,0,0.007857859,0,group_ablation
+Full model,1692,0,0.0013114492,0,group_ablation
+Full model,1700,0,0.0019536726,0,group_ablation
+Full model,1724,0,0.000761909,0,group_ablation
+Full model,1736,0,0.001951748,0,group_ablation
+Full model,1738,0,0.010293833,0,group_ablation
+Full model,1746,0,0.0018140363,0,group_ablation
+Full model,1770,0,0.002012355,0,group_ablation
+Full model,1772,0,0.0031725697,0,group_ablation
+Full model,1795,0,0.00035753121,0,group_ablation
+Full model,1815,0,0.03611322,0,group_ablation
+Full model,1818,0,0.017905258,0,group_ablation
+Full model,1820,0,0.018188637,0,group_ablation
+Full model,1824,0,0.0008131558,0,group_ablation
+Full model,1827,0,0.0004548784,0,group_ablation
+Full model,1864,0,0.00034064183,0,group_ablation
+Full model,1866,0,0.0151611,0,group_ablation
+Full model,1878,0,0.0014723963,0,group_ablation
+Full model,1884,0,0.0014541266,0,group_ablation
+Full model,1887,0,0.003068238,0,group_ablation
+Full model,1903,0,0.00043109056,0,group_ablation
+Full model,1906,0,0.0009608375,0,group_ablation
+Full model,1915,0,0.00041476247,0,group_ablation
+Full model,1945,0,0.0059689684,0,group_ablation
+Full model,1949,0,0.0006192376,0,group_ablation
+Full model,1973,0,0.0019249832,0,group_ablation
+Minus poultry density/diversity,8,1,0.73074156,1,group_ablation
+Minus poultry density/diversity,12,1,0.9074589,1,group_ablation
+Minus poultry density/diversity,13,1,0.81274486,1,group_ablation
+Minus poultry density/diversity,23,1,0.9852143,1,group_ablation
+Minus poultry density/diversity,32,1,0.27752802,0,group_ablation
+Minus poultry density/diversity,44,1,0.9527534,1,group_ablation
+Minus poultry density/diversity,45,1,0.99170494,1,group_ablation
+Minus poultry density/diversity,46,1,0.9957163,1,group_ablation
+Minus poultry density/diversity,47,1,0.540474,1,group_ablation
+Minus poultry density/diversity,64,1,0.66548955,1,group_ablation
+Minus poultry density/diversity,73,1,0.80419964,1,group_ablation
+Minus poultry density/diversity,78,1,0.63534117,1,group_ablation
+Minus poultry density/diversity,89,1,0.99634475,1,group_ablation
+Minus poultry density/diversity,108,1,0.9038817,1,group_ablation
+Minus poultry density/diversity,119,1,0.9885012,1,group_ablation
+Minus poultry density/diversity,124,1,0.95236695,1,group_ablation
+Minus poultry density/diversity,125,1,0.99202126,1,group_ablation
+Minus poultry density/diversity,137,1,0.99666613,1,group_ablation
+Minus poultry density/diversity,138,1,0.9958488,1,group_ablation
+Minus poultry density/diversity,150,1,0.9880833,1,group_ablation
+Minus poultry density/diversity,158,1,0.7403573,1,group_ablation
+Minus poultry density/diversity,159,1,0.9439192,1,group_ablation
+Minus poultry density/diversity,164,1,0.8374918,1,group_ablation
+Minus poultry density/diversity,207,1,0.67202514,1,group_ablation
+Minus poultry density/diversity,215,1,0.7876365,1,group_ablation
+Minus poultry density/diversity,227,1,0.95977026,1,group_ablation
+Minus poultry density/diversity,233,1,0.95421284,1,group_ablation
+Minus poultry density/diversity,246,1,0.9968534,1,group_ablation
+Minus poultry density/diversity,247,1,0.99727064,1,group_ablation
+Minus poultry density/diversity,255,1,0.98934186,1,group_ablation
+Minus poultry density/diversity,269,1,0.99730456,1,group_ablation
+Minus poultry density/diversity,270,1,0.99783164,1,group_ablation
+Minus poultry density/diversity,271,1,0.9967874,1,group_ablation
+Minus poultry density/diversity,293,1,0.9915911,1,group_ablation
+Minus poultry density/diversity,329,1,0.9984478,1,group_ablation
+Minus poultry density/diversity,333,1,0.9923211,1,group_ablation
+Minus poultry density/diversity,346,1,0.82554305,1,group_ablation
+Minus poultry density/diversity,367,1,0.9776494,1,group_ablation
+Minus poultry density/diversity,368,1,0.89815134,1,group_ablation
+Minus poultry density/diversity,386,1,0.9968778,1,group_ablation
+Minus poultry density/diversity,387,1,0.9960897,1,group_ablation
+Minus poultry density/diversity,388,1,0.98634446,1,group_ablation
+Minus poultry density/diversity,409,1,0.8952269,1,group_ablation
+Minus poultry density/diversity,413,1,0.9528041,1,group_ablation
+Minus poultry density/diversity,414,1,0.9936668,1,group_ablation
+Minus poultry density/diversity,450,1,0.9983918,1,group_ablation
+Minus poultry density/diversity,451,1,0.9984957,1,group_ablation
+Minus poultry density/diversity,452,1,0.99830234,1,group_ablation
+Minus poultry density/diversity,457,1,0.97923344,1,group_ablation
+Minus poultry density/diversity,460,1,0.9827792,1,group_ablation
+Minus poultry density/diversity,479,1,0.4219541,0,group_ablation
+Minus poultry density/diversity,485,1,0.9841048,1,group_ablation
+Minus poultry density/diversity,491,1,0.9408794,1,group_ablation
+Minus poultry density/diversity,502,0,0.0211268,0,group_ablation
+Minus poultry density/diversity,505,0,0.06462059,0,group_ablation
+Minus poultry density/diversity,532,0,0.0073408247,0,group_ablation
+Minus poultry density/diversity,537,0,0.020151326,0,group_ablation
+Minus poultry density/diversity,542,0,0.0011604213,0,group_ablation
+Minus poultry density/diversity,554,0,0.051161915,0,group_ablation
+Minus poultry density/diversity,573,0,0.0013051957,0,group_ablation
+Minus poultry density/diversity,596,0,0.006727949,0,group_ablation
+Minus poultry density/diversity,598,0,0.014368831,0,group_ablation
+Minus poultry density/diversity,611,0,0.00067172904,0,group_ablation
+Minus poultry density/diversity,618,0,0.00089516095,0,group_ablation
+Minus poultry density/diversity,625,0,0.0012990457,0,group_ablation
+Minus poultry density/diversity,643,0,0.038494658,0,group_ablation
+Minus poultry density/diversity,650,0,0.029498268,0,group_ablation
+Minus poultry density/diversity,659,0,0.11687899,0,group_ablation
+Minus poultry density/diversity,687,0,0.00064484554,0,group_ablation
+Minus poultry density/diversity,710,0,0.22861189,0,group_ablation
+Minus poultry density/diversity,720,0,0.08363959,0,group_ablation
+Minus poultry density/diversity,736,0,0.0004671646,0,group_ablation
+Minus poultry density/diversity,737,0,0.017899884,0,group_ablation
+Minus poultry density/diversity,746,0,0.0008519694,0,group_ablation
+Minus poultry density/diversity,749,0,0.00082290254,0,group_ablation
+Minus poultry density/diversity,761,0,0.100276865,0,group_ablation
+Minus poultry density/diversity,792,0,0.0015059105,0,group_ablation
+Minus poultry density/diversity,805,0,0.05410132,0,group_ablation
+Minus poultry density/diversity,811,0,0.0014580063,0,group_ablation
+Minus poultry density/diversity,814,0,0.00076546404,0,group_ablation
+Minus poultry density/diversity,818,0,0.2928721,0,group_ablation
+Minus poultry density/diversity,824,0,0.00561163,0,group_ablation
+Minus poultry density/diversity,831,0,0.0066147973,0,group_ablation
+Minus poultry density/diversity,871,0,0.0013305969,0,group_ablation
+Minus poultry density/diversity,891,0,0.007013031,0,group_ablation
+Minus poultry density/diversity,895,0,0.009357769,0,group_ablation
+Minus poultry density/diversity,901,0,0.0027701263,0,group_ablation
+Minus poultry density/diversity,916,0,0.003540001,0,group_ablation
+Minus poultry density/diversity,922,0,0.20805967,0,group_ablation
+Minus poultry density/diversity,929,0,0.0009308011,0,group_ablation
+Minus poultry density/diversity,941,0,0.005713045,0,group_ablation
+Minus poultry density/diversity,948,0,0.00090365775,0,group_ablation
+Minus poultry density/diversity,958,0,0.030082664,0,group_ablation
+Minus poultry density/diversity,964,0,0.03135764,0,group_ablation
+Minus poultry density/diversity,969,0,0.0021648267,0,group_ablation
+Minus poultry density/diversity,971,0,0.0013628873,0,group_ablation
+Minus poultry density/diversity,980,0,0.66531867,1,group_ablation
+Minus poultry density/diversity,982,0,0.028389651,0,group_ablation
+Minus poultry density/diversity,1007,0,0.0011151853,0,group_ablation
+Minus poultry density/diversity,1014,0,0.008963537,0,group_ablation
+Minus poultry density/diversity,1019,0,0.0023023228,0,group_ablation
+Minus poultry density/diversity,1023,0,0.32426038,0,group_ablation
+Minus poultry density/diversity,1024,0,0.00033222302,0,group_ablation
+Minus poultry density/diversity,1029,0,0.0011144993,0,group_ablation
+Minus poultry density/diversity,1032,0,0.0029460576,0,group_ablation
+Minus poultry density/diversity,1047,0,0.025609786,0,group_ablation
+Minus poultry density/diversity,1049,0,0.0020816212,0,group_ablation
+Minus poultry density/diversity,1063,0,0.0031947144,0,group_ablation
+Minus poultry density/diversity,1087,0,0.12169685,0,group_ablation
+Minus poultry density/diversity,1099,0,0.00046776392,0,group_ablation
+Minus poultry density/diversity,1101,0,0.0011196774,0,group_ablation
+Minus poultry density/diversity,1103,0,0.24832414,0,group_ablation
+Minus poultry density/diversity,1107,0,0.026033847,0,group_ablation
+Minus poultry density/diversity,1123,0,0.001712837,0,group_ablation
+Minus poultry density/diversity,1149,0,0.00045958027,0,group_ablation
+Minus poultry density/diversity,1171,0,0.11145024,0,group_ablation
+Minus poultry density/diversity,1174,0,0.0017510125,0,group_ablation
+Minus poultry density/diversity,1177,0,0.0077086757,0,group_ablation
+Minus poultry density/diversity,1191,0,0.0009282991,0,group_ablation
+Minus poultry density/diversity,1193,0,0.0025536898,0,group_ablation
+Minus poultry density/diversity,1195,0,0.07483742,0,group_ablation
+Minus poultry density/diversity,1212,0,0.0007193646,0,group_ablation
+Minus poultry density/diversity,1246,0,0.0033120937,0,group_ablation
+Minus poultry density/diversity,1252,0,0.0027226123,0,group_ablation
+Minus poultry density/diversity,1275,0,0.0019749338,0,group_ablation
+Minus poultry density/diversity,1276,0,0.004297949,0,group_ablation
+Minus poultry density/diversity,1278,0,0.00056787184,0,group_ablation
+Minus poultry density/diversity,1289,0,0.031239055,0,group_ablation
+Minus poultry density/diversity,1299,0,0.7093798,1,group_ablation
+Minus poultry density/diversity,1314,0,0.029827932,0,group_ablation
+Minus poultry density/diversity,1315,0,0.021665635,0,group_ablation
+Minus poultry density/diversity,1332,0,0.0063216244,0,group_ablation
+Minus poultry density/diversity,1339,0,0.005126683,0,group_ablation
+Minus poultry density/diversity,1354,0,0.11113243,0,group_ablation
+Minus poultry density/diversity,1364,0,0.00033479015,0,group_ablation
+Minus poultry density/diversity,1375,0,0.0003240618,0,group_ablation
+Minus poultry density/diversity,1391,0,0.007042242,0,group_ablation
+Minus poultry density/diversity,1398,0,0.013784294,0,group_ablation
+Minus poultry density/diversity,1406,0,0.0056738746,0,group_ablation
+Minus poultry density/diversity,1407,0,0.004167097,0,group_ablation
+Minus poultry density/diversity,1408,0,0.10309828,0,group_ablation
+Minus poultry density/diversity,1411,0,0.0061091785,0,group_ablation
+Minus poultry density/diversity,1420,0,0.028023751,0,group_ablation
+Minus poultry density/diversity,1424,0,0.024783924,0,group_ablation
+Minus poultry density/diversity,1429,0,0.0031119287,0,group_ablation
+Minus poultry density/diversity,1435,0,0.008044956,0,group_ablation
+Minus poultry density/diversity,1437,0,0.06448428,0,group_ablation
+Minus poultry density/diversity,1438,0,0.18631153,0,group_ablation
+Minus poultry density/diversity,1442,0,0.032098934,0,group_ablation
+Minus poultry density/diversity,1452,0,0.0014398065,0,group_ablation
+Minus poultry density/diversity,1458,0,0.11827057,0,group_ablation
+Minus poultry density/diversity,1463,0,0.0007226487,0,group_ablation
+Minus poultry density/diversity,1473,0,0.0015073926,0,group_ablation
+Minus poultry density/diversity,1474,0,0.00023172265,0,group_ablation
+Minus poultry density/diversity,1475,0,0.00029808716,0,group_ablation
+Minus poultry density/diversity,1479,0,0.12407415,0,group_ablation
+Minus poultry density/diversity,1482,0,0.0005150423,0,group_ablation
+Minus poultry density/diversity,1487,0,0.0026500723,0,group_ablation
+Minus poultry density/diversity,1507,0,0.00069561787,0,group_ablation
+Minus poultry density/diversity,1510,0,0.0036085474,0,group_ablation
+Minus poultry density/diversity,1517,0,0.00028973265,0,group_ablation
+Minus poultry density/diversity,1523,0,0.0070451605,0,group_ablation
+Minus poultry density/diversity,1547,0,0.00050979265,0,group_ablation
+Minus poultry density/diversity,1549,0,0.012456051,0,group_ablation
+Minus poultry density/diversity,1552,0,0.00671158,0,group_ablation
+Minus poultry density/diversity,1559,0,0.0024110314,0,group_ablation
+Minus poultry density/diversity,1572,0,0.0057438463,0,group_ablation
+Minus poultry density/diversity,1576,0,0.004459571,0,group_ablation
+Minus poultry density/diversity,1580,0,0.0062600556,0,group_ablation
+Minus poultry density/diversity,1592,0,0.015764032,0,group_ablation
+Minus poultry density/diversity,1597,0,0.0014321315,0,group_ablation
+Minus poultry density/diversity,1602,0,0.001330147,0,group_ablation
+Minus poultry density/diversity,1608,0,0.008354076,0,group_ablation
+Minus poultry density/diversity,1612,0,0.0012563936,0,group_ablation
+Minus poultry density/diversity,1621,0,0.0012866711,0,group_ablation
+Minus poultry density/diversity,1632,0,0.001920355,0,group_ablation
+Minus poultry density/diversity,1634,0,0.007994777,0,group_ablation
+Minus poultry density/diversity,1641,0,0.08285912,0,group_ablation
+Minus poultry density/diversity,1653,0,0.00058150943,0,group_ablation
+Minus poultry density/diversity,1655,0,0.006506057,0,group_ablation
+Minus poultry density/diversity,1662,0,0.0019271869,0,group_ablation
+Minus poultry density/diversity,1665,0,0.0151361795,0,group_ablation
+Minus poultry density/diversity,1668,0,0.1749292,0,group_ablation
+Minus poultry density/diversity,1672,0,0.008791392,0,group_ablation
+Minus poultry density/diversity,1674,0,0.013100751,0,group_ablation
+Minus poultry density/diversity,1676,0,0.0048394147,0,group_ablation
+Minus poultry density/diversity,1681,0,0.0069801337,0,group_ablation
+Minus poultry density/diversity,1692,0,0.0010264751,0,group_ablation
+Minus poultry density/diversity,1700,0,0.0038675424,0,group_ablation
+Minus poultry density/diversity,1724,0,0.0013168412,0,group_ablation
+Minus poultry density/diversity,1736,0,0.0026239392,0,group_ablation
+Minus poultry density/diversity,1738,0,0.0028357368,0,group_ablation
+Minus poultry density/diversity,1746,0,0.0023214046,0,group_ablation
+Minus poultry density/diversity,1770,0,0.0018832316,0,group_ablation
+Minus poultry density/diversity,1772,0,0.0052452167,0,group_ablation
+Minus poultry density/diversity,1795,0,0.00044645727,0,group_ablation
+Minus poultry density/diversity,1815,0,0.015231046,0,group_ablation
+Minus poultry density/diversity,1818,0,0.017026536,0,group_ablation
+Minus poultry density/diversity,1820,0,0.014486776,0,group_ablation
+Minus poultry density/diversity,1824,0,0.00044198666,0,group_ablation
+Minus poultry density/diversity,1827,0,0.0004482825,0,group_ablation
+Minus poultry density/diversity,1864,0,0.00050591544,0,group_ablation
+Minus poultry density/diversity,1866,0,0.01393714,0,group_ablation
+Minus poultry density/diversity,1878,0,0.002288894,0,group_ablation
+Minus poultry density/diversity,1884,0,0.0016540838,0,group_ablation
+Minus poultry density/diversity,1887,0,0.0021888711,0,group_ablation
+Minus poultry density/diversity,1903,0,0.00047847442,0,group_ablation
+Minus poultry density/diversity,1906,0,0.0014151151,0,group_ablation
+Minus poultry density/diversity,1915,0,0.0004564982,0,group_ablation
+Minus poultry density/diversity,1945,0,0.010215316,0,group_ablation
+Minus poultry density/diversity,1949,0,0.0011005417,0,group_ablation
+Minus poultry density/diversity,1973,0,0.0032460885,0,group_ablation
+Minus weather,8,1,0.36008325,0,group_ablation
+Minus weather,12,1,0.9741675,1,group_ablation
+Minus weather,13,1,0.82695544,1,group_ablation
+Minus weather,23,1,0.99091303,1,group_ablation
+Minus weather,32,1,0.2276293,0,group_ablation
+Minus weather,44,1,0.95990753,1,group_ablation
+Minus weather,45,1,0.99395907,1,group_ablation
+Minus weather,46,1,0.9949092,1,group_ablation
+Minus weather,47,1,0.34530917,0,group_ablation
+Minus weather,64,1,0.6779092,1,group_ablation
+Minus weather,73,1,0.7748679,1,group_ablation
+Minus weather,78,1,0.6772888,1,group_ablation
+Minus weather,89,1,0.9970517,1,group_ablation
+Minus weather,108,1,0.94558126,1,group_ablation
+Minus weather,119,1,0.99611807,1,group_ablation
+Minus weather,124,1,0.98060787,1,group_ablation
+Minus weather,125,1,0.9959925,1,group_ablation
+Minus weather,137,1,0.9985258,1,group_ablation
+Minus weather,138,1,0.9983341,1,group_ablation
+Minus weather,150,1,0.99492115,1,group_ablation
+Minus weather,158,1,0.46005172,0,group_ablation
+Minus weather,159,1,0.9314802,1,group_ablation
+Minus weather,164,1,0.94166046,1,group_ablation
+Minus weather,207,1,0.7741682,1,group_ablation
+Minus weather,215,1,0.9580366,1,group_ablation
+Minus weather,227,1,0.9687909,1,group_ablation
+Minus weather,233,1,0.9427714,1,group_ablation
+Minus weather,246,1,0.9992211,1,group_ablation
+Minus weather,247,1,0.99864656,1,group_ablation
+Minus weather,255,1,0.9936898,1,group_ablation
+Minus weather,269,1,0.9977617,1,group_ablation
+Minus weather,270,1,0.9978543,1,group_ablation
+Minus weather,271,1,0.9981522,1,group_ablation
+Minus weather,293,1,0.972463,1,group_ablation
+Minus weather,329,1,0.99901867,1,group_ablation
+Minus weather,333,1,0.99578214,1,group_ablation
+Minus weather,346,1,0.93277967,1,group_ablation
+Minus weather,367,1,0.9871774,1,group_ablation
+Minus weather,368,1,0.37739173,0,group_ablation
+Minus weather,386,1,0.99739194,1,group_ablation
+Minus weather,387,1,0.99625504,1,group_ablation
+Minus weather,388,1,0.9000411,1,group_ablation
+Minus weather,409,1,0.9085358,1,group_ablation
+Minus weather,413,1,0.97163165,1,group_ablation
+Minus weather,414,1,0.9980714,1,group_ablation
+Minus weather,450,1,0.99936885,1,group_ablation
+Minus weather,451,1,0.99937004,1,group_ablation
+Minus weather,452,1,0.99930286,1,group_ablation
+Minus weather,457,1,0.86121774,1,group_ablation
+Minus weather,460,1,0.9904253,1,group_ablation
+Minus weather,479,1,0.94840586,1,group_ablation
+Minus weather,485,1,0.9892105,1,group_ablation
+Minus weather,491,1,0.98783034,1,group_ablation
+Minus weather,502,0,0.02202476,0,group_ablation
+Minus weather,505,0,0.06427019,0,group_ablation
+Minus weather,532,0,0.0091194045,0,group_ablation
+Minus weather,537,0,0.007641425,0,group_ablation
+Minus weather,542,0,0.0006873633,0,group_ablation
+Minus weather,554,0,0.19465375,0,group_ablation
+Minus weather,573,0,0.0022085516,0,group_ablation
+Minus weather,596,0,0.0055118115,0,group_ablation
+Minus weather,598,0,0.013933705,0,group_ablation
+Minus weather,611,0,0.00044567953,0,group_ablation
+Minus weather,618,0,0.0011382326,0,group_ablation
+Minus weather,625,0,0.006552738,0,group_ablation
+Minus weather,643,0,0.015392548,0,group_ablation
+Minus weather,650,0,0.019513143,0,group_ablation
+Minus weather,659,0,0.30031675,0,group_ablation
+Minus weather,687,0,0.00021869573,0,group_ablation
+Minus weather,710,0,0.07889637,0,group_ablation
+Minus weather,720,0,0.07638807,0,group_ablation
+Minus weather,736,0,0.00023405168,0,group_ablation
+Minus weather,737,0,0.008553833,0,group_ablation
+Minus weather,746,0,0.0007606594,0,group_ablation
+Minus weather,749,0,0.00050686946,0,group_ablation
+Minus weather,761,0,0.113651894,0,group_ablation
+Minus weather,792,0,0.0024008572,0,group_ablation
+Minus weather,805,0,0.15331875,0,group_ablation
+Minus weather,811,0,0.0007518292,0,group_ablation
+Minus weather,814,0,0.00040767435,0,group_ablation
+Minus weather,818,0,0.48308384,0,group_ablation
+Minus weather,824,0,0.0023543707,0,group_ablation
+Minus weather,831,0,0.0010415114,0,group_ablation
+Minus weather,871,0,0.0013240731,0,group_ablation
+Minus weather,891,0,0.0048768152,0,group_ablation
+Minus weather,895,0,0.0016086678,0,group_ablation
+Minus weather,901,0,0.0008144928,0,group_ablation
+Minus weather,916,0,0.0016844574,0,group_ablation
+Minus weather,922,0,0.5302007,1,group_ablation
+Minus weather,929,0,0.0004364744,0,group_ablation
+Minus weather,941,0,0.0052402457,0,group_ablation
+Minus weather,948,0,0.00040577934,0,group_ablation
+Minus weather,958,0,0.089038484,0,group_ablation
+Minus weather,964,0,0.09871119,0,group_ablation
+Minus weather,969,0,0.00054965337,0,group_ablation
+Minus weather,971,0,0.0027956245,0,group_ablation
+Minus weather,980,0,0.8311028,1,group_ablation
+Minus weather,982,0,0.06721594,0,group_ablation
+Minus weather,1007,0,0.0006441689,0,group_ablation
+Minus weather,1014,0,0.0022784066,0,group_ablation
+Minus weather,1019,0,0.00045527966,0,group_ablation
+Minus weather,1023,0,0.21081875,0,group_ablation
+Minus weather,1024,0,0.00023251494,0,group_ablation
+Minus weather,1029,0,0.00042792934,0,group_ablation
+Minus weather,1032,0,0.0011542822,0,group_ablation
+Minus weather,1047,0,0.01861271,0,group_ablation
+Minus weather,1049,0,0.0028382663,0,group_ablation
+Minus weather,1063,0,0.0052576195,0,group_ablation
+Minus weather,1087,0,0.019872757,0,group_ablation
+Minus weather,1099,0,0.00020764755,0,group_ablation
+Minus weather,1101,0,0.00072669453,0,group_ablation
+Minus weather,1103,0,0.3213914,0,group_ablation
+Minus weather,1107,0,0.027344987,0,group_ablation
+Minus weather,1123,0,0.0024218296,0,group_ablation
+Minus weather,1149,0,0.00018963496,0,group_ablation
+Minus weather,1171,0,0.11232305,0,group_ablation
+Minus weather,1174,0,0.0010400916,0,group_ablation
+Minus weather,1177,0,0.012943901,0,group_ablation
+Minus weather,1191,0,0.0019200314,0,group_ablation
+Minus weather,1193,0,0.001029979,0,group_ablation
+Minus weather,1195,0,0.2186265,0,group_ablation
+Minus weather,1212,0,0.00033773543,0,group_ablation
+Minus weather,1246,0,0.0016078186,0,group_ablation
+Minus weather,1252,0,0.0013573801,0,group_ablation
+Minus weather,1275,0,0.0017700731,0,group_ablation
+Minus weather,1276,0,0.0039089,0,group_ablation
+Minus weather,1278,0,0.00037042738,0,group_ablation
+Minus weather,1289,0,0.013633514,0,group_ablation
+Minus weather,1299,0,0.3886748,0,group_ablation
+Minus weather,1314,0,0.0218735,0,group_ablation
+Minus weather,1315,0,0.030322652,0,group_ablation
+Minus weather,1332,0,0.0031371524,0,group_ablation
+Minus weather,1339,0,0.04480871,0,group_ablation
+Minus weather,1354,0,0.10099356,0,group_ablation
+Minus weather,1364,0,0.00018363533,0,group_ablation
+Minus weather,1375,0,0.00028460094,0,group_ablation
+Minus weather,1391,0,0.004669141,0,group_ablation
+Minus weather,1398,0,0.0029198895,0,group_ablation
+Minus weather,1406,0,0.004860034,0,group_ablation
+Minus weather,1407,0,0.0037109444,0,group_ablation
+Minus weather,1408,0,0.22654955,0,group_ablation
+Minus weather,1411,0,0.008765787,0,group_ablation
+Minus weather,1420,0,0.012232468,0,group_ablation
+Minus weather,1424,0,0.044275735,0,group_ablation
+Minus weather,1429,0,0.0004846049,0,group_ablation
+Minus weather,1435,0,0.00262182,0,group_ablation
+Minus weather,1437,0,0.16787048,0,group_ablation
+Minus weather,1438,0,0.18687913,0,group_ablation
+Minus weather,1442,0,0.022485381,0,group_ablation
+Minus weather,1452,0,0.0017913304,0,group_ablation
+Minus weather,1458,0,0.35299104,0,group_ablation
+Minus weather,1463,0,0.0003347426,0,group_ablation
+Minus weather,1473,0,0.0033923713,0,group_ablation
+Minus weather,1474,0,0.0001576072,0,group_ablation
+Minus weather,1475,0,9.1961614e-05,0,group_ablation
+Minus weather,1479,0,0.08186995,0,group_ablation
+Minus weather,1482,0,0.00030198166,0,group_ablation
+Minus weather,1487,0,0.0030175147,0,group_ablation
+Minus weather,1507,0,0.00042038359,0,group_ablation
+Minus weather,1510,0,0.001813042,0,group_ablation
+Minus weather,1517,0,0.00018039349,0,group_ablation
+Minus weather,1523,0,0.022409938,0,group_ablation
+Minus weather,1547,0,0.00023757774,0,group_ablation
+Minus weather,1549,0,0.002923183,0,group_ablation
+Minus weather,1552,0,0.0007625231,0,group_ablation
+Minus weather,1559,0,0.0010448627,0,group_ablation
+Minus weather,1572,0,0.00087817543,0,group_ablation
+Minus weather,1576,0,0.003812431,0,group_ablation
+Minus weather,1580,0,0.004282322,0,group_ablation
+Minus weather,1592,0,0.0016718236,0,group_ablation
+Minus weather,1597,0,0.0007577596,0,group_ablation
+Minus weather,1602,0,0.0012651689,0,group_ablation
+Minus weather,1608,0,0.0025331262,0,group_ablation
+Minus weather,1612,0,0.0008716916,0,group_ablation
+Minus weather,1621,0,0.00049611134,0,group_ablation
+Minus weather,1632,0,0.0011651575,0,group_ablation
+Minus weather,1634,0,0.024039587,0,group_ablation
+Minus weather,1641,0,0.5331417,1,group_ablation
+Minus weather,1653,0,0.0013747953,0,group_ablation
+Minus weather,1655,0,0.007992908,0,group_ablation
+Minus weather,1662,0,0.0015602576,0,group_ablation
+Minus weather,1665,0,0.0044125575,0,group_ablation
+Minus weather,1668,0,0.21047547,0,group_ablation
+Minus weather,1672,0,0.0020999538,0,group_ablation
+Minus weather,1674,0,0.006509081,0,group_ablation
+Minus weather,1676,0,0.0009399081,0,group_ablation
+Minus weather,1681,0,0.0055309823,0,group_ablation
+Minus weather,1692,0,0.0009380534,0,group_ablation
+Minus weather,1700,0,0.0013606228,0,group_ablation
+Minus weather,1724,0,0.00068153214,0,group_ablation
+Minus weather,1736,0,0.0021755572,0,group_ablation
+Minus weather,1738,0,0.007101867,0,group_ablation
+Minus weather,1746,0,0.00050066266,0,group_ablation
+Minus weather,1770,0,0.00060937204,0,group_ablation
+Minus weather,1772,0,0.0017230199,0,group_ablation
+Minus weather,1795,0,0.00055148295,0,group_ablation
+Minus weather,1815,0,0.015529826,0,group_ablation
+Minus weather,1818,0,0.021475004,0,group_ablation
+Minus weather,1820,0,0.0084663285,0,group_ablation
+Minus weather,1824,0,0.00074902485,0,group_ablation
+Minus weather,1827,0,0.0002960779,0,group_ablation
+Minus weather,1864,0,0.00021008891,0,group_ablation
+Minus weather,1866,0,0.007007656,0,group_ablation
+Minus weather,1878,0,0.00084929337,0,group_ablation
+Minus weather,1884,0,0.0014734146,0,group_ablation
+Minus weather,1887,0,0.0026495277,0,group_ablation
+Minus weather,1903,0,0.00032399324,0,group_ablation
+Minus weather,1906,0,0.000977654,0,group_ablation
+Minus weather,1915,0,0.00021104256,0,group_ablation
+Minus weather,1945,0,0.01101873,0,group_ablation
+Minus weather,1949,0,0.0008209492,0,group_ablation
+Minus weather,1973,0,0.0039024372,0,group_ablation
+Minus dynamic satellite,8,1,0.10757375,0,group_ablation
+Minus dynamic satellite,12,1,0.22234786,0,group_ablation
+Minus dynamic satellite,13,1,0.17254636,0,group_ablation
+Minus dynamic satellite,23,1,0.7709498,1,group_ablation
+Minus dynamic satellite,32,1,0.36610955,0,group_ablation
+Minus dynamic satellite,44,1,0.7140313,1,group_ablation
+Minus dynamic satellite,45,1,0.89698,1,group_ablation
+Minus dynamic satellite,46,1,0.9343785,1,group_ablation
+Minus dynamic satellite,47,1,0.12637284,0,group_ablation
+Minus dynamic satellite,64,1,0.5245812,1,group_ablation
+Minus dynamic satellite,73,1,0.6283444,1,group_ablation
+Minus dynamic satellite,78,1,0.64539915,1,group_ablation
+Minus dynamic satellite,89,1,0.9434802,1,group_ablation
+Minus dynamic satellite,108,1,0.86677,1,group_ablation
+Minus dynamic satellite,119,1,0.800096,1,group_ablation
+Minus dynamic satellite,124,1,0.89336747,1,group_ablation
+Minus dynamic satellite,125,1,0.988648,1,group_ablation
+Minus dynamic satellite,137,1,0.99786323,1,group_ablation
+Minus dynamic satellite,138,1,0.9961402,1,group_ablation
+Minus dynamic satellite,150,1,0.9857092,1,group_ablation
+Minus dynamic satellite,158,1,0.58564943,1,group_ablation
+Minus dynamic satellite,159,1,0.9296205,1,group_ablation
+Minus dynamic satellite,164,1,0.8412243,1,group_ablation
+Minus dynamic satellite,207,1,0.9864725,1,group_ablation
+Minus dynamic satellite,215,1,0.9063673,1,group_ablation
+Minus dynamic satellite,227,1,0.9744411,1,group_ablation
+Minus dynamic satellite,233,1,0.14256464,0,group_ablation
+Minus dynamic satellite,246,1,0.99313813,1,group_ablation
+Minus dynamic satellite,247,1,0.9947584,1,group_ablation
+Minus dynamic satellite,255,1,0.9945517,1,group_ablation
+Minus dynamic satellite,269,1,0.9959781,1,group_ablation
+Minus dynamic satellite,270,1,0.997614,1,group_ablation
+Minus dynamic satellite,271,1,0.9962884,1,group_ablation
+Minus dynamic satellite,293,1,0.987211,1,group_ablation
+Minus dynamic satellite,329,1,0.9964424,1,group_ablation
+Minus dynamic satellite,333,1,0.92564493,1,group_ablation
+Minus dynamic satellite,346,1,0.97058284,1,group_ablation
+Minus dynamic satellite,367,1,0.991476,1,group_ablation
+Minus dynamic satellite,368,1,0.17453103,0,group_ablation
+Minus dynamic satellite,386,1,0.9978454,1,group_ablation
+Minus dynamic satellite,387,1,0.9964226,1,group_ablation
+Minus dynamic satellite,388,1,0.5490631,1,group_ablation
+Minus dynamic satellite,409,1,0.5649565,1,group_ablation
+Minus dynamic satellite,413,1,0.79946023,1,group_ablation
+Minus dynamic satellite,414,1,0.8754493,1,group_ablation
+Minus dynamic satellite,450,1,0.99861825,1,group_ablation
+Minus dynamic satellite,451,1,0.99870193,1,group_ablation
+Minus dynamic satellite,452,1,0.9987704,1,group_ablation
+Minus dynamic satellite,457,1,0.8786869,1,group_ablation
+Minus dynamic satellite,460,1,0.99300647,1,group_ablation
+Minus dynamic satellite,479,1,0.61336386,1,group_ablation
+Minus dynamic satellite,485,1,0.77582043,1,group_ablation
+Minus dynamic satellite,491,1,0.96712095,1,group_ablation
+Minus dynamic satellite,502,0,0.6877568,1,group_ablation
+Minus dynamic satellite,505,0,0.24195023,0,group_ablation
+Minus dynamic satellite,532,0,0.011038955,0,group_ablation
+Minus dynamic satellite,537,0,0.0019500989,0,group_ablation
+Minus dynamic satellite,542,0,0.0015004162,0,group_ablation
+Minus dynamic satellite,554,0,0.35442588,0,group_ablation
+Minus dynamic satellite,573,0,0.008062311,0,group_ablation
+Minus dynamic satellite,596,0,0.011577052,0,group_ablation
+Minus dynamic satellite,598,0,0.0027320604,0,group_ablation
+Minus dynamic satellite,611,0,0.0009843872,0,group_ablation
+Minus dynamic satellite,618,0,0.0012015165,0,group_ablation
+Minus dynamic satellite,625,0,0.03782002,0,group_ablation
+Minus dynamic satellite,643,0,0.086386845,0,group_ablation
+Minus dynamic satellite,650,0,0.05996033,0,group_ablation
+Minus dynamic satellite,659,0,0.48701012,0,group_ablation
+Minus dynamic satellite,687,0,0.0015820151,0,group_ablation
+Minus dynamic satellite,710,0,0.4213009,0,group_ablation
+Minus dynamic satellite,720,0,0.19905499,0,group_ablation
+Minus dynamic satellite,736,0,0.0008504117,0,group_ablation
+Minus dynamic satellite,737,0,0.0043640453,0,group_ablation
+Minus dynamic satellite,746,0,0.0009619247,0,group_ablation
+Minus dynamic satellite,749,0,0.002619163,0,group_ablation
+Minus dynamic satellite,761,0,0.20410478,0,group_ablation
+Minus dynamic satellite,792,0,0.0015862695,0,group_ablation
+Minus dynamic satellite,805,0,0.41587743,0,group_ablation
+Minus dynamic satellite,811,0,0.0021702214,0,group_ablation
+Minus dynamic satellite,814,0,0.0011191224,0,group_ablation
+Minus dynamic satellite,818,0,0.70501035,1,group_ablation
+Minus dynamic satellite,824,0,0.03017577,0,group_ablation
+Minus dynamic satellite,831,0,0.0008354162,0,group_ablation
+Minus dynamic satellite,871,0,0.009542935,0,group_ablation
+Minus dynamic satellite,891,0,0.038477898,0,group_ablation
+Minus dynamic satellite,895,0,0.020027244,0,group_ablation
+Minus dynamic satellite,901,0,0.0020391198,0,group_ablation
+Minus dynamic satellite,916,0,0.0004216969,0,group_ablation
+Minus dynamic satellite,922,0,0.7625569,1,group_ablation
+Minus dynamic satellite,929,0,0.00813721,0,group_ablation
+Minus dynamic satellite,941,0,0.016026124,0,group_ablation
+Minus dynamic satellite,948,0,0.0012260788,0,group_ablation
+Minus dynamic satellite,958,0,0.20923077,0,group_ablation
+Minus dynamic satellite,964,0,0.025786323,0,group_ablation
+Minus dynamic satellite,969,0,0.0062542055,0,group_ablation
+Minus dynamic satellite,971,0,0.0042315456,0,group_ablation
+Minus dynamic satellite,980,0,0.90137976,1,group_ablation
+Minus dynamic satellite,982,0,0.118775755,0,group_ablation
+Minus dynamic satellite,1007,0,0.0014910813,0,group_ablation
+Minus dynamic satellite,1014,0,0.00036358592,0,group_ablation
+Minus dynamic satellite,1019,0,0.0029447693,0,group_ablation
+Minus dynamic satellite,1023,0,0.40641135,0,group_ablation
+Minus dynamic satellite,1024,0,0.0023683424,0,group_ablation
+Minus dynamic satellite,1029,0,0.0021331527,0,group_ablation
+Minus dynamic satellite,1032,0,0.0024761965,0,group_ablation
+Minus dynamic satellite,1047,0,0.042361397,0,group_ablation
+Minus dynamic satellite,1049,0,0.13595626,0,group_ablation
+Minus dynamic satellite,1063,0,0.038071554,0,group_ablation
+Minus dynamic satellite,1087,0,0.042827874,0,group_ablation
+Minus dynamic satellite,1099,0,0.00027201066,0,group_ablation
+Minus dynamic satellite,1101,0,0.007357633,0,group_ablation
+Minus dynamic satellite,1103,0,0.3675977,0,group_ablation
+Minus dynamic satellite,1107,0,0.0734893,0,group_ablation
+Minus dynamic satellite,1123,0,0.014160406,0,group_ablation
+Minus dynamic satellite,1149,0,0.00084293424,0,group_ablation
+Minus dynamic satellite,1171,0,0.22351049,0,group_ablation
+Minus dynamic satellite,1174,0,0.0018742157,0,group_ablation
+Minus dynamic satellite,1177,0,0.09769331,0,group_ablation
+Minus dynamic satellite,1191,0,0.026733665,0,group_ablation
+Minus dynamic satellite,1193,0,0.0009356759,0,group_ablation
+Minus dynamic satellite,1195,0,0.55319685,1,group_ablation
+Minus dynamic satellite,1212,0,0.0012205994,0,group_ablation
+Minus dynamic satellite,1246,0,0.0036909974,0,group_ablation
+Minus dynamic satellite,1252,0,0.00032706597,0,group_ablation
+Minus dynamic satellite,1275,0,0.003077173,0,group_ablation
+Minus dynamic satellite,1276,0,0.022800518,0,group_ablation
+Minus dynamic satellite,1278,0,0.0014200764,0,group_ablation
+Minus dynamic satellite,1289,0,0.020892983,0,group_ablation
+Minus dynamic satellite,1299,0,0.76215863,1,group_ablation
+Minus dynamic satellite,1314,0,0.033682603,0,group_ablation
+Minus dynamic satellite,1315,0,0.08771005,0,group_ablation
+Minus dynamic satellite,1332,0,0.000968189,0,group_ablation
+Minus dynamic satellite,1339,0,0.10202884,0,group_ablation
+Minus dynamic satellite,1354,0,0.14274187,0,group_ablation
+Minus dynamic satellite,1364,0,0.0004425147,0,group_ablation
+Minus dynamic satellite,1375,0,0.00056159863,0,group_ablation
+Minus dynamic satellite,1391,0,0.020000067,0,group_ablation
+Minus dynamic satellite,1398,0,0.023254652,0,group_ablation
+Minus dynamic satellite,1406,0,0.014928681,0,group_ablation
+Minus dynamic satellite,1407,0,0.0019441425,0,group_ablation
+Minus dynamic satellite,1408,0,0.8397885,1,group_ablation
+Minus dynamic satellite,1411,0,0.009018673,0,group_ablation
+Minus dynamic satellite,1420,0,0.033727072,0,group_ablation
+Minus dynamic satellite,1424,0,0.12941474,0,group_ablation
+Minus dynamic satellite,1429,0,0.0008268704,0,group_ablation
+Minus dynamic satellite,1435,0,0.008970694,0,group_ablation
+Minus dynamic satellite,1437,0,0.2062706,0,group_ablation
+Minus dynamic satellite,1438,0,0.27008224,0,group_ablation
+Minus dynamic satellite,1442,0,0.052671902,0,group_ablation
+Minus dynamic satellite,1452,0,0.002458082,0,group_ablation
+Minus dynamic satellite,1458,0,0.68939614,1,group_ablation
+Minus dynamic satellite,1463,0,0.0028793225,0,group_ablation
+Minus dynamic satellite,1473,0,0.0069316463,0,group_ablation
+Minus dynamic satellite,1474,0,0.001570402,0,group_ablation
+Minus dynamic satellite,1475,0,0.0006112439,0,group_ablation
+Minus dynamic satellite,1479,0,0.092607394,0,group_ablation
+Minus dynamic satellite,1482,0,0.0008851328,0,group_ablation
+Minus dynamic satellite,1487,0,0.00777623,0,group_ablation
+Minus dynamic satellite,1507,0,0.0024521553,0,group_ablation
+Minus dynamic satellite,1510,0,0.011037654,0,group_ablation
+Minus dynamic satellite,1517,0,0.0004007797,0,group_ablation
+Minus dynamic satellite,1523,0,0.17419232,0,group_ablation
+Minus dynamic satellite,1547,0,0.0006943167,0,group_ablation
+Minus dynamic satellite,1549,0,0.008377997,0,group_ablation
+Minus dynamic satellite,1552,0,0.00092873524,0,group_ablation
+Minus dynamic satellite,1559,0,0.0024201756,0,group_ablation
+Minus dynamic satellite,1572,0,0.0020366565,0,group_ablation
+Minus dynamic satellite,1576,0,0.013347472,0,group_ablation
+Minus dynamic satellite,1580,0,0.038145892,0,group_ablation
+Minus dynamic satellite,1592,0,0.0035640022,0,group_ablation
+Minus dynamic satellite,1597,0,0.001608641,0,group_ablation
+Minus dynamic satellite,1602,0,0.0023651146,0,group_ablation
+Minus dynamic satellite,1608,0,0.0057641445,0,group_ablation
+Minus dynamic satellite,1612,0,0.0017964501,0,group_ablation
+Minus dynamic satellite,1621,0,0.0018228177,0,group_ablation
+Minus dynamic satellite,1632,0,0.0024672376,0,group_ablation
+Minus dynamic satellite,1634,0,0.018484222,0,group_ablation
+Minus dynamic satellite,1641,0,0.42480916,0,group_ablation
+Minus dynamic satellite,1653,0,0.0014111236,0,group_ablation
+Minus dynamic satellite,1655,0,0.0060721957,0,group_ablation
+Minus dynamic satellite,1662,0,0.0047674873,0,group_ablation
+Minus dynamic satellite,1665,0,0.008623033,0,group_ablation
+Minus dynamic satellite,1668,0,0.43033782,0,group_ablation
+Minus dynamic satellite,1672,0,0.0034208975,0,group_ablation
+Minus dynamic satellite,1674,0,0.004535186,0,group_ablation
+Minus dynamic satellite,1676,0,0.0017304148,0,group_ablation
+Minus dynamic satellite,1681,0,0.0032429625,0,group_ablation
+Minus dynamic satellite,1692,0,0.0030284196,0,group_ablation
+Minus dynamic satellite,1700,0,0.0023728714,0,group_ablation
+Minus dynamic satellite,1724,0,0.0033932778,0,group_ablation
+Minus dynamic satellite,1736,0,0.002937308,0,group_ablation
+Minus dynamic satellite,1738,0,0.063458696,0,group_ablation
+Minus dynamic satellite,1746,0,0.0026506784,0,group_ablation
+Minus dynamic satellite,1770,0,0.0015647225,0,group_ablation
+Minus dynamic satellite,1772,0,0.0014826794,0,group_ablation
+Minus dynamic satellite,1795,0,0.0009817184,0,group_ablation
+Minus dynamic satellite,1815,0,0.18315126,0,group_ablation
+Minus dynamic satellite,1818,0,0.04226848,0,group_ablation
+Minus dynamic satellite,1820,0,0.0024128775,0,group_ablation
+Minus dynamic satellite,1824,0,0.0004960837,0,group_ablation
+Minus dynamic satellite,1827,0,0.00058324373,0,group_ablation
+Minus dynamic satellite,1864,0,0.0010248378,0,group_ablation
+Minus dynamic satellite,1866,0,0.0025150832,0,group_ablation
+Minus dynamic satellite,1878,0,0.002235078,0,group_ablation
+Minus dynamic satellite,1884,0,0.0018888077,0,group_ablation
+Minus dynamic satellite,1887,0,0.023312554,0,group_ablation
+Minus dynamic satellite,1903,0,0.0008146367,0,group_ablation
+Minus dynamic satellite,1906,0,0.0016137926,0,group_ablation
+Minus dynamic satellite,1915,0,0.00090693036,0,group_ablation
+Minus dynamic satellite,1945,0,0.020060524,0,group_ablation
+Minus dynamic satellite,1949,0,0.0060146064,0,group_ablation
+Minus dynamic satellite,1973,0,0.030752532,0,group_ablation
+Minus wild bird abundance,8,1,0.3938713,0,group_ablation
+Minus wild bird abundance,12,1,0.9842684,1,group_ablation
+Minus wild bird abundance,13,1,0.76583785,1,group_ablation
+Minus wild bird abundance,23,1,0.99864453,1,group_ablation
+Minus wild bird abundance,32,1,0.19656554,0,group_ablation
+Minus wild bird abundance,44,1,0.9868107,1,group_ablation
+Minus wild bird abundance,45,1,0.998116,1,group_ablation
+Minus wild bird abundance,46,1,0.9981628,1,group_ablation
+Minus wild bird abundance,47,1,0.26083657,0,group_ablation
+Minus wild bird abundance,64,1,0.6089328,1,group_ablation
+Minus wild bird abundance,73,1,0.84343153,1,group_ablation
+Minus wild bird abundance,78,1,0.8682038,1,group_ablation
+Minus wild bird abundance,89,1,0.9989673,1,group_ablation
+Minus wild bird abundance,108,1,0.97869647,1,group_ablation
+Minus wild bird abundance,119,1,0.99578625,1,group_ablation
+Minus wild bird abundance,124,1,0.9867071,1,group_ablation
+Minus wild bird abundance,125,1,0.99792993,1,group_ablation
+Minus wild bird abundance,137,1,0.99973196,1,group_ablation
+Minus wild bird abundance,138,1,0.9995617,1,group_ablation
+Minus wild bird abundance,150,1,0.9957029,1,group_ablation
+Minus wild bird abundance,158,1,0.80196023,1,group_ablation
+Minus wild bird abundance,159,1,0.9766515,1,group_ablation
+Minus wild bird abundance,164,1,0.952023,1,group_ablation
+Minus wild bird abundance,207,1,0.76586515,1,group_ablation
+Minus wild bird abundance,215,1,0.97405493,1,group_ablation
+Minus wild bird abundance,227,1,0.9934494,1,group_ablation
+Minus wild bird abundance,233,1,0.98588413,1,group_ablation
+Minus wild bird abundance,246,1,0.9997032,1,group_ablation
+Minus wild bird abundance,247,1,0.9996462,1,group_ablation
+Minus wild bird abundance,255,1,0.99937564,1,group_ablation
+Minus wild bird abundance,269,1,0.99947816,1,group_ablation
+Minus wild bird abundance,270,1,0.99956506,1,group_ablation
+Minus wild bird abundance,271,1,0.99944466,1,group_ablation
+Minus wild bird abundance,293,1,0.99481106,1,group_ablation
+Minus wild bird abundance,329,1,0.9997782,1,group_ablation
+Minus wild bird abundance,333,1,0.99766374,1,group_ablation
+Minus wild bird abundance,346,1,0.96113914,1,group_ablation
+Minus wild bird abundance,367,1,0.9939784,1,group_ablation
+Minus wild bird abundance,368,1,0.5697512,1,group_ablation
+Minus wild bird abundance,386,1,0.99954647,1,group_ablation
+Minus wild bird abundance,387,1,0.99935144,1,group_ablation
+Minus wild bird abundance,388,1,0.9709363,1,group_ablation
+Minus wild bird abundance,409,1,0.9573428,1,group_ablation
+Minus wild bird abundance,413,1,0.9670058,1,group_ablation
+Minus wild bird abundance,414,1,0.9987225,1,group_ablation
+Minus wild bird abundance,450,1,0.99976546,1,group_ablation
+Minus wild bird abundance,451,1,0.9998318,1,group_ablation
+Minus wild bird abundance,452,1,0.9997687,1,group_ablation
+Minus wild bird abundance,457,1,0.94788665,1,group_ablation
+Minus wild bird abundance,460,1,0.99483746,1,group_ablation
+Minus wild bird abundance,479,1,0.9676569,1,group_ablation
+Minus wild bird abundance,485,1,0.9974093,1,group_ablation
+Minus wild bird abundance,491,1,0.99020517,1,group_ablation
+Minus wild bird abundance,502,0,0.06569017,0,group_ablation
+Minus wild bird abundance,505,0,0.10945641,0,group_ablation
+Minus wild bird abundance,532,0,0.008592795,0,group_ablation
+Minus wild bird abundance,537,0,0.006515881,0,group_ablation
+Minus wild bird abundance,542,0,0.0014154979,0,group_ablation
+Minus wild bird abundance,554,0,0.25472894,0,group_ablation
+Minus wild bird abundance,573,0,0.0027027323,0,group_ablation
+Minus wild bird abundance,596,0,0.006741451,0,group_ablation
+Minus wild bird abundance,598,0,0.008994495,0,group_ablation
+Minus wild bird abundance,611,0,0.0007972027,0,group_ablation
+Minus wild bird abundance,618,0,0.0012671582,0,group_ablation
+Minus wild bird abundance,625,0,0.008055013,0,group_ablation
+Minus wild bird abundance,643,0,0.029190829,0,group_ablation
+Minus wild bird abundance,650,0,0.026384128,0,group_ablation
+Minus wild bird abundance,659,0,0.42423955,0,group_ablation
+Minus wild bird abundance,687,0,0.00045894354,0,group_ablation
+Minus wild bird abundance,710,0,0.22038482,0,group_ablation
+Minus wild bird abundance,720,0,0.08654678,0,group_ablation
+Minus wild bird abundance,736,0,0.0007844633,0,group_ablation
+Minus wild bird abundance,737,0,0.009196391,0,group_ablation
+Minus wild bird abundance,746,0,0.0016661697,0,group_ablation
+Minus wild bird abundance,749,0,0.0008829373,0,group_ablation
+Minus wild bird abundance,761,0,0.09811114,0,group_ablation
+Minus wild bird abundance,792,0,0.00587027,0,group_ablation
+Minus wild bird abundance,805,0,0.33316886,0,group_ablation
+Minus wild bird abundance,811,0,0.0016763518,0,group_ablation
+Minus wild bird abundance,814,0,0.00079858385,0,group_ablation
+Minus wild bird abundance,818,0,0.55607784,1,group_ablation
+Minus wild bird abundance,824,0,0.0061538084,0,group_ablation
+Minus wild bird abundance,831,0,0.0021308498,0,group_ablation
+Minus wild bird abundance,871,0,0.0021346118,0,group_ablation
+Minus wild bird abundance,891,0,0.0065706517,0,group_ablation
+Minus wild bird abundance,895,0,0.00487891,0,group_ablation
+Minus wild bird abundance,901,0,0.003280165,0,group_ablation
+Minus wild bird abundance,916,0,0.0051330593,0,group_ablation
+Minus wild bird abundance,922,0,0.47903988,0,group_ablation
+Minus wild bird abundance,929,0,0.0004882163,0,group_ablation
+Minus wild bird abundance,941,0,0.004712298,0,group_ablation
+Minus wild bird abundance,948,0,0.0008869484,0,group_ablation
+Minus wild bird abundance,958,0,0.112868145,0,group_ablation
+Minus wild bird abundance,964,0,0.14377242,0,group_ablation
+Minus wild bird abundance,969,0,0.002253738,0,group_ablation
+Minus wild bird abundance,971,0,0.0023602198,0,group_ablation
+Minus wild bird abundance,980,0,0.8684361,1,group_ablation
+Minus wild bird abundance,982,0,0.07811857,0,group_ablation
+Minus wild bird abundance,1007,0,0.0005720867,0,group_ablation
+Minus wild bird abundance,1014,0,0.0033533338,0,group_ablation
+Minus wild bird abundance,1019,0,0.0016024833,0,group_ablation
+Minus wild bird abundance,1023,0,0.26111567,0,group_ablation
+Minus wild bird abundance,1024,0,0.00046645265,0,group_ablation
+Minus wild bird abundance,1029,0,0.0010248462,0,group_ablation
+Minus wild bird abundance,1032,0,0.0010038997,0,group_ablation
+Minus wild bird abundance,1047,0,0.027473735,0,group_ablation
+Minus wild bird abundance,1049,0,0.004759903,0,group_ablation
+Minus wild bird abundance,1063,0,0.0056416783,0,group_ablation
+Minus wild bird abundance,1087,0,0.0330362,0,group_ablation
+Minus wild bird abundance,1099,0,0.0003487023,0,group_ablation
+Minus wild bird abundance,1101,0,0.0024356237,0,group_ablation
+Minus wild bird abundance,1103,0,0.28992808,0,group_ablation
+Minus wild bird abundance,1107,0,0.0668379,0,group_ablation
+Minus wild bird abundance,1123,0,0.0023953984,0,group_ablation
+Minus wild bird abundance,1149,0,0.0006602797,0,group_ablation
+Minus wild bird abundance,1171,0,0.18747588,0,group_ablation
+Minus wild bird abundance,1174,0,0.00082222803,0,group_ablation
+Minus wild bird abundance,1177,0,0.013032108,0,group_ablation
+Minus wild bird abundance,1191,0,0.0022476986,0,group_ablation
+Minus wild bird abundance,1193,0,0.0021481775,0,group_ablation
+Minus wild bird abundance,1195,0,0.33234668,0,group_ablation
+Minus wild bird abundance,1212,0,0.00072506926,0,group_ablation
+Minus wild bird abundance,1246,0,0.0021630928,0,group_ablation
+Minus wild bird abundance,1252,0,0.0012925749,0,group_ablation
+Minus wild bird abundance,1275,0,0.002324099,0,group_ablation
+Minus wild bird abundance,1276,0,0.010222289,0,group_ablation
+Minus wild bird abundance,1278,0,0.00059518777,0,group_ablation
+Minus wild bird abundance,1289,0,0.05159426,0,group_ablation
+Minus wild bird abundance,1299,0,0.68060166,1,group_ablation
+Minus wild bird abundance,1314,0,0.01378395,0,group_ablation
+Minus wild bird abundance,1315,0,0.021955987,0,group_ablation
+Minus wild bird abundance,1332,0,0.004392791,0,group_ablation
+Minus wild bird abundance,1339,0,0.034179788,0,group_ablation
+Minus wild bird abundance,1354,0,0.3927599,0,group_ablation
+Minus wild bird abundance,1364,0,0.00017160115,0,group_ablation
+Minus wild bird abundance,1375,0,0.00025909796,0,group_ablation
+Minus wild bird abundance,1391,0,0.006635616,0,group_ablation
+Minus wild bird abundance,1398,0,0.011391146,0,group_ablation
+Minus wild bird abundance,1406,0,0.0059465463,0,group_ablation
+Minus wild bird abundance,1407,0,0.0036117756,0,group_ablation
+Minus wild bird abundance,1408,0,0.3473104,0,group_ablation
+Minus wild bird abundance,1411,0,0.0059777596,0,group_ablation
+Minus wild bird abundance,1420,0,0.018513022,0,group_ablation
+Minus wild bird abundance,1424,0,0.07003919,0,group_ablation
+Minus wild bird abundance,1429,0,0.00078756234,0,group_ablation
+Minus wild bird abundance,1435,0,0.01212339,0,group_ablation
+Minus wild bird abundance,1437,0,0.19348162,0,group_ablation
+Minus wild bird abundance,1438,0,0.26622477,0,group_ablation
+Minus wild bird abundance,1442,0,0.035752326,0,group_ablation
+Minus wild bird abundance,1452,0,0.0017810193,0,group_ablation
+Minus wild bird abundance,1458,0,0.3771564,0,group_ablation
+Minus wild bird abundance,1463,0,0.00057737617,0,group_ablation
+Minus wild bird abundance,1473,0,0.0024688623,0,group_ablation
+Minus wild bird abundance,1474,0,0.0001762465,0,group_ablation
+Minus wild bird abundance,1475,0,0.00017944598,0,group_ablation
+Minus wild bird abundance,1479,0,0.07060397,0,group_ablation
+Minus wild bird abundance,1482,0,0.00039536087,0,group_ablation
+Minus wild bird abundance,1487,0,0.006222911,0,group_ablation
+Minus wild bird abundance,1507,0,0.0018827791,0,group_ablation
+Minus wild bird abundance,1510,0,0.003400477,0,group_ablation
+Minus wild bird abundance,1517,0,0.00033923663,0,group_ablation
+Minus wild bird abundance,1523,0,0.066770464,0,group_ablation
+Minus wild bird abundance,1547,0,0.00051121844,0,group_ablation
+Minus wild bird abundance,1549,0,0.01091027,0,group_ablation
+Minus wild bird abundance,1552,0,0.0019575153,0,group_ablation
+Minus wild bird abundance,1559,0,0.0018054156,0,group_ablation
+Minus wild bird abundance,1572,0,0.0033488602,0,group_ablation
+Minus wild bird abundance,1576,0,0.006217299,0,group_ablation
+Minus wild bird abundance,1580,0,0.0069555957,0,group_ablation
+Minus wild bird abundance,1592,0,0.0026735005,0,group_ablation
+Minus wild bird abundance,1597,0,0.0018872108,0,group_ablation
+Minus wild bird abundance,1602,0,0.001478266,0,group_ablation
+Minus wild bird abundance,1608,0,0.003941807,0,group_ablation
+Minus wild bird abundance,1612,0,0.0010341421,0,group_ablation
+Minus wild bird abundance,1621,0,0.0012601862,0,group_ablation
+Minus wild bird abundance,1632,0,0.0021944938,0,group_ablation
+Minus wild bird abundance,1634,0,0.023917478,0,group_ablation
+Minus wild bird abundance,1641,0,0.715587,1,group_ablation
+Minus wild bird abundance,1653,0,0.00062172784,0,group_ablation
+Minus wild bird abundance,1655,0,0.005767444,0,group_ablation
+Minus wild bird abundance,1662,0,0.0015523732,0,group_ablation
+Minus wild bird abundance,1665,0,0.0085136285,0,group_ablation
+Minus wild bird abundance,1668,0,0.19376528,0,group_ablation
+Minus wild bird abundance,1672,0,0.0028035985,0,group_ablation
+Minus wild bird abundance,1674,0,0.0077701802,0,group_ablation
+Minus wild bird abundance,1676,0,0.0023356949,0,group_ablation
+Minus wild bird abundance,1681,0,0.0072367196,0,group_ablation
+Minus wild bird abundance,1692,0,0.0020625992,0,group_ablation
+Minus wild bird abundance,1700,0,0.0018730441,0,group_ablation
+Minus wild bird abundance,1724,0,0.0005221738,0,group_ablation
+Minus wild bird abundance,1736,0,0.0019185059,0,group_ablation
+Minus wild bird abundance,1738,0,0.011241794,0,group_ablation
+Minus wild bird abundance,1746,0,0.0016622798,0,group_ablation
+Minus wild bird abundance,1770,0,0.0022190856,0,group_ablation
+Minus wild bird abundance,1772,0,0.0027537015,0,group_ablation
+Minus wild bird abundance,1795,0,0.00031527004,0,group_ablation
+Minus wild bird abundance,1815,0,0.095659554,0,group_ablation
+Minus wild bird abundance,1818,0,0.022864876,0,group_ablation
+Minus wild bird abundance,1820,0,0.016444735,0,group_ablation
+Minus wild bird abundance,1824,0,0.00086238666,0,group_ablation
+Minus wild bird abundance,1827,0,0.00074081507,0,group_ablation
+Minus wild bird abundance,1864,0,0.0007635742,0,group_ablation
+Minus wild bird abundance,1866,0,0.019428262,0,group_ablation
+Minus wild bird abundance,1878,0,0.0016159728,0,group_ablation
+Minus wild bird abundance,1884,0,0.0022386312,0,group_ablation
+Minus wild bird abundance,1887,0,0.006386121,0,group_ablation
+Minus wild bird abundance,1903,0,0.0005139915,0,group_ablation
+Minus wild bird abundance,1906,0,0.0010488114,0,group_ablation
+Minus wild bird abundance,1915,0,0.00045219125,0,group_ablation
+Minus wild bird abundance,1945,0,0.012463168,0,group_ablation
+Minus wild bird abundance,1949,0,0.0011648817,0,group_ablation
+Minus wild bird abundance,1973,0,0.0032609922,0,group_ablation
+Minus recent outbreak distance,8,1,0.45989257,0,group_ablation
+Minus recent outbreak distance,12,1,0.96832645,1,group_ablation
+Minus recent outbreak distance,13,1,0.7058121,1,group_ablation
+Minus recent outbreak distance,23,1,0.988283,1,group_ablation
+Minus recent outbreak distance,32,1,0.15371305,0,group_ablation
+Minus recent outbreak distance,44,1,0.96312946,1,group_ablation
+Minus recent outbreak distance,45,1,0.9748814,1,group_ablation
+Minus recent outbreak distance,46,1,0.9985322,1,group_ablation
+Minus recent outbreak distance,47,1,0.2694797,0,group_ablation
+Minus recent outbreak distance,64,1,0.6749848,1,group_ablation
+Minus recent outbreak distance,73,1,0.8643469,1,group_ablation
+Minus recent outbreak distance,78,1,0.563427,1,group_ablation
+Minus recent outbreak distance,89,1,0.99742633,1,group_ablation
+Minus recent outbreak distance,108,1,0.95856625,1,group_ablation
+Minus recent outbreak distance,119,1,0.9930085,1,group_ablation
+Minus recent outbreak distance,124,1,0.9892313,1,group_ablation
+Minus recent outbreak distance,125,1,0.9898769,1,group_ablation
+Minus recent outbreak distance,137,1,0.99654144,1,group_ablation
+Minus recent outbreak distance,138,1,0.99566454,1,group_ablation
+Minus recent outbreak distance,150,1,0.9839834,1,group_ablation
+Minus recent outbreak distance,158,1,0.48002002,0,group_ablation
+Minus recent outbreak distance,159,1,0.6299337,1,group_ablation
+Minus recent outbreak distance,164,1,0.9412223,1,group_ablation
+Minus recent outbreak distance,207,1,0.45272556,0,group_ablation
+Minus recent outbreak distance,215,1,0.93803155,1,group_ablation
+Minus recent outbreak distance,227,1,0.9677088,1,group_ablation
+Minus recent outbreak distance,233,1,0.96059346,1,group_ablation
+Minus recent outbreak distance,246,1,0.9976895,1,group_ablation
+Minus recent outbreak distance,247,1,0.9967596,1,group_ablation
+Minus recent outbreak distance,255,1,0.9761889,1,group_ablation
+Minus recent outbreak distance,269,1,0.9961247,1,group_ablation
+Minus recent outbreak distance,270,1,0.99591535,1,group_ablation
+Minus recent outbreak distance,271,1,0.9958715,1,group_ablation
+Minus recent outbreak distance,293,1,0.9494945,1,group_ablation
+Minus recent outbreak distance,329,1,0.9973122,1,group_ablation
+Minus recent outbreak distance,333,1,0.9931591,1,group_ablation
+Minus recent outbreak distance,346,1,0.93416363,1,group_ablation
+Minus recent outbreak distance,367,1,0.9654975,1,group_ablation
+Minus recent outbreak distance,368,1,0.59358466,1,group_ablation
+Minus recent outbreak distance,386,1,0.9948953,1,group_ablation
+Minus recent outbreak distance,387,1,0.9960543,1,group_ablation
+Minus recent outbreak distance,388,1,0.94756883,1,group_ablation
+Minus recent outbreak distance,409,1,0.93467623,1,group_ablation
+Minus recent outbreak distance,413,1,0.96350944,1,group_ablation
+Minus recent outbreak distance,414,1,0.99742836,1,group_ablation
+Minus recent outbreak distance,450,1,0.99784136,1,group_ablation
+Minus recent outbreak distance,451,1,0.9979723,1,group_ablation
+Minus recent outbreak distance,452,1,0.9978271,1,group_ablation
+Minus recent outbreak distance,457,1,0.8196901,1,group_ablation
+Minus recent outbreak distance,460,1,0.9711095,1,group_ablation
+Minus recent outbreak distance,479,1,0.9029521,1,group_ablation
+Minus recent outbreak distance,485,1,0.9932128,1,group_ablation
+Minus recent outbreak distance,491,1,0.983969,1,group_ablation
+Minus recent outbreak distance,502,0,0.02786139,0,group_ablation
+Minus recent outbreak distance,505,0,0.07567311,0,group_ablation
+Minus recent outbreak distance,532,0,0.006618581,0,group_ablation
+Minus recent outbreak distance,537,0,0.009094413,0,group_ablation
+Minus recent outbreak distance,542,0,0.0011752045,0,group_ablation
+Minus recent outbreak distance,554,0,0.15271842,0,group_ablation
+Minus recent outbreak distance,573,0,0.0019390049,0,group_ablation
+Minus recent outbreak distance,596,0,0.0046439217,0,group_ablation
+Minus recent outbreak distance,598,0,0.0059687053,0,group_ablation
+Minus recent outbreak distance,611,0,0.00050458405,0,group_ablation
+Minus recent outbreak distance,618,0,0.00090442435,0,group_ablation
+Minus recent outbreak distance,625,0,0.0059326636,0,group_ablation
+Minus recent outbreak distance,643,0,0.012679812,0,group_ablation
+Minus recent outbreak distance,650,0,0.023710731,0,group_ablation
+Minus recent outbreak distance,659,0,0.36933094,0,group_ablation
+Minus recent outbreak distance,687,0,0.0003351034,0,group_ablation
+Minus recent outbreak distance,710,0,0.13748632,0,group_ablation
+Minus recent outbreak distance,720,0,0.05458546,0,group_ablation
+Minus recent outbreak distance,736,0,0.00046048584,0,group_ablation
+Minus recent outbreak distance,737,0,0.007977301,0,group_ablation
+Minus recent outbreak distance,746,0,0.0008961701,0,group_ablation
+Minus recent outbreak distance,749,0,0.00039900976,0,group_ablation
+Minus recent outbreak distance,761,0,0.07264424,0,group_ablation
+Minus recent outbreak distance,792,0,0.0028252243,0,group_ablation
+Minus recent outbreak distance,805,0,0.25242192,0,group_ablation
+Minus recent outbreak distance,811,0,0.0011686784,0,group_ablation
+Minus recent outbreak distance,814,0,0.00064460066,0,group_ablation
+Minus recent outbreak distance,818,0,0.36996245,0,group_ablation
+Minus recent outbreak distance,824,0,0.0053384635,0,group_ablation
+Minus recent outbreak distance,831,0,0.0033368275,0,group_ablation
+Minus recent outbreak distance,871,0,0.0016338659,0,group_ablation
+Minus recent outbreak distance,891,0,0.004579436,0,group_ablation
+Minus recent outbreak distance,895,0,0.003849455,0,group_ablation
+Minus recent outbreak distance,901,0,0.0016204873,0,group_ablation
+Minus recent outbreak distance,916,0,0.0018205668,0,group_ablation
+Minus recent outbreak distance,922,0,0.3586838,0,group_ablation
+Minus recent outbreak distance,929,0,0.0004877497,0,group_ablation
+Minus recent outbreak distance,941,0,0.0034899502,0,group_ablation
+Minus recent outbreak distance,948,0,0.0008224937,0,group_ablation
+Minus recent outbreak distance,958,0,0.047640737,0,group_ablation
+Minus recent outbreak distance,964,0,0.06525878,0,group_ablation
+Minus recent outbreak distance,969,0,0.0012608598,0,group_ablation
+Minus recent outbreak distance,971,0,0.0015435942,0,group_ablation
+Minus recent outbreak distance,980,0,0.79031867,1,group_ablation
+Minus recent outbreak distance,982,0,0.029893715,0,group_ablation
+Minus recent outbreak distance,1007,0,0.00072260905,0,group_ablation
+Minus recent outbreak distance,1014,0,0.0022513042,0,group_ablation
+Minus recent outbreak distance,1019,0,0.002008333,0,group_ablation
+Minus recent outbreak distance,1023,0,0.23804587,0,group_ablation
+Minus recent outbreak distance,1024,0,0.00029364513,0,group_ablation
+Minus recent outbreak distance,1029,0,0.0007091042,0,group_ablation
+Minus recent outbreak distance,1032,0,0.0011602328,0,group_ablation
+Minus recent outbreak distance,1047,0,0.033543386,0,group_ablation
+Minus recent outbreak distance,1049,0,0.0017617506,0,group_ablation
+Minus recent outbreak distance,1063,0,0.0029811645,0,group_ablation
+Minus recent outbreak distance,1087,0,0.025699805,0,group_ablation
+Minus recent outbreak distance,1099,0,0.0002404101,0,group_ablation
+Minus recent outbreak distance,1101,0,0.0007007181,0,group_ablation
+Minus recent outbreak distance,1103,0,0.16709976,0,group_ablation
+Minus recent outbreak distance,1107,0,0.033691697,0,group_ablation
+Minus recent outbreak distance,1123,0,0.00278873,0,group_ablation
+Minus recent outbreak distance,1149,0,0.00057693146,0,group_ablation
+Minus recent outbreak distance,1171,0,0.13697608,0,group_ablation
+Minus recent outbreak distance,1174,0,0.0009658438,0,group_ablation
+Minus recent outbreak distance,1177,0,0.011359818,0,group_ablation
+Minus recent outbreak distance,1191,0,0.0016475109,0,group_ablation
+Minus recent outbreak distance,1193,0,0.0011694239,0,group_ablation
+Minus recent outbreak distance,1195,0,0.3436083,0,group_ablation
+Minus recent outbreak distance,1212,0,0.0004739015,0,group_ablation
+Minus recent outbreak distance,1246,0,0.002919898,0,group_ablation
+Minus recent outbreak distance,1252,0,0.001729784,0,group_ablation
+Minus recent outbreak distance,1275,0,0.0025624805,0,group_ablation
+Minus recent outbreak distance,1276,0,0.0038488645,0,group_ablation
+Minus recent outbreak distance,1278,0,0.00059624837,0,group_ablation
+Minus recent outbreak distance,1289,0,0.032682326,0,group_ablation
+Minus recent outbreak distance,1299,0,0.41194043,0,group_ablation
+Minus recent outbreak distance,1314,0,0.012733506,0,group_ablation
+Minus recent outbreak distance,1315,0,0.0122814635,0,group_ablation
+Minus recent outbreak distance,1332,0,0.0040738797,0,group_ablation
+Minus recent outbreak distance,1339,0,0.01991984,0,group_ablation
+Minus recent outbreak distance,1354,0,0.18938741,0,group_ablation
+Minus recent outbreak distance,1364,0,0.00016813717,0,group_ablation
+Minus recent outbreak distance,1375,0,0.00021652381,0,group_ablation
+Minus recent outbreak distance,1391,0,0.0057217223,0,group_ablation
+Minus recent outbreak distance,1398,0,0.008229872,0,group_ablation
+Minus recent outbreak distance,1406,0,0.00577155,0,group_ablation
+Minus recent outbreak distance,1407,0,0.003481,0,group_ablation
+Minus recent outbreak distance,1408,0,0.06464722,0,group_ablation
+Minus recent outbreak distance,1411,0,0.0040719705,0,group_ablation
+Minus recent outbreak distance,1420,0,0.018401444,0,group_ablation
+Minus recent outbreak distance,1424,0,0.055993486,0,group_ablation
+Minus recent outbreak distance,1429,0,0.000699014,0,group_ablation
+Minus recent outbreak distance,1435,0,0.005106369,0,group_ablation
+Minus recent outbreak distance,1437,0,0.06199091,0,group_ablation
+Minus recent outbreak distance,1438,0,0.17721649,0,group_ablation
+Minus recent outbreak distance,1442,0,0.02169863,0,group_ablation
+Minus recent outbreak distance,1452,0,0.001571859,0,group_ablation
+Minus recent outbreak distance,1458,0,0.31605324,0,group_ablation
+Minus recent outbreak distance,1463,0,0.0005630844,0,group_ablation
+Minus recent outbreak distance,1473,0,0.0021851552,0,group_ablation
+Minus recent outbreak distance,1474,0,0.00016496396,0,group_ablation
+Minus recent outbreak distance,1475,0,0.00017884439,0,group_ablation
+Minus recent outbreak distance,1479,0,0.043914907,0,group_ablation
+Minus recent outbreak distance,1482,0,0.0003864521,0,group_ablation
+Minus recent outbreak distance,1487,0,0.0028031934,0,group_ablation
+Minus recent outbreak distance,1507,0,0.0012330607,0,group_ablation
+Minus recent outbreak distance,1510,0,0.0026199939,0,group_ablation
+Minus recent outbreak distance,1517,0,0.00028314625,0,group_ablation
+Minus recent outbreak distance,1523,0,0.027366646,0,group_ablation
+Minus recent outbreak distance,1547,0,0.000500634,0,group_ablation
+Minus recent outbreak distance,1549,0,0.0057028076,0,group_ablation
+Minus recent outbreak distance,1552,0,0.0018000717,0,group_ablation
+Minus recent outbreak distance,1559,0,0.0012707241,0,group_ablation
+Minus recent outbreak distance,1572,0,0.0031789627,0,group_ablation
+Minus recent outbreak distance,1576,0,0.0025599233,0,group_ablation
+Minus recent outbreak distance,1580,0,0.0074838884,0,group_ablation
+Minus recent outbreak distance,1592,0,0.0050394647,0,group_ablation
+Minus recent outbreak distance,1597,0,0.0012114858,0,group_ablation
+Minus recent outbreak distance,1602,0,0.0011673761,0,group_ablation
+Minus recent outbreak distance,1608,0,0.003516658,0,group_ablation
+Minus recent outbreak distance,1612,0,0.0010902259,0,group_ablation
+Minus recent outbreak distance,1621,0,0.000793286,0,group_ablation
+Minus recent outbreak distance,1632,0,0.0016748465,0,group_ablation
+Minus recent outbreak distance,1634,0,0.0072027706,0,group_ablation
+Minus recent outbreak distance,1641,0,0.42755523,0,group_ablation
+Minus recent outbreak distance,1653,0,0.00067909755,0,group_ablation
+Minus recent outbreak distance,1655,0,0.004446131,0,group_ablation
+Minus recent outbreak distance,1662,0,0.0012118632,0,group_ablation
+Minus recent outbreak distance,1665,0,0.004079159,0,group_ablation
+Minus recent outbreak distance,1668,0,0.18126127,0,group_ablation
+Minus recent outbreak distance,1672,0,0.0047846315,0,group_ablation
+Minus recent outbreak distance,1674,0,0.008110028,0,group_ablation
+Minus recent outbreak distance,1676,0,0.0015801552,0,group_ablation
+Minus recent outbreak distance,1681,0,0.0039567263,0,group_ablation
+Minus recent outbreak distance,1692,0,0.0012811964,0,group_ablation
+Minus recent outbreak distance,1700,0,0.0013940266,0,group_ablation
+Minus recent outbreak distance,1724,0,0.0007379277,0,group_ablation
+Minus recent outbreak distance,1736,0,0.0022196802,0,group_ablation
+Minus recent outbreak distance,1738,0,0.0054302155,0,group_ablation
+Minus recent outbreak distance,1746,0,0.0033834197,0,group_ablation
+Minus recent outbreak distance,1770,0,0.001896557,0,group_ablation
+Minus recent outbreak distance,1772,0,0.003302879,0,group_ablation
+Minus recent outbreak distance,1795,0,0.00034484023,0,group_ablation
+Minus recent outbreak distance,1815,0,0.04301201,0,group_ablation
+Minus recent outbreak distance,1818,0,0.021733161,0,group_ablation
+Minus recent outbreak distance,1820,0,0.017709618,0,group_ablation
+Minus recent outbreak distance,1824,0,0.0008590827,0,group_ablation
+Minus recent outbreak distance,1827,0,0.00043566333,0,group_ablation
+Minus recent outbreak distance,1864,0,0.00044006898,0,group_ablation
+Minus recent outbreak distance,1866,0,0.012704052,0,group_ablation
+Minus recent outbreak distance,1878,0,0.001389747,0,group_ablation
+Minus recent outbreak distance,1884,0,0.0016122422,0,group_ablation
+Minus recent outbreak distance,1887,0,0.0036083881,0,group_ablation
+Minus recent outbreak distance,1903,0,0.00031697104,0,group_ablation
+Minus recent outbreak distance,1906,0,0.0012036837,0,group_ablation
+Minus recent outbreak distance,1915,0,0.0003502766,0,group_ablation
+Minus recent outbreak distance,1945,0,0.005089633,0,group_ablation
+Minus recent outbreak distance,1949,0,0.00076197076,0,group_ablation
+Minus recent outbreak distance,1973,0,0.002248179,0,group_ablation
+Minus road and built infrastructure,8,1,0.34445545,0,group_ablation
+Minus road and built infrastructure,12,1,0.9587984,1,group_ablation
+Minus road and built infrastructure,13,1,0.668961,1,group_ablation
+Minus road and built infrastructure,23,1,0.9543872,1,group_ablation
+Minus road and built infrastructure,32,1,0.17437458,0,group_ablation
+Minus road and built infrastructure,44,1,0.911043,1,group_ablation
+Minus road and built infrastructure,45,1,0.94774485,1,group_ablation
+Minus road and built infrastructure,46,1,0.99579597,1,group_ablation
+Minus road and built infrastructure,47,1,0.16960636,0,group_ablation
+Minus road and built infrastructure,64,1,0.65410864,1,group_ablation
+Minus road and built infrastructure,73,1,0.86439496,1,group_ablation
+Minus road and built infrastructure,78,1,0.7893607,1,group_ablation
+Minus road and built infrastructure,89,1,0.990549,1,group_ablation
+Minus road and built infrastructure,108,1,0.9295205,1,group_ablation
+Minus road and built infrastructure,119,1,0.9853436,1,group_ablation
+Minus road and built infrastructure,124,1,0.96482486,1,group_ablation
+Minus road and built infrastructure,125,1,0.99621385,1,group_ablation
+Minus road and built infrastructure,137,1,0.9967539,1,group_ablation
+Minus road and built infrastructure,138,1,0.99636686,1,group_ablation
+Minus road and built infrastructure,150,1,0.9916892,1,group_ablation
+Minus road and built infrastructure,158,1,0.23255122,0,group_ablation
+Minus road and built infrastructure,159,1,0.68437463,1,group_ablation
+Minus road and built infrastructure,164,1,0.8672441,1,group_ablation
+Minus road and built infrastructure,207,1,0.59651,1,group_ablation
+Minus road and built infrastructure,215,1,0.91102135,1,group_ablation
+Minus road and built infrastructure,227,1,0.9176632,1,group_ablation
+Minus road and built infrastructure,233,1,0.9353479,1,group_ablation
+Minus road and built infrastructure,246,1,0.9971264,1,group_ablation
+Minus road and built infrastructure,247,1,0.99623895,1,group_ablation
+Minus road and built infrastructure,255,1,0.988837,1,group_ablation
+Minus road and built infrastructure,269,1,0.9940447,1,group_ablation
+Minus road and built infrastructure,270,1,0.9935968,1,group_ablation
+Minus road and built infrastructure,271,1,0.99363035,1,group_ablation
+Minus road and built infrastructure,293,1,0.9854161,1,group_ablation
+Minus road and built infrastructure,329,1,0.9965598,1,group_ablation
+Minus road and built infrastructure,333,1,0.9902706,1,group_ablation
+Minus road and built infrastructure,346,1,0.83848196,1,group_ablation
+Minus road and built infrastructure,367,1,0.98770905,1,group_ablation
+Minus road and built infrastructure,368,1,0.5451281,1,group_ablation
+Minus road and built infrastructure,386,1,0.99295396,1,group_ablation
+Minus road and built infrastructure,387,1,0.9941983,1,group_ablation
+Minus road and built infrastructure,388,1,0.78519124,1,group_ablation
+Minus road and built infrastructure,409,1,0.91431403,1,group_ablation
+Minus road and built infrastructure,413,1,0.9504652,1,group_ablation
+Minus road and built infrastructure,414,1,0.9951709,1,group_ablation
+Minus road and built infrastructure,450,1,0.9976915,1,group_ablation
+Minus road and built infrastructure,451,1,0.99792457,1,group_ablation
+Minus road and built infrastructure,452,1,0.99782604,1,group_ablation
+Minus road and built infrastructure,457,1,0.73101765,1,group_ablation
+Minus road and built infrastructure,460,1,0.99183804,1,group_ablation
+Minus road and built infrastructure,479,1,0.97196317,1,group_ablation
+Minus road and built infrastructure,485,1,0.9800672,1,group_ablation
+Minus road and built infrastructure,491,1,0.94790214,1,group_ablation
+Minus road and built infrastructure,502,0,0.021197006,0,group_ablation
+Minus road and built infrastructure,505,0,0.067529395,0,group_ablation
+Minus road and built infrastructure,532,0,0.020608304,0,group_ablation
+Minus road and built infrastructure,537,0,0.028428517,0,group_ablation
+Minus road and built infrastructure,542,0,0.00330292,0,group_ablation
+Minus road and built infrastructure,554,0,0.14353874,0,group_ablation
+Minus road and built infrastructure,573,0,0.0010859217,0,group_ablation
+Minus road and built infrastructure,596,0,0.035440907,0,group_ablation
+Minus road and built infrastructure,598,0,0.011844561,0,group_ablation
+Minus road and built infrastructure,611,0,0.0012733496,0,group_ablation
+Minus road and built infrastructure,618,0,0.004798568,0,group_ablation
+Minus road and built infrastructure,625,0,0.01988793,0,group_ablation
+Minus road and built infrastructure,643,0,0.01283468,0,group_ablation
+Minus road and built infrastructure,650,0,0.059203424,0,group_ablation
+Minus road and built infrastructure,659,0,0.56928957,1,group_ablation
+Minus road and built infrastructure,687,0,0.00035760348,0,group_ablation
+Minus road and built infrastructure,710,0,0.29832938,0,group_ablation
+Minus road and built infrastructure,720,0,0.052979596,0,group_ablation
+Minus road and built infrastructure,736,0,0.0026565592,0,group_ablation
+Minus road and built infrastructure,737,0,0.020263795,0,group_ablation
+Minus road and built infrastructure,746,0,0.002892154,0,group_ablation
+Minus road and built infrastructure,749,0,0.0017821275,0,group_ablation
+Minus road and built infrastructure,761,0,0.012799439,0,group_ablation
+Minus road and built infrastructure,792,0,0.020731257,0,group_ablation
+Minus road and built infrastructure,805,0,0.13206148,0,group_ablation
+Minus road and built infrastructure,811,0,0.0035257814,0,group_ablation
+Minus road and built infrastructure,814,0,0.001101946,0,group_ablation
+Minus road and built infrastructure,818,0,0.5506488,1,group_ablation
+Minus road and built infrastructure,824,0,0.0309378,0,group_ablation
+Minus road and built infrastructure,831,0,0.003340923,0,group_ablation
+Minus road and built infrastructure,871,0,0.0022640065,0,group_ablation
+Minus road and built infrastructure,891,0,0.015227306,0,group_ablation
+Minus road and built infrastructure,895,0,0.010182107,0,group_ablation
+Minus road and built infrastructure,901,0,0.01174294,0,group_ablation
+Minus road and built infrastructure,916,0,0.0053320583,0,group_ablation
+Minus road and built infrastructure,922,0,0.21706206,0,group_ablation
+Minus road and built infrastructure,929,0,0.00017720193,0,group_ablation
+Minus road and built infrastructure,941,0,0.07037974,0,group_ablation
+Minus road and built infrastructure,948,0,0.0018455453,0,group_ablation
+Minus road and built infrastructure,958,0,0.0321604,0,group_ablation
+Minus road and built infrastructure,964,0,0.23722376,0,group_ablation
+Minus road and built infrastructure,969,0,0.0018258664,0,group_ablation
+Minus road and built infrastructure,971,0,0.0042408383,0,group_ablation
+Minus road and built infrastructure,980,0,0.656767,1,group_ablation
+Minus road and built infrastructure,982,0,0.05825598,0,group_ablation
+Minus road and built infrastructure,1007,0,0.0023366038,0,group_ablation
+Minus road and built infrastructure,1014,0,0.0063155196,0,group_ablation
+Minus road and built infrastructure,1019,0,0.0075418213,0,group_ablation
+Minus road and built infrastructure,1023,0,0.18177025,0,group_ablation
+Minus road and built infrastructure,1024,0,0.0008447249,0,group_ablation
+Minus road and built infrastructure,1029,0,0.0011992274,0,group_ablation
+Minus road and built infrastructure,1032,0,0.0005915522,0,group_ablation
+Minus road and built infrastructure,1047,0,0.035132278,0,group_ablation
+Minus road and built infrastructure,1049,0,0.00096416264,0,group_ablation
+Minus road and built infrastructure,1063,0,0.0060286145,0,group_ablation
+Minus road and built infrastructure,1087,0,0.080786176,0,group_ablation
+Minus road and built infrastructure,1099,0,0.00049685105,0,group_ablation
+Minus road and built infrastructure,1101,0,0.0003646059,0,group_ablation
+Minus road and built infrastructure,1103,0,0.018651588,0,group_ablation
+Minus road and built infrastructure,1107,0,0.017730925,0,group_ablation
+Minus road and built infrastructure,1123,0,0.0021768515,0,group_ablation
+Minus road and built infrastructure,1149,0,0.0036959911,0,group_ablation
+Minus road and built infrastructure,1171,0,0.039654564,0,group_ablation
+Minus road and built infrastructure,1174,0,0.0044445107,0,group_ablation
+Minus road and built infrastructure,1177,0,0.04387538,0,group_ablation
+Minus road and built infrastructure,1191,0,0.0044580577,0,group_ablation
+Minus road and built infrastructure,1193,0,0.0034874089,0,group_ablation
+Minus road and built infrastructure,1195,0,0.41081125,0,group_ablation
+Minus road and built infrastructure,1212,0,0.0010345125,0,group_ablation
+Minus road and built infrastructure,1246,0,0.012175491,0,group_ablation
+Minus road and built infrastructure,1252,0,0.007431626,0,group_ablation
+Minus road and built infrastructure,1275,0,0.008994919,0,group_ablation
+Minus road and built infrastructure,1276,0,0.0019620527,0,group_ablation
+Minus road and built infrastructure,1278,0,0.00094234705,0,group_ablation
+Minus road and built infrastructure,1289,0,0.040771484,0,group_ablation
+Minus road and built infrastructure,1299,0,0.09968816,0,group_ablation
+Minus road and built infrastructure,1314,0,0.0060925824,0,group_ablation
+Minus road and built infrastructure,1315,0,0.083558194,0,group_ablation
+Minus road and built infrastructure,1332,0,0.02137369,0,group_ablation
+Minus road and built infrastructure,1339,0,0.07569795,0,group_ablation
+Minus road and built infrastructure,1354,0,0.32106662,0,group_ablation
+Minus road and built infrastructure,1364,0,0.0003009473,0,group_ablation
+Minus road and built infrastructure,1375,0,0.0004839081,0,group_ablation
+Minus road and built infrastructure,1391,0,0.0039668474,0,group_ablation
+Minus road and built infrastructure,1398,0,0.004673397,0,group_ablation
+Minus road and built infrastructure,1406,0,0.0034751645,0,group_ablation
+Minus road and built infrastructure,1407,0,0.005036582,0,group_ablation
+Minus road and built infrastructure,1408,0,0.44109005,0,group_ablation
+Minus road and built infrastructure,1411,0,0.055821486,0,group_ablation
+Minus road and built infrastructure,1420,0,0.005767819,0,group_ablation
+Minus road and built infrastructure,1424,0,0.023239223,0,group_ablation
+Minus road and built infrastructure,1429,0,0.0014149501,0,group_ablation
+Minus road and built infrastructure,1435,0,0.0045201057,0,group_ablation
+Minus road and built infrastructure,1437,0,0.24562092,0,group_ablation
+Minus road and built infrastructure,1438,0,0.13824779,0,group_ablation
+Minus road and built infrastructure,1442,0,0.014677517,0,group_ablation
+Minus road and built infrastructure,1452,0,0.0028936148,0,group_ablation
+Minus road and built infrastructure,1458,0,0.30656,0,group_ablation
+Minus road and built infrastructure,1463,0,0.0018446373,0,group_ablation
+Minus road and built infrastructure,1473,0,0.005752638,0,group_ablation
+Minus road and built infrastructure,1474,0,0.000263905,0,group_ablation
+Minus road and built infrastructure,1475,0,0.0001990865,0,group_ablation
+Minus road and built infrastructure,1479,0,0.06418048,0,group_ablation
+Minus road and built infrastructure,1482,0,0.00072715175,0,group_ablation
+Minus road and built infrastructure,1487,0,0.0025268784,0,group_ablation
+Minus road and built infrastructure,1507,0,0.0015532486,0,group_ablation
+Minus road and built infrastructure,1510,0,0.0012142204,0,group_ablation
+Minus road and built infrastructure,1517,0,0.00043665414,0,group_ablation
+Minus road and built infrastructure,1523,0,0.063256346,0,group_ablation
+Minus road and built infrastructure,1547,0,0.0013031692,0,group_ablation
+Minus road and built infrastructure,1549,0,0.008839047,0,group_ablation
+Minus road and built infrastructure,1552,0,0.0054465337,0,group_ablation
+Minus road and built infrastructure,1559,0,0.008402085,0,group_ablation
+Minus road and built infrastructure,1572,0,0.007054093,0,group_ablation
+Minus road and built infrastructure,1576,0,0.0016664363,0,group_ablation
+Minus road and built infrastructure,1580,0,0.011252568,0,group_ablation
+Minus road and built infrastructure,1592,0,0.0019491155,0,group_ablation
+Minus road and built infrastructure,1597,0,0.0021388503,0,group_ablation
+Minus road and built infrastructure,1602,0,0.005936869,0,group_ablation
+Minus road and built infrastructure,1608,0,0.0014467053,0,group_ablation
+Minus road and built infrastructure,1612,0,0.0014062994,0,group_ablation
+Minus road and built infrastructure,1621,0,0.003027134,0,group_ablation
+Minus road and built infrastructure,1632,0,0.0047798157,0,group_ablation
+Minus road and built infrastructure,1634,0,0.006926419,0,group_ablation
+Minus road and built infrastructure,1641,0,0.7803004,1,group_ablation
+Minus road and built infrastructure,1653,0,0.0024551211,0,group_ablation
+Minus road and built infrastructure,1655,0,0.0060943323,0,group_ablation
+Minus road and built infrastructure,1662,0,0.001209725,0,group_ablation
+Minus road and built infrastructure,1665,0,0.0013618798,0,group_ablation
+Minus road and built infrastructure,1668,0,0.20652476,0,group_ablation
+Minus road and built infrastructure,1672,0,0.018527236,0,group_ablation
+Minus road and built infrastructure,1674,0,0.01266089,0,group_ablation
+Minus road and built infrastructure,1676,0,0.005759878,0,group_ablation
+Minus road and built infrastructure,1681,0,0.027095329,0,group_ablation
+Minus road and built infrastructure,1692,0,0.002731745,0,group_ablation
+Minus road and built infrastructure,1700,0,0.0019771042,0,group_ablation
+Minus road and built infrastructure,1724,0,0.0006175446,0,group_ablation
+Minus road and built infrastructure,1736,0,0.012121694,0,group_ablation
+Minus road and built infrastructure,1738,0,0.0077907583,0,group_ablation
+Minus road and built infrastructure,1746,0,0.004377095,0,group_ablation
+Minus road and built infrastructure,1770,0,0.003780875,0,group_ablation
+Minus road and built infrastructure,1772,0,0.008366109,0,group_ablation
+Minus road and built infrastructure,1795,0,0.0015860973,0,group_ablation
+Minus road and built infrastructure,1815,0,0.014952739,0,group_ablation
+Minus road and built infrastructure,1818,0,0.025438283,0,group_ablation
+Minus road and built infrastructure,1820,0,0.016658595,0,group_ablation
+Minus road and built infrastructure,1824,0,0.0013115541,0,group_ablation
+Minus road and built infrastructure,1827,0,0.0010205363,0,group_ablation
+Minus road and built infrastructure,1864,0,0.0016219831,0,group_ablation
+Minus road and built infrastructure,1866,0,0.029254489,0,group_ablation
+Minus road and built infrastructure,1878,0,0.0029525666,0,group_ablation
+Minus road and built infrastructure,1884,0,0.0033240041,0,group_ablation
+Minus road and built infrastructure,1887,0,0.0013393537,0,group_ablation
+Minus road and built infrastructure,1903,0,0.00071887707,0,group_ablation
+Minus road and built infrastructure,1906,0,0.0014698158,0,group_ablation
+Minus road and built infrastructure,1915,0,0.00067281246,0,group_ablation
+Minus road and built infrastructure,1945,0,0.0010780139,0,group_ablation
+Minus road and built infrastructure,1949,0,0.00067326816,0,group_ablation
+Minus road and built infrastructure,1973,0,0.0018467369,0,group_ablation

@@ -1,0 +1,5 @@
+model,brier_score,mean_predicted_risk,observed_prevalence
+Set 1 Static Baseline,0.06236713379621506,0.3088152,0.25
+Set 2 Static + Weather,0.06588448584079742,0.2851325,0.25
+Set 3 Static + Weather + Dynamic Satellite,0.02893969975411892,0.27086598,0.25
+Set 4 Full Dynamic Model,0.024926315993070602,0.25869185,0.25

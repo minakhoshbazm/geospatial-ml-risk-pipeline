@@ -1,0 +1,13 @@
+Month_Num,Month_Name,Recorded_Outbreaks,Season,Percentage_of_Total
+1,Jan,24,Winter (Post-Migration / Freeze),4.8582995951417
+2,Feb,10,Winter (Post-Migration / Freeze),2.0242914979757085
+3,Mar,20,Spring (Northward Migration),4.048582995951417
+4,Apr,38,Spring (Northward Migration),7.6923076923076925
+5,May,50,Spring (Northward Migration),10.121457489878543
+6,Jun,14,Summer (Breeding / Quiescence),2.834008097165992
+7,Jul,7,Summer (Breeding / Quiescence),1.417004048582996
+8,Aug,6,Summer (Breeding / Quiescence),1.214574898785425
+9,Sep,62,Autumn (Southward Migration Peak),12.550607287449392
+10,Oct,101,Autumn (Southward Migration Peak),20.445344129554655
+11,Nov,108,Autumn (Southward Migration Peak),21.86234817813765
+12,Dec,54,Winter (Post-Migration / Freeze),10.931174089068826

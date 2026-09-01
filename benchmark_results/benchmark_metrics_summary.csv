@@ -1,0 +1,5 @@
+Model Architecture,Spatial AUC-ROC,Spatial PR-AUC,Brier Score (Calib),Sensitivity @ 90% Spec,F1-Score
+Tuned XGBoost (Baseline),0.9969,0.9628,0.0199,1.0,0.8354
+TabM (Deep Tabular Neural Net),0.9931,0.9287,0.0182,1.0,0.8696
+Bagging PU Learning,0.9941,0.9353,0.0366,1.0,0.7273
+Spatial Residual Hybrid,0.9497,0.723,0.0472,0.7879,0.5897

@@ -67,37 +67,34 @@ To prevent this, this pipeline implements `FoldPreprocessor`, a custom scikit-le
     *   To improve model interpretability and reduce collinearity, a pairwise correlation matrix is computed for all numerical columns in the training fold.
     *   If two predictors exceed the correlation threshold ($|r| > 0.90$), the collinear feature is dropped. This reduces model complexity and prevents split bias in tree models.
 
+-### 3. Multi-Model Benchmark & Spatial Cross-Validation
+The pipeline automatically selects hyper-parameters, evaluates features, and benchmarks five diverse modeling architectures using rigorous spatial block cross-validation:
+
+*   **Benchmarked Models**: 
+    1. Tuned XGBoost (Baseline)
+    2. LightGBM (Gradient Boosted Trees)
+    3. Random Forest (Balanced Ensemble)
+    4. TabM (Deep Tabular Neural Network)
+    5. Bagging PU Learning (Positive-Unlabeled)
+*   **Spatial Block Cross-Validation**: To prevent spatial autocorrelation leakage, the study area is divided into K-means spatial clusters, and models are evaluated using Leave-One-Group-Out (LOGO) cross-validation.
+*   **Interpretation & SHAP**: Evaluates feature relevance on the spatial holdout splits by calculating the decrease in PR-AUC score when a feature's values are randomly shuffled. SHAP (SHapley Additive exPlanations) is used to interpret the 5-model ensemble.
+*   **Conceptual Ablation Analysis**: Systematically drops conceptual feature groups (e.g., "Without Satellite EO") from the full model to observe the exact marginal drop in classification metrics.
+
 ---
 
-### 3. Feature Selection & Model Evaluation
-The pipeline automatically selects hyper-parameters and evaluates features using several robust methods:
-
-*   **Tuning via Stratified CV**: Hyperparameters (number of estimators, max depth, learning rate, subsample ratios, and L2 regularization) are optimized using 3-fold stratified cross-validation on `average_precision` (PR-AUC) as the primary metric.
-*   **XGBoost Gain Importance**: Tracks feature importance based on fractional information gain splits during tree construction.
-*   **Permutation Feature Importance**: Evaluates feature relevance on the prospective test split by calculating the decrease in PR-AUC score when a feature's values are randomly shuffled. This captures complex feature interactions.
-*   **Conceptual Ablation Analysis**: Systematically drops conceptual feature groups (e.g., "Minus Weather" or "Minus Dynamic Satellite") from the full model to observe the exact marginal drop in classification metrics.
-
----
-
-## 📂 Repository Structure
+## 📁 Repository Structure
 
 ```directory
 ├── results/                                              # Output metrics, models, and plots
-│   ├── final_xgboost_models/                             # Saved joblib model binaries (Sets 1-4)
-│   ├── plots/                                            # Performance curves, error maps, and importance plots
-│   │   ├── temporal_precision_recall_curves.png
-│   │   ├── spatial_prediction_error_map_full_dynamic_xgboost.png
-│   │   ├── grouped_feature_importance_set4.png
-│   │   └── ...
-│   ├── tables/                                           # Generated performance metrics (LaTeX, Markdown, CSV)
-│   └── ... metrics summaries (CSVs)
+├── benchmark_results/                                    # 5-Model ensemble maps and ablation results
 ├── .gitignore                                            # Git ignore file (excludes virtual envs, temp files, and data)
 ├── LICENSE                                               # Repository license
 ├── README.md                                             # Project README
-├── run_rq1_dynamic_predictors.py                         # Core model training, tuning, and evaluation script
-├── summarize_dynamic_generalizability.py                  # Aggregates spatial/temporal generalization metrics
-├── summarize_uncertainty_results.py                      # Computes bootstrap confidence intervals
-└── make_grouped_importance_plot.R                        # R script for grouped feature importance plotting
+├── benchmark_5models_spatial_cv.py                       # Core 5-model spatial CV benchmarking
+├── generate_all_model_risk_maps.py                       # Generates Canada-wide ensemble risk maps
+├── run_satellite_static_impact_analysis.py               # Feature modality ablation analysis
+├── generate_additional_scientific_figures.py             # Generates scientific evaluation curves and SHAP
+└── ...                                                   # Additional utility and plotting scripts
 ```
 
 > **Note on Data Privacy**: The source dataset containing raw spatiotemporal coordinator coordinates and outbreak metadata is confidential and excluded from the public repository via `.gitignore`. 
@@ -122,16 +119,20 @@ pip install numpy pandas scikit-learn xgboost joblib matplotlib seaborn pillow
 ```
 
 ### 3. Run the Pipeline
-To train the nested feature models, run GridSearchCV hyperparameter optimization, perform spatial cross-validation, and execute ablation studies:
+To benchmark the 5 models using spatial block cross-validation:
 ```bash
-python run_rq1_dynamic_predictors.py
+python benchmark_5models_spatial_cv.py
 ```
-*This script will output optimized model binaries (`results/final_xgboost_models/`) and metric plots (`results/plots/`).*
 
-To aggregate generalizability tables and calculate bootstrap confidence intervals:
+To generate the national ensemble risk maps and epistemic uncertainty maps:
 ```bash
-python summarize_dynamic_generalizability.py
-python summarize_uncertainty_results.py
+python generate_all_model_risk_maps.py
+python generate_additional_scientific_figures.py
+```
+
+To run the satellite versus static modality ablation analysis:
+```bash
+python run_satellite_static_impact_analysis.py
 ```
 
 ---
@@ -140,23 +141,30 @@ python summarize_uncertainty_results.py
 
 Here are some of the evaluation plots generated by the pipeline:
 
-### 1. Classification Metrics: Precision-Recall Curves
-Because disease outbreaks represent rare events, PR curves are used to measure baseline classifier performance. The full dynamic model achieves a **PR-AUC of 0.987** on the prospective temporal test set.
+### 1. Classification Metrics: Surveillance Efficiency
+Because disease outbreaks represent rare events, Surveillance Efficiency (Gain Curves) and PR-AUC are used to measure baseline classifier performance across the 5 models.
 <p align="center">
-  <img src="results/plots/temporal_precision_recall_curves.png" width="70%" alt="Precision-Recall Curves">
+  <img src="benchmark_results/surveillance_cumulative_gain_curve.png" width="70%" alt="Surveillance Efficiency">
 </p>
 
-### 2. Pipeline Interpretability: Grouped Feature Importance
-Summed XGBoost gain importances grouped by their conceptual categories. Dynamic land-cover and NDVI dynamics hold the highest predictive gain in the model.
+### 2. Pipeline Interpretability: SHAP Feature Importance
+Summed SHAP importance grouped by their conceptual categories. Dynamic land-cover, climate, and wild bird dynamics hold significant predictive gain in the model ensemble.
 <p align="center">
-  <img src="results/plots/grouped_feature_importance_set4.png" width="75%" alt="Grouped Feature Importance">
+  <img src="benchmark_results/shap_feature_importance_breakdown.png" width="75%" alt="Grouped Feature Importance">
 </p>
 
-### 3. Spatial Auditing: Prediction Error Map
-Visualizes the spatial distribution of True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN) to diagnose geographic bias.
+### 3. Spatial Auditing: Epistemic Uncertainty Map
+Visualizes the spatial geographic disagreement (Standard Deviation) across all 5 models to diagnose prediction confidence.
 <p align="center">
-  <img src="results/plots/spatial_prediction_error_map_full_dynamic_xgboost.png" width="80%" alt="Spatial Prediction Error Map">
+  <img src="benchmark_results/multi_model_spatial_uncertainty_map.png" width="80%" alt="Spatial Uncertainty Map">
 </p>
+
+---
+
+## 💾 Data Availability (Zenodo Archive)
+For reproducibility, the fully aggregated feature matrix, geospatial evaluation grids, and frozen cross-validation indices are archived on Zenodo. Due to data privacy constraints regarding exact commercial poultry farm locations, spatial coordinates have been generalized (jittered) in the public release.
+
+**Zenodo DOI**: *(To be assigned upon publication)*
 
 ---
 

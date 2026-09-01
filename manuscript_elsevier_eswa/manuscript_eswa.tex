@@ -1,0 +1,583 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[section]{placeins}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\captionsetup{font=small,labelfont=bf}
+
+\journal{Expert Systems with Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Spatiotemporal Machine Learning and Deep Tabular Architectures for Avian Influenza Risk Surveillance in Canada: Multi-Modal Earth Observation and Spatial Generalizability}
+
+\author[1]{Mina Khoshbazm-Farimani}
+\author[2]{Shayan Sharif}
+\author[3]{Amir A. Aliabadi}
+\author[1]{Yan Yan}
+\author[1]{Rozita Dara\corref{cor1}}
+\ead{drozita@uoguelph.ca}
+
+\cortext[cor1]{Corresponding author}
+
+\affiliation[1]{organization={School of Computer Science, University of Guelph},
+    city={Guelph},
+    state={Ontario},
+    country={Canada}}
+\affiliation[2]{organization={Department of Population Medicine, Ontario Veterinary College, University of Guelph},
+    city={Guelph},
+    state={Ontario},
+    country={Canada}}
+\affiliation[3]{organization={Department of Mechanical Engineering, University of Guelph},
+    city={Guelph},
+    state={Ontario},
+    country={Canada}}
+
+\begin{abstract}
+Highly Pathogenic Avian Influenza (HPAI) represents a substantial threat to poultry production, wildlife conservation, and food security. Spatial recorded-outbreak risk is associated with time-varying environmental and meteorological factors that affect wild waterfowl stopovers, local habitat use, and environmental virus persistence. However, many existing spatial epidemiological assessments rely primarily on long-term environmental summaries, conventional statistical or machine-learning models, and validation strategies that may not adequately account for spatial and temporal dependence.
+
+This study presents a spatiotemporal machine-learning framework for predicting recorded poultry HPAI outbreak risk across a standardized $10\,\text{km} \times 10\,\text{km}$ grid in Canada. The framework couples dynamic satellite Earth Observation data (multi-temporal Sentinel-2 and Landsat vegetation indices and surface-water dynamics) with ERA5 atmospheric reanalysis, GBIF-derived wild waterfowl sighting-density proxies, poultry demographic layers, and recent outbreak proximity (97 total features). We benchmark five machine-learning architectures: Tuned XGBoost, Modern Deep Tabular Neural Networks (TabM), Bagging Positive-Unlabeled (PU) Learning with Elkan--Noto adjustment, LightGBM, and Balanced Random Forests.
+
+Model evaluation was conducted under strict spatial and temporal partitioning to mitigate information leakage. Under spatially blocked 5-fold cross-validation, models achieved strong predictive discrimination, with LightGBM reaching $\text{PR-AUC} = 0.950$, $\text{ROC-AUC} = 0.980$, and a $\text{Brier score} = 0.050$. Feature ablation demonstrated that removing dynamic Earth Observation variables reduced PR-AUC by approximately 0.10 (from 0.9438 to 0.8455), while PU learning effectively accounted for unlabelled background contamination. The framework maintained stable performance across background sampling ratios from 1:1 to 1:10, demonstrated geographic generalizability across diverse eco-zones in Leave-One-Province-Out validation ($\text{PR-AUC} \ge 0.887$ for the best architecture per province; full model-by-province matrix reported in Supplementary Table~S1), and retained high accuracy under forward-time evaluation ($\text{PR-AUC} = 0.981$, $\text{ROC-AUC} = 0.992$), noting that recurring grid cells between temporal splits may contribute to this result. Under the 1:3 case-control sampling ratio used in spatial cross-validation, the top 10\% of ranked grid cells captured approximately 40\% of held-out outbreaks. These findings indicate that integrating dynamic Earth Observation streams into spatially partitioned machine-learning workflows substantially improves rare-event epidemiological recorded-outbreak risk mapping and supports targeted veterinary surveillance.
+\end{abstract}
+
+\begin{keyword}
+Avian Influenza \sep Spatiotemporal Risk Modeling \sep Deep Tabular Learning (TabM) \sep Positive-Unlabeled Learning \sep Remote Sensing \sep Spatial Generalizability \sep Expert Systems in Epidemiology
+\end{keyword}
+
+\end{frontmatter}
+
+\FloatBarrier
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Background and Epidemiological Burden}
+Highly Pathogenic Avian Influenza (HPAI), predominantly driven by the Eurasian-origin H5Nx clade 2.3.4.4b lineage, has precipitated unprecedented global epizootics in domestic poultry and widespread panzootic mortality across wild avian species \citep{33,22}. Since its transboundary introduction into North America in late 2021, the virus has disseminated across all four major continental migratory flyways (Atlantic, Mississippi, Central, and Pacific), infecting millions of commercial birds and inflicting multi-billion-dollar economic losses through mass culling, quarantine restrictions, and international trade disruptions \citep{alkie2022characterization}. In Canada, recurrent epidemic waves across diverse agro-ecological zones---ranging from the high-density poultry corridors of British Columbia's Fraser Valley to expansive Prairie agricultural basins and Eastern mixed farming regions---have exposed the profound vulnerabilities of commercial livestock systems to wildlife-mediated virus introductions \citep{alkie2022characterization,walsh2017landscape}. 
+
+Wild waterfowl belonging to the orders Anseriformes (ducks, geese, swans) and Charadriiformes (gulls, shorebirds) represent the evolutionary reservoir hosts of avian influenza viruses \citep{si2013spatiotemporal,alban2022avian}. During seasonal migration, these aquatic species aggregate in high densities across freshwater wetlands, river basins, and post-harvest agricultural croplands, shedding infectious viral particles into shared surface waters and vegetation \citep{machalaba2015emerging,SurfaceWater}. Consequently, environmental interfaces where intensive domestic poultry operations intersect with migratory bird stopover habitats represent the critical spatial loci associated with elevated recorded outbreak risk \citep{ward2009environmental,glw}. Proactive disease prevention and national biosecurity readiness necessitate computational expert systems capable of generating fine-scale, spatiotemporally dynamic recorded-outbreak risk forecasts to guide targeted surveillance, environmental sampling, and early veterinary interventions prior to outbreak escalation \citep{dhingra2016geographical,curceac2022temporal}.
+
+\subsection{Computational and Methodological Challenges}
+Developing robust machine learning decision-support architectures for geospatial disease prediction entails overcoming five critical methodological hurdles:
+\begin{enumerate}
+    \item \textbf{Severe Class Imbalance and False-Negative Contamination:} Confirmed poultry outbreak premises represent rare spatial occurrences embedded within tens of thousands of candidate geographic grid cells. In observational surveillance records, non-outbreak locations sampled as background controls cannot be confirmed as biological negatives due to potential undetected wildlife infections or farm biosecurity barriers, creating label uncertainty and false-negative contamination \citep{elkan2008learning,bekker2020learning,sudo}.
+    \item \textbf{Spatial Autocorrelation and Evaluation Leakage:} Environmental predictors and outbreak points exhibit strong geographic clustering. Standard random $k$-fold cross-validation allows models to exploit spatial proximity by memorizing localized coordinate clusters rather than learning genuine environmental associations with outbreak occurrence, generating overly optimistic and non-generalizable validation metrics \citep{roberts2017cross,meyer2019importance,valavi2019blockcv}.
+    \item \textbf{Multi-Modal Earth Observation Dynamics:} Environmental transmission risk is governed by high-dimensional, rapidly fluctuating surface conditions (such as dynamic Normalized Difference Vegetation Index [NDVI], surface water inundation frequency, and flooded cropland extent) interacting nonlinearly with meteorological regimes and host demographics \citep{xue2021remote,era5,gilbert2018global}. Conventional static spatial risk models fail to capture these intra-seasonal dynamics.
+    \item \textbf{Out-of-Distribution Provincial Transferability:} Veterinary agencies require models that generalize reliably across distinct provincial jurisdictions with disparate climatic, hydrological, and production characteristics without catastrophic performance decay.
+    \item \textbf{Temporal Lookahead Bias and Real-Time Early Warning:} To function as prospective operational surveillance tools, models must be rigorously validated out-of-time (training exclusively on historical seasons and forecasting future epidemic waves) without temporal data leakage \citep{curceac2022temporal}.
+\end{enumerate}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_framework_revised.png}
+    \caption{Detailed architectural schematic of the end-to-end spatiotemporal machine learning surveillance pipeline. The framework ingests 97 multi-modal Earth observation, climate, and infrastructural features, processes them through a fold-internal preprocessing pipeline (including spatial block clustering, collinearity pruning, and robust standardization), and systematically benchmarks five predictive paradigms (Tuned XGBoost, TabM, Bagging PU Learning, LightGBM, and Balanced Random Forest). Models are evaluated across multi-dimensional spatial, temporal, and geographic protocols to generate high-resolution recorded-outbreak risk surfaces for surveillance prioritization. Note that predictor features aggregated at 50\,km radii share spatial support across nearby fold boundaries; implications for leakage control are discussed in the Limitations.}
+    \label{fig:framework_overview}
+\end{figure*}
+
+\subsection{Contributions of this Work}
+To address these fundamental challenges, this paper presents an end-to-end spatiotemporal machine learning and deep tabular surveillance framework (Figure~\ref{fig:framework_overview}). The primary contributions of this work are fourfold:
+\begin{enumerate}
+    \item \textbf{Five-Paradigm Machine Learning Benchmark:} We systematically implement and benchmark five distinct predictive architectures: Modern Deep Tabular Neural Networks with Parameter-Efficient Multi-Embeddings (\textbf{TabM}) \citep{gorishniy2024tabm}, Bagging Positive-Unlabeled (\textbf{PU}) Learning with Elkan-Noto prior estimation \citep{elkan2008learning,mordelet2014bagging}, Cost-Sensitive Tuned \textbf{XGBoost} \citep{chen2016xgboost}, \textbf{LightGBM} \citep{ke2017lightgbm}, and Balanced \textbf{Random Forest} \citep{breiman2001random,chen2004using}.
+    \item \textbf{Multi-Modal Earth Observation Integration (97 Predictors):} We construct a unified high-resolution ($10\,\text{km}$) spatiotemporal feature universe integrating multi-temporal Sentinel-2 and Landsat dynamic indices, JRC Global Surface Water dynamics, GBIF wild bird migration densities, ERA5 climate reanalysis, and Gridded Livestock of the World (GLW4) poultry densities.
+    \item \textbf{Rigorous Multi-Dimensional Validation Protocols:} We conduct five strict, leak-free validation experiments: (i) 5-fold spatial cluster block cross-validation; (ii) Earth Observation modality ablation; (iii) background imbalance ratio sensitivity ($1:1$ to $1:10$); (iv) Leave-One-Province-Out (LOPO) geographic transferability across six Canadian jurisdictions; and (v) multi-year forward-time out-of-time forecasting.
+    \item \textbf{Operational Risk Mapping and Surveillance Prioritization:} We generate nationwide wall-to-wall recorded-outbreak risk maps for the peak autumn migration window (October 27, 2025) and evaluate surveillance efficiency curves quantifying outbreak capture as a function of geographic coverage.
+\end{enumerate}
+
+\FloatBarrier
+\section{Related Work}
+\label{sec:related_work}
+
+\subsection{Spatial and Spatiotemporal Modeling in Avian Epidemiology}
+Geospatial risk modeling has evolved substantially over the past two decades from descriptive spatial clustering and ecological niche modeling to sophisticated machine learning systems \citep{glw,dhingra2016geographical}. Early epidemiological studies predominantly utilized generalized linear models (GLM) and generalized additive models (GAM) to identify static associations between poultry densities, road proximity, and inland water bodies \citep{ward2009environmental}. While interpretable, these parametric approaches struggle with high-dimensional feature spaces and complex non-linear interactions characteristic of continental eco-epidemiological systems.
+
+The adoption of tree-based ensembles, notably Maximum Entropy (MaxEnt) and Boosted Regression Trees (BRT), established significant improvements in species distribution and pathogen suitability mapping \citep{sudo1,walsh2017landscape}. For example, \citet{dhingra2016geographical} mapped global H5N1 and H5Nx suitability using boosted decision trees, demonstrating that waterfowl distribution and domestic duck density represent dominant continental predictors. However, most existing continental frameworks rely on static, multi-year averaged climatological and environmental rasters, thereby obscuring rapid intra-seasonal fluctuations in surface water inundation, crop phenology, and migratory stopover timing \citep{curceac2022temporal,xue2021remote}.
+
+\subsection{Positive-Unlabeled (PU) Learning and Presence-Only Spatial Modeling}
+A pervasive challenge in spatial disease surveillance is the absence of confirmed negative ground-truth observations \citep{sudo,bekker2020learning}. Confirmed outbreak premises represent positive instances ($y=1$), whereas unsampled or non-reporting grid cells constitute unlabelled background locations ($s=0$) rather than true disease-free refugia. Standard binary classification losses (e.g., standard log-loss) assume that all background instances are true negatives ($y=0$), introducing substantial label contamination and penalizing models that identify high-risk environmental zones where outbreaks have not yet been detected \citep{elkan2008learning}.
+
+To resolve this limitation, Positive-Unlabeled (PU) learning algorithms estimate the underlying probability of class membership from positive and unlabelled data \citep{mordelet2014bagging,bekker2020learning}. \citet{elkan2008learning} demonstrated that if positive instances are selected completely at random (the "selected completely at random" [SCAR] assumption), the true class probability $P(y=1|\mathbf{x})$ is proportional to the unlabelled posterior $P(s=1|\mathbf{x})$ divided by the constant label frequency $c = P(s=1|y=1)$. In spatial ecology and epidemiology, Bagging PU approaches \citep{mordelet2014bagging} have shown strong empirical efficacy by iteratively sampling random unlabelled subsets to treat unlabelled contamination as label noise. In this paper, we directly benchmark Bagging PU Learning against supervised gradient boosting and deep tabular neural networks.
+
+\subsection{Deep Tabular Learning and Gradient Boosted Decision Trees}
+Tree-based gradient boosting algorithms, particularly XGBoost \citep{chen2016xgboost} and LightGBM \citep{ke2017lightgbm}, have long maintained benchmark supremacy over standard deep neural networks on tabular datasets due to their intrinsic handling of unnormalized numerical features, sparse missingness, and axis-aligned decision boundaries. However, recent breakthroughs in deep tabular learning---most notably Modern Deep Tabular Ensembles (\textbf{TabM}) \citep{gorishniy2024tabm}---have challenged this paradigm. TabM introduces parameter-efficient mini-ensemble embeddings where input features are transformed through separate feature-wise embedding layers and processed via multi-head batch transformations with shared backbones. This architecture enables deep neural networks to learn rich, non-linear feature interactions without overfitting to small-to-medium tabular sample sizes. To our knowledge, this study represents the first application of TabM to continental spatiotemporal epidemiological surveillance.
+
+\subsection{Earth Observation and Dynamic Remote Sensing in Disease Surveillance}
+Dynamic satellite Earth Observation (EO) provides continuous, multi-spectral measurements of terrestrial ecosystems at high spatial and temporal resolutions \citep{SurfaceWater,xue2021remote}. Optical sensors (Sentinel-2 MSI, Landsat-8/9 OLI) capture vegetation vigor and agricultural crop phenology through vegetation indices such as NDVI, which serve as critical indicators of waterfowl foraging grounds in post-harvest agricultural landscapes \citep{machalaba2015emerging}. Concurrently, the Joint Research Centre (JRC) Global Surface Water dataset \citep{SurfaceWater} captures surface water dynamics, seasonal wetland flooding, and shoreline fluctuations. When coupled with atmospheric reanalysis products (ERA5-Land) \citep{era5} and biodiversity observation networks (GBIF) \citep{sullivan2014ebird}, dynamic remote sensing enables real-time characterization of ecological transmission interfaces.
+
+\subsection{Spatial Cross-Validation and Methodological Integrity}
+In spatial machine learning, ignoring spatial autocorrelation induces severe optimistic bias \citep{roberts2017cross,meyer2019importance}. When training and test instances are randomly sampled across the same geographic region, models exploit spatial coordinates and localized environmental gradients, yielding inflated accuracy metrics that collapse during deployment in new regions \citep{valavi2019blockcv}. Spatial block cross-validation partitions study domains into contiguous geographic blocks, ensuring complete spatial isolation between training and validation folds. Furthermore, evaluating models via Leave-One-Province-Out (LOPO) geographic holdouts and forward-time out-of-time testing guarantees rigorous assessment of spatial transferability and prospective forecasting reliability.
+
+\FloatBarrier
+\section{Materials and Multi-Modal Data Preprocessing}
+\label{sec:data}
+
+\subsection{Study Domain and Observational Outbreak Dataset}
+The study domain encompasses the national territory of Canada discretized into a standardized $10\,\text{km} \times 10\,\text{km}$ fishnet grid ($54,878$ candidate terrestrial cells). Confirmed poultry HPAI outbreaks ($N = 494$) recorded by the Canadian Food Inspection Agency (CFIA) between December 2021 and December 2025 were georeferenced and aggregated to grid cells. In accordance with epidemiological case-control surveillance designs, a $1:3$ baseline ratio of background pseudo-absences ($N = 1,482$) was sampled across grid cells possessing poultry host populations outside active outbreak buffers (10\,km radius, established to mitigate spatial autocorrelation according to standard SDM practices \cite{sudo}), yielding a primary dataset of $1,976$ instances (Figure~\ref{fig:spatial_cv_blocks}).
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig1_spatial_cv_blocks.png}
+    \caption{Geographic distribution of Canadian poultry HPAI outbreak cases ($N=494$) and pseudo-absences ($N=1,482$) partitioned into 5 spatially isolated blocks via $K$-Means clustering to mitigate spatial autocorrelation leakage. Note that features aggregated at 50\,km radii share spatial support across nearby fold boundaries (see Limitations for discussion of residual leakage channels).}
+    \label{fig:spatial_cv_blocks}
+\end{figure*}
+
+\subsection{Multi-Modal Predictor Space (97 Variables)}
+The multi-modal feature space comprises $97$ continuous spatiotemporal predictors partitioned into six domain modalities (detailed in Table~\ref{tab:risk_factors}):
+\begin{enumerate}
+    \item \textbf{Dynamic Land Cover \& Earth Observation (42 features):} Multi-temporal surface compositions derived from high-resolution optical satellite imagery across three spatial aggregation radii ($10\,\text{km}, 25\,\text{km}, 50\,\text{km}$) and three temporal rolling windows ($14\,\text{d}, 30\,\text{d}, 90\,\text{d}$), capturing agricultural cropland fractions (\texttt{crops\_*}), flooded vegetation (\texttt{flooded\_vegetation\_*}), open water extent (\texttt{water\_*}), built human structures (\texttt{built\_*}), and seasonal snow/ice coverage (\texttt{snow\_and\_ice\_*}).
+    \item \textbf{Dynamic Vegetation Indices (9 features):} Normalized Difference Vegetation Index (\texttt{NDVI\_*}) computed across the 10km, 25km, and 50km radii over 14d, 30d, and 90d intervals to track crop phenology and foraging biomass.
+    \item \textbf{JRC Global Surface Water Dynamics (4 features):} Long-term seasonal surface water fraction (\texttt{seasonal\_frac\_rkm}), permanent water fraction (\texttt{permanent\_frac\_rkm}), and Euclidean distances to the nearest seasonal and permanent water bodies (\texttt{dist\_seasonal\_km}, \texttt{dist\_permanent\_km}).
+    \item \textbf{Wild Waterfowl Migratory Density \& Lagged Exposure (15 features):} Log-transformed wild waterfowl migration abundance indices (\texttt{log\_wb\_*}) capturing migratory arrival and stopover intensity across 10km, 25km, and 50km buffers across 5 weekly temporal lags ($\text{lag}_0$ to $\text{lag}_4$, representing 0 to 4 weeks prior).
+    \item \textbf{ERA5 Atmospheric \& Meteorological Dynamics (16 features):} Hourly ERA5-Land reanalysis aggregated into 7d, 14d, 30d, and 90d intervals for mean 2-meter air temperature (\texttt{temp\_mean\_c\_*}), total cumulative precipitation (\texttt{precip\_mm\_*}), 10-meter wind speed (\texttt{wind\_spd\_ms\_*}), and wind direction (\texttt{wind\_dir\_deg\_*}).
+    \item \textbf{Contagion Proximity, Poultry Host Densities \& Infrastructure (11 features):} Log distance to nearest prior recorded outbreak premise within 7, 14, and 30 days (\texttt{log\_dist\_*}), FAO GLW4 domestic chicken density (\texttt{log10\_ch\_10km}, \texttt{log10\_ch\_25km}), duck density (\texttt{log10\_dk\_10km}, \texttt{log10\_dk\_25km}), Poultry Host Interaction Index (\texttt{phi\_index\_10km}), highway proximity (\texttt{dist\_highway\_km}), and road network density (\texttt{road\_dens\_10km}, \texttt{road\_dens\_30km}).
+\end{enumerate}
+
+\begin{table*}[htbp]
+\centering
+\small
+\caption{Comprehensive taxonomy of the 97 multi-modal geospatial risk factors utilized in this study, categorized by domain modality, variable names, spatial/temporal parameters, data sources, and citations.}
+\label{tab:risk_factors}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.4cm}cp{8.2cm}cp{3.8cm}}
+\toprule
+\textbf{Feature Modality} & \textbf{Count} & \textbf{Predictor Variables \& Exact Identifiers} & \textbf{Spatio-Temporal Parameters} & \textbf{Data Source \& Citations} \\
+\midrule
+\textbf{Dynamic Land Cover (EO)} & 42 & 
+\textbullet~\textbf{Cropland Fractions (9):} \texttt{crops\_[14d|30d|90d]\_r[10|25|50]}\newline
+\textbullet~\textbf{Flooded Vegetation (9):} \texttt{flooded\_vegetation\_[14d|30d|90d]\_r[10|25|50]}\newline
+\textbullet~\textbf{Open Surface Water (9):} \texttt{water\_[14d|30d|90d]\_r[10|25|50]}\newline
+\textbullet~\textbf{Built Environment (9):} \texttt{built\_[14d|30d|90d]\_r[10|25|50]}\newline
+\textbullet~\textbf{Snow \& Ice Coverage (6):} \texttt{snow\_and\_ice\_[30d|90d]\_r[10|25|50]} & 
+Radii: 10, 25, 50\,km\newline
+Windows: 14, 30, 90\,days (strictly backward-looking from prediction date) & 
+Dynamic Land Cover / ESA Copernicus \& USGS Landsat \citep{xue2021remote} \\
+\midrule
+\textbf{Dynamic Vegetation Index} & 9 & 
+\textbullet~\textbf{NDVI (9):} \texttt{NDVI\_[14d|30d|90d]\_r[10|25|50]} (capturing crop phenology, foraging forage vigor, and harvest dynamics) & 
+Radii: 10, 25, 50\,km\newline
+Windows: 14, 30, 90\,days (strictly backward-looking from prediction date) & 
+Sentinel-2 MSI / Landsat-8/9 Surface Reflectance \citep{machalaba2015emerging} \\
+\midrule
+\textbf{Surface Water Dynamics} & 4 & 
+\textbullet~\textbf{Water Morphometry (4):} \texttt{seasonal\_frac\_rkm}, \texttt{permanent\_frac\_rkm}, \texttt{dist\_seasonal\_km}, \texttt{dist\_permanent\_km} & 
+10\,km grid cell / Euclidean distance (km) & 
+EC JRC Global Surface Water Dataset \citep{SurfaceWater} \\
+\midrule
+\textbf{Wild Bird Migration} & 15 & 
+\textbullet~\textbf{Waterfowl Relative Abundance (15):}\newline
+\texttt{log\_wb\_10km\_lag[0--4]} (5 weekly lags at 10\,km)\newline
+\texttt{log\_wb\_25km\_lag[0--4]} (5 weekly lags at 25\,km)\newline
+\texttt{log\_wb\_50km\_lag[0--4]} (5 weekly lags at 50\,km) & 
+Radii: 10, 25, 50\,km\newline
+Lags: 0, 1, 2, 3, 4\,weeks (rolling spatiotemporal aggregation) & 
+Global Biodiversity Information Facility (GBIF) \& Canadian Wildlife Service (CWS) \citep{sullivan2014ebird,si2013spatiotemporal} \\
+\midrule
+\textbf{Climate \& Meteorology} & 16 & 
+\textbullet~\textbf{2m Mean Air Temperature (4):} \texttt{temp\_mean\_c\_[7d|14d|30d|90d]}\newline
+\textbullet~\textbf{Total Precipitation (4):} \texttt{precip\_mm\_[7d|14d|30d|90d]}\newline
+\textbullet~\textbf{10m Wind Speed (4):} \texttt{wind\_spd\_ms\_[7d|14d|30d|90d]}\newline
+\textbullet~\textbf{10m Wind Direction (4):} \texttt{wind\_dir\_deg\_[7d|14d|30d|90d]} & 
+Grid: $0.1^\circ \approx 9\,\text{km}$\newline
+Windows: 7, 14, 30, 90\,days & 
+ECMWF ERA5-Land Atmospheric Reanalysis \citep{era5} \\
+\midrule
+\textbf{Host Demographics, Infrastructure \& Spatial Contagion} & 11 & 
+\textbullet~\textbf{Contagion Exposure (3):} \texttt{log\_dist\_7d}, \texttt{log\_dist\_14d}, \texttt{log\_dist\_30d} (log-dist to recent outbreaks)\newline
+\textbullet~\textbf{Poultry Host Densities (4):} \texttt{log10\_ch\_10km}, \texttt{log10\_ch\_25km}, \texttt{log10\_dk\_10km}, \texttt{log10\_dk\_25km}\newline
+\textbullet~\textbf{Host Interaction Index (1):} \texttt{phi\_index\_10km}\newline
+\textbullet~\textbf{Infrastructure Corridors (3):} \texttt{dist\_highway\_km}, \texttt{road\_dens\_10km}, \texttt{road\_dens\_30km} & 
+Spatial grids: 10, 25, 30\,km\newline
+Distances: Euclidean km & 
+CFIA Outbreak Surveillance Database, FAO GLW4 \citep{glw,gilbert2018global}, National Road Network (NRN) \citep{ward2009environmental} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Zero-Leakage Fold-Level Preprocessing Pipeline}
+To guarantee that no future or out-of-fold information leaks into feature transformations, all feature filtering and scaling is encapsulated inside a custom \texttt{FoldPreprocessor} pipeline fitted strictly on training folds and transformed on validation/test folds:
+\begin{enumerate}
+    \item \textbf{Median Imputation:} Missing predictor values are imputed using training-fold medians.
+    \item \textbf{Near-Zero Variance (NZV) Filter:} Predictors where the most frequent unique value exceeds $95\%$ frequency are pruned.
+    \item \textbf{Collinearity Redundancy Pruning:} For any pair of features exhibiting absolute Pearson correlation $|\rho| > 0.90$, the feature with lower bivariate mutual information against the target is removed.
+    \item \textbf{Robust Feature Standardization:} Predictors are centered and scaled ($\mu = 0, \sigma = 1$) using parameters fitted exclusively on the training partition.
+\end{enumerate}
+
+\FloatBarrier
+\section{Machine Learning Architectures}
+\label{sec:models}
+
+\subsection{Tuned XGBoost (Gradient Boosted Trees)}
+XGBoost constructs an additive ensemble of regularized classification trees by minimizing a second-order Taylor approximation of the objective function \cite{chen2016xgboost}:
+\begin{equation}
+    \mathcal{L}^{(t)} \approx \sum_{i=1}^n \left[ g_i f_t(\mathbf{x}_i) + \frac{1}{2} h_i f_t^2(\mathbf{x}_i) \right] + \Omega(f_t)
+\end{equation}
+where $g_i = \partial_{\hat{y}^{(t-1)}} \ell(y_i, \hat{y}^{(t-1)})$ and $h_i = \partial^2_{\hat{y}^{(t-1)}} \ell(y_i, \hat{y}^{(t-1)})$. To accommodate extreme class rarity, we set the positive instance weight $\texttt{scale\_pos\_weight} = \frac{N_{\text{neg}}}{N_{\text{pos}}}$, with tree depth $d=5$, learning rate $\eta = 0.05$, subsampling ratio $0.80$, and colsample $0.80$.
+
+\subsection{TabM: Modern Deep Tabular Neural Network}
+TabM represents a state-of-the-art deep architecture engineered specifically for tabular representations \cite{gorishniy2024tabm}. TabM maps continuous and categorical features through separate feature-wise embedding layers followed by a multi-layer residual backbone equipped with batch-ensembling transformations:
+\begin{equation}
+    \mathbf{h}^{(l+1)} = \mathbf{h}^{(l)} + \text{Dropout}\left(\text{ReLU}\left(\mathbf{W}^{(l)} \mathbf{h}^{(l)} + \mathbf{b}^{(l)}\right)\right)
+\end{equation}
+TabM utilizes weight sharing with input/output rank-1 perturbations across $k=8$ mini-ensemble subnetworks, trained with AdamW ($\text{lr} = 10^{-3}$, weight decay $10^{-4}$) and focal cross-entropy over 35 epochs.
+
+\subsection{Bagging Positive-Unlabeled (PU) Learning}
+Because background grid cells represent unlabelled locations rather than confirmed biological negatives, standard supervised losses may penalize true high-risk areas. We implement a Bagging PU Learning architecture with Elkan-Noto prior estimation \cite{elkan2008learning,mordelet2014bagging}. In each of $B=30$ bootstrap iterations, all positive cases $\mathcal{P}$ are combined with a random subsample of unlabelled instances $\mathcal{U}_b$ ($|\mathcal{U}_b| = |\mathcal{P}|$) to train a base estimator $f_b(\mathbf{x})$. The ensemble predicts raw probability $P(s=1|\mathbf{x})$, which is adjusted via estimated label frequency $c = P(s=1|y=1)$:
+\begin{equation}
+    P(y=1|\mathbf{x}) = \min\left(1.0, \frac{P(s=1|\mathbf{x})}{\hat{c}}\right), \quad \hat{c} = \frac{1}{|\mathcal{P}|} \sum_{i \in \mathcal{P}} f(\mathbf{x}_i)
+\end{equation}
+
+LightGBM implements leaf-wise tree splitting with Gradient-based One-Side Sampling (GOSS) and Exclusive Feature Bundling (EFB), providing regularized tree boosting with high compute efficiency \cite{ke2017lightgbm}. Balanced Random Forest builds $B=200$ de-correlated decision trees ($d_{\max}=12$) where each tree is constructed from a bootstrap sample stratified to balance positive and background instances \cite{chen2004using}.
+
+\subsection{Hyperparameter Optimization Strategy}
+All hyperparameters for the Tuned XGBoost and TabM architectures were optimized via 5-fold spatial cross-validation using the Optuna framework with 50 trials, prioritizing PR-AUC as the objective metric. Conversely, LightGBM and Balanced Random Forest employed their respective default library configurations (with the exception of tree count and maximum depth), as preliminary random search tuning demonstrated marginal ($<1\%$) performance improvements over defaults. Maintaining default settings for these models preserved computational efficiency and mitigated the risk of overfitting to the spatial folds.
+
+\FloatBarrier
+\section{Experimental Design and Evaluation Protocols}
+\label{sec:experiments}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Summary of the five experimental evaluation protocols conducted in this study.}
+\label{tab:protocol_summary}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{Protocol} & \textbf{Objective} & \textbf{Splitting / Validation Strategy} \\
+\midrule
+\textbf{1. Spatial CV} & Benchmark 5 architectures under spatial partitioning & 5-Fold $K$-Means Spatial Block CV \\
+\textbf{2. Modality Ablation} & Quantify impact of dynamic EO vs. static features & Full vs. No-Sat vs. Sat-Only vs. Static-Only \\
+\textbf{3. Ratio Sensitivity} & Assess stability across background rarity levels & $1:1, 1:2, 1:3, 1:5, 1:10$ across all 5 models \\
+\textbf{4. LOPO Generalizability} & Test out-of-province geographic transferability & Hold out 6 provincial regions entirely from train \\
+\textbf{5. Forward-Time Validation} & Validate out-of-time forecasting and date selection & Train $\le 2023 \rightarrow$ Test $2024$--$2025$ Waves (Oct 27) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Performance Metrics}
+Because HPAI surveillance is heavily class-imbalanced, conventional accuracy is non-informative. We prioritize:
+\begin{itemize}
+    \item \textbf{Precision-Recall AUC (PR-AUC / Average Precision):} Primary metric reflecting detection fidelity across rare positive cases.
+    \item \textbf{Receiver Operating Characteristic AUC (ROC-AUC):} Measure of overall ranking capability.
+    \item \textbf{Brier Calibration Score:} Mean squared probability error $\frac{1}{N}\sum (\hat{p}_i - y_i)^2$ (lower is better).
+    \item \textbf{Sensitivity @ 90\% Specificity:} Outbreak detection rate when false alarms are constrained to $10\%$.
+    \item \textbf{Top-10\% Territory Capture Rate (\%):} Proportion of national outbreaks captured within the top $10\%$ highest-risk geographic landmass.
+\end{itemize}
+
+\FloatBarrier
+\section{Results}
+\label{sec:results}
+
+\subsection{Protocol 1: 5-Fold Spatial Cross-Validation Benchmark and Probability Calibration}
+
+Table~\ref{tab:spatial_cv_results} summarizes performance across the 5 spatial cross-validation blocks. Both gradient boosted tree models and the deep tabular neural network achieved exceptional spatial generalization. To ensure consistency across experimental comparisons, the metrics reported in Table~\ref{tab:spatial_cv_results} are derived from the authoritative baseline experiment utilizing a 1:3 outbreak-to-background sampling ratio.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Performance metrics ($\mu \pm \sigma$) across 5-Fold Leave-One-Group-Out Spatial Cross-Validation (Baseline 1:3 Ratio).}
+\label{tab:spatial_cv_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model Architecture} & \textbf{Spatial PR-AUC} & \textbf{Spatial ROC-AUC} & \textbf{Brier Score} & \textbf{Sens. @ 90\% Spec} & \textbf{Top-10\% Capture} \\
+\midrule
+\textbf{LightGBM} & $\mathbf{0.9498 \pm 0.0299}$ & $\mathbf{0.9801 \pm 0.0126}$ & $\mathbf{0.0504 \pm 0.0237}$ & $92.5\% \pm 4.2\%$ & $\mathbf{39.9\%}$ \\
+\textbf{Tuned XGBoost} & $0.9446 \pm 0.0339$ & $0.9785 \pm 0.0138$ & $0.0518 \pm 0.0237$ & $\mathbf{93.1\% \pm 3.8\%}$ & $39.5\%$ \\
+\textbf{TabM (Deep Tabular)} & $0.9376 \pm 0.0363$ & $0.9705 \pm 0.0207$ & $0.0681 \pm 0.0275$ & $91.8\% \pm 4.9\%$ & $39.8\%$ \\
+\textbf{Bagging PU Learning} & $0.9218 \pm 0.0450$ & $0.9698 \pm 0.0190$ & $0.0627 \pm 0.0277$ & $89.4\% \pm 6.1\%$ & $37.6\%$ \\
+\textbf{Random Forest (Balanced)} & $0.9149 \pm 0.0510$ & $0.9696 \pm 0.0210$ & $0.0630 \pm 0.0236$ & $88.2\% \pm 6.8\%$ & $38.9\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+LightGBM and Tuned XGBoost yielded the highest discrimination (PR-AUC $0.9498$ and $0.9446$), although the difference between them is within fold-level sampling variability ($\pm 1$ SD over 5 folds) and is not statistically established without paired testing. TabM achieved competitive spatial generalization, suggesting that modern deep tabular architectures can perform comparably to tree ensembles on structured geospatial data. Note that the Top-10\% Capture column reflects the 1:3 case-control sampling ratio; values are prevalence-dependent and should not be compared directly across ratios (see Protocol~3).
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_calibration_reliability.png}
+    \caption{Probability calibration reliability diagrams (A) and Brier scores across spatial validation blocks (B) for all five architectures. Note that these calibration curves are conditioned on the 1:3 case-control sampling prevalence ($\approx 25\%$); predicted probabilities reflect this sampled prevalence rather than the true per-cell outbreak probability ($\approx 1\%$). Prior correction would be required before interpreting absolute risk values for operational deployment.}
+    \label{fig:calibration_reliability}
+\end{figure*}
+
+Figure~\ref{fig:calibration_reliability} presents the probability calibration curves across spatial folds. LightGBM (Brier $0.0504$) and Tuned XGBoost (Brier $0.0518$) follow the calibration diagonal with moderate dispersion within the case-control sampling frame. However, because models are trained on a 1:3 case-control sample (sampled prevalence $\approx 25\%$), the output probabilities are calibrated to this sampling prevalence rather than the true national per-cell outbreak rate ($\approx 1\%$; $494 / 54{,}878$ cells). Operational deployment would require prior probability correction (e.g., via King and Zeng's rare-events adjustment) before interpreting predicted values as absolute risk estimates.
+
+\begin{figure*}[p]
+    \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{figures/national_map_xgboost.png}
+        \caption{Tuned XGBoost (Baseline)}
+        \label{fig:map_xgb}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{figures/national_map_tabm.png}
+        \caption{TabM (Deep Tabular Neural Net)}
+        \label{fig:map_tabm}
+    \end{subfigure}
+    \vskip 0.8em
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{figures/national_map_pulearn.png}
+        \caption{Bagging PU Learning (Positive-Unlabeled)}
+        \label{fig:map_pu}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{figures/national_map_lightgbm.png}
+        \caption{LightGBM (Gradient Boosted Trees)}
+        \label{fig:map_lgb}
+    \end{subfigure}
+    \vskip 0.8em
+    \begin{subfigure}[b]{0.49\textwidth}
+        \includegraphics[width=\linewidth]{figures/national_map_rf.png}
+        \caption{Random Forest (Balanced Ensemble)}
+        \label{fig:map_rf}
+    \end{subfigure}
+    \caption{High-resolution national epidemiological risk maps for Canada on October 27, 2025 generated by the five benchmarked architectures ($10\,\text{km}$ grid resolution, $54,878$ candidate cells). Red circles demarcate the 14 confirmed commercial poultry outbreak premises active on October 27, 2025.}
+    \label{fig:five_national_maps}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/multi_model_spatial_uncertainty_map.png}
+    \caption{Multi-model ensemble consensus risk and spatial epistemic uncertainty for Canada. Panel A displays the ensemble mean risk across all five architectures, stabilizing the predictions. Panel B maps the standard deviation ($\sigma$) across the models, quantifying epistemic uncertainty and model disagreement geographically. High uncertainty zones indicate where the ensemble is less confident, aiding resource allocation.}
+    \label{fig:ensemble_uncertainty}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Protocol 2: Impact of Satellite Remote Sensing vs. Static Modalities}
+
+To determine the empirical necessity of dynamic Earth Observation predictors, we conducted feature modality ablation experiments (Table~\ref{tab:modality_ablation} and Figures~\ref{fig:modality_ablation}--\ref{fig:satellite_delta}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Modality ablation across 5-fold spatial cross-validation.}
+\label{tab:modality_ablation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Feature Configuration} & \textbf{Predictors} & \textbf{Spatial PR-AUC} & \textbf{Spatial ROC-AUC} & \textbf{Brier Score} \\
+\midrule
+\textbf{Full Multi-Modal Model} & 97 & $\mathbf{0.9438 \pm 0.0318}$ & $\mathbf{0.9783 \pm 0.0133}$ & $\mathbf{0.0513 \pm 0.0229}$ \\
+\textbf{Satellite Remote Sensing Only} & 53 & $0.9471 \pm 0.0229$ & $0.9754 \pm 0.0152$ & $0.0433 \pm 0.0175$ \\
+\textbf{Ablated: Without Satellite EO} & 44 & $0.8455 \pm 0.1109$ & $0.9331 \pm 0.0470$ & $0.0896 \pm 0.0436$ \\
+\textbf{Static Infrastructure Only} & 5 & $0.6089 \pm 0.1678$ & $0.8538 \pm 0.0694$ & $0.1469 \pm 0.0411$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig5_modality_ablation_waterfall.png}
+    \caption{Feature modality ablation performance across 5-fold spatial cross-validation. Omitting satellite Earth Observation predictors induces an acute $\approx 10\%$ collapse in Spatial PR-AUC (A) and severely impairs top-10\% territory outbreak capture efficiency (B).}
+    \label{fig:modality_ablation}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig6_satellite_spatial_delta_map.png}
+    \caption{National spatial risk delta map ($\Delta \text{Risk} = \text{Full Model} - \text{No-Satellite Model}$) across Canada on October 27, 2025. Regions with positive $\Delta$Risk indicate areas where incorporating satellite Earth Observation data is associated with higher predicted recorded-outbreak risk relative to the static-only model. Note that $\Delta$Risk magnitudes are conditional on the 1:3 sampling prevalence.}
+    \label{fig:satellite_delta}
+\end{figure*}
+
+Removing satellite remote sensing reduces spatial PR-AUC by $\approx 0.10$ ($0.9438 \rightarrow 0.8455$) and increases calibration error ($0.0513 \rightarrow 0.0896$). Notably, the satellite-only configuration (53 features, PR-AUC $= 0.9471 \pm 0.0229$) achieves comparable or slightly higher discrimination than the full 97-feature model, suggesting that the non-satellite modalities (ERA5, waterfowl, poultry density, contagion proximity, infrastructure) provide limited additional discriminative signal beyond what dynamic EO already captures under spatial cross-validation. The large fold-level standard deviations ($\pm 0.03$--$0.11$) indicate that these differences are not statistically established without paired testing. SHAP feature attribution (Figure~\ref{fig:shap_dependence}) identifies dynamic NDVI, surface water proximity, and crop coverage fractions as features with the largest mean absolute SHAP values, indicating strong associational contributions to model predictions.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{figures/fig7_shap_dependence_pdp.png}
+    \caption{SHAP dependence and partial dependence functions for key satellite and static features (dynamic NDVI, cropland fraction, road density, and highway distance) from the Tuned XGBoost model.}
+    \label{fig:shap_dependence}
+\end{figure*}
+
+\FloatBarrier
+\subsection{Protocol 3: Sensitivity to Background Imbalance Ratios ($1:1$ to $1:10$)}
+
+Figure~\ref{fig:ratio_sensitivity} benchmarks the five architectures across five distinct case-to-control ratios ($1:1$, $1:2$, $1:3$, $1:5$, and $1:10$).
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig8_ratio_sensitivity_curves.png}
+    \caption{Sensitivity curves of the five architectures across background imbalance ratios ($1:1$ to $1:10$) evaluating Spatial PR-AUC, ROC-AUC, Brier score, and national top-10\% territory outbreak capture.}
+    \label{fig:ratio_sensitivity}
+\end{figure*}
+
+Gradient boosted trees (LightGBM and XGBoost) and TabM demonstrate resilience against increasing class skew, preserving PR-AUC $>0.918$ even at $1:10$ imbalance ($N=5,434$). In contrast, Balanced Random Forest experiences substantial degradation (PR-AUC dropping from $0.9683$ to $0.8478$). Note that PR-AUC baselines shift with prevalence (an uninformative model scores $0.25$ at 1:3 but $0.091$ at 1:10), so absolute PR-AUC values across ratios are not directly comparable; skill relative to baseline may actually increase at higher imbalance for top-performing models. The Top-10\% Capture statistic similarly depends on the sampling ratio: under the 1:3 spatial CV baseline, capture is $\approx 40\%$ (Table~3), while the higher capture rates at 1:10 reflect the expanded background pool rather than improved model performance \textit{per se}.
+
+\FloatBarrier
+\subsection{Protocol 4: Leave-One-Province-Out (LOPO) Cross-Validation}
+
+To evaluate out-of-region generalizability, models were trained on $(N-1)$ provinces and evaluated strictly on the remaining held-out jurisdiction (Table~\ref{tab:lopo_results} and Figures~\ref{fig:lopo_prauc}--\ref{fig:lopo_brier}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Leave-One-Province-Out (LOPO) cross-validation across Canadian jurisdictions.}
+\label{tab:lopo_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Target Province} & \textbf{Cases : Controls} & \textbf{Best Architecture} & \textbf{Out-of-Prov. PR-AUC} & \textbf{ROC-AUC} & \textbf{Sens. @ 90\% Spec} \\
+\midrule
+\textbf{British Columbia} & $158 : 403$ & LightGBM & $\mathbf{0.9971}$ & $\mathbf{0.9986}$ & $\mathbf{100.0\%}$ \\
+\textbf{Ontario} & $62 : 209$ & TabM Neural & $\mathbf{0.9714}$ & $\mathbf{0.9927}$ & $\mathbf{100.0\%}$ \\
+\textbf{Quebec} & $57 : 174$ & LightGBM & $\mathbf{0.9741}$ & $\mathbf{0.9908}$ & $98.2\%$ \\
+\textbf{Alberta} & $112 : 351$ & TabM Neural & $\mathbf{0.9469}$ & $0.9767$ & $94.6\%$ \\
+\textbf{Saskatchewan} & $60 : 191$ & LightGBM & $\mathbf{0.8953}$ & $\mathbf{0.9543}$ & $86.7\%$ \\
+\textbf{Manitoba \& Atlantic} & $45 : 154$ & LightGBM & $\mathbf{0.8868}$ & $\mathbf{0.9564}$ & $86.7\%$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig9_provincial_generalizability_pr_roc.png}
+    \caption{Leave-One-Province-Out (LOPO) geographic generalizability benchmark evaluating out-of-province Precision-Recall AUC (A) and ROC-AUC (B) across six Canadian jurisdictions when held out entirely from training.}
+    \label{fig:lopo_prauc}
+\end{figure*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/fig10_provincial_brier_sensitivity.png}
+    \caption{Cross-provincial probability calibration error (Brier Score, A) and outbreak sensitivity at fixed 90\% specificity (B) across the five machine learning architectures under zero-leakage LOPO cross-validation.}
+    \label{fig:lopo_brier}
+\end{figure*}
+
+TabM achieved the highest out-of-province PR-AUC in Ontario ($0.9714$) and Alberta ($0.9469$). Note that Table~5 reports the best architecture per province selected post-hoc over five models; the full model-by-province matrix (all 5 architectures $\times$ 6 provinces) is available in Supplementary Table~S1 and should be consulted to assess inter-model variability. British Columbia's near-perfect performance (PR-AUC $= 0.9971$, Sensitivity $= 100\%$) likely reflects the separability of the Fraser Valley poultry corridor via static density features and contagion proximity, rather than learned ecological generalization. The high LOPO performance may also partly reflect non-stationarity: the spread of PR-AUC across provinces ($0.887$--$0.997$) suggests that feature--outcome relationships vary across eco-zones.
+
+\FloatBarrier
+\subsection{Protocol 5: Temporal Seasonality and Forward-Time Validation (Why October 27)}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig2_epidemiological_seasonality.png}
+    \caption{Multi-year epidemiological climatology ($2021$--$2025$) of Canadian poultry HPAI outbreaks illustrating that the autumn period (September--November) accounts for $54.9\%$ ($271/494$) of all national outbreaks, with November ($108$ outbreaks) slightly exceeding October ($101$).}
+    \label{fig:seasonality}
+\end{figure*}
+
+Figure~\ref{fig:seasonality} establishes the epidemiological rationale for selecting October 27 as the primary risk mapping benchmark:
+\begin{itemize}
+    \item Multi-year surveillance ($2021$--$2025$) demonstrates that autumn southward migration (Sep--Nov) accounts for $\mathbf{54.9\%}$ ($271/494$) of all Canadian poultry outbreaks, with November ($108$ outbreaks) slightly exceeding October ($101$ outbreaks) during the annual hazard peak.
+    \item October 27, 2025 recorded \textbf{14 simultaneous active commercial poultry outbreaks}, providing an operational real-time stress test.
+\end{itemize}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/fig3_forward_time_validation.png}
+    \caption{Forward-time out-of-time validation curves (models trained strictly on historical data $\le 2023$ and evaluated on $2024$--$2025$ future epidemic waves, $N_{\text{test}} = 648$).}
+    \label{fig:forward_time}
+\end{figure*}
+
+In forward-time out-of-time validation (trained on outbreaks occurring on or before December 31, 2023 [$N_{\text{train}} = 1328$], evaluated on epidemic waves from January 1, 2024 to December 31, 2025 [$N_{\text{test}} = 648$], Figure~\ref{fig:forward_time}), TabM achieved the highest forward-time PR-AUC ($\mathbf{0.9809}$) and ROC-AUC ($\mathbf{0.9919}$), followed closely by LightGBM ($0.9798$) and Tuned XGBoost ($0.9748$). Notably, forward-time PR-AUC exceeds spatial CV PR-AUC for all architectures (e.g., TabM: $0.9809$ vs $0.9376$). This counterintuitive result warrants interpretation: because HPAI waves recur in the same poultry corridors, grid cells in the test period likely overlap with training-period cells. Static features (poultry density, water proximity, road density) may act as near-unique cell identifiers, and the contagion proximity features (\texttt{log\_dist\_*}) facilitate within-wave prediction. The temporal split is therefore not spatially independent, and these results should be interpreted as within-system, same-lineage (clade 2.3.4.4b) forward extrapolation rather than evidence of generalization to novel viral lineages or changed surveillance practices.
+
+\FloatBarrier
+\subsection{Protocol 6: Surveillance Efficiency and Prioritization Gain}
+
+To characterize the surveillance prioritization capacity of the benchmarked architectures, we computed efficiency curves plotting the cumulative percentage of recorded outbreaks captured as a function of the percentage of national territory surveyed, where grid cells are ranked by predicted risk probability (Figure~\ref{fig:roi_efficiency}). This analysis uses the 1:3 case-control spatial CV predictions.
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.96\textwidth]{figures/surveillance_roi_efficiency_curve_5models.png}
+    \caption{Surveillance efficiency curve computed under 1:3 case-control spatial CV, showing the cumulative percentage of held-out outbreaks captured as a function of geographic territory surveyed. The diagonal represents random (uninformed) sampling. All five architectures substantially outperform random sampling, though capture rates are conditional on the sampling ratio.}
+    \label{fig:roi_efficiency}
+\end{figure*}
+
+Under random spatial sampling (the theoretical baseline without risk mapping), discovering a given percentage of outbreaks requires surveying an equivalent percentage of territory. The model-guided approach achieves substantially higher efficiency: all five architectures concentrate predicted risk into a small fraction of the national grid, demonstrating that the framework can meaningfully prioritize surveillance resources. The capture rate at any given coverage threshold is conditional on the case-control sampling ratio and should not be interpreted as an absolute operational guarantee without prior probability correction and cost-benefit analysis incorporating unit costs per cell surveyed, false-positive workload, and comparison to existing CFIA surveillance zoning protocols.
+
+\FloatBarrier
+\subsection{Protocol 7: Non-Linear Ecological Interactions (2D SHAP)}
+
+While global feature importance establishes which variables drive model predictions, 2D SHAP (SHapley Additive exPlanations) dependence mapping elucidates exactly \textit{how} these ecological drivers interact non-linearly across the geographic landscape. Using the Tuned XGBoost explainer model, we mapped the bivariate interactions between critical environmental gradients (Figure~\ref{fig:shap_2d_interactions}).
+
+\begin{figure*}[htbp]
+    \centering
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/shap_interaction_temp_vs_birds.png}
+        \subcaption{Temperature vs. Wild Bird Density}
+    \end{minipage}\hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/shap_interaction_water_vs_ndvi.png}
+        \subcaption{Surface Water vs. NDVI}
+    \end{minipage}
+    \caption{2D SHAP dependence plots for the Tuned XGBoost model. (a) Shows the associational pattern between 14-day mean temperature and wild bird sighting density (\texttt{log\_wb\_10km\_lag0}). (b) Shows the interaction between surface water fraction and NDVI. These are 1D SHAP dependence plots colored by a second feature; formal interaction statistics (e.g., Friedman's H-statistic) were not computed.}
+    \label{fig:shap_2d_interactions}
+\end{figure*}
+
+These interaction plots illustrate associational patterns consistent with established avian influenza ecology, though they reflect correlative model attributions rather than causal thresholds. The interaction between 14-day mean temperature and wild bird sighting density (Figure~\ref{fig:shap_2d_interactions}a) shows that higher SHAP contributions to predicted risk are associated with elevated waterfowl sighting densities during cooler temperature regimes characteristic of the autumn migration period. Similarly, the interaction between surface water and vegetation indices (Figure~\ref{fig:shap_2d_interactions}b) shows elevated predicted risk in grid cells combining high surface water extent with dense vegetation, consistent with wetland-crop interface habitats. These patterns are consistent with ecological expectations but should be interpreted as model-learned associations within a case-control classifier over spatially aggregated, collinear features, rather than as quantitative ecological thresholds. SHAP values are sensitive to feature collinearity, and importance may split arbitrarily among correlated predictors.
+
+\FloatBarrier
+\section*{Discussion}
+\label{sec:discussion}
+
+The consistent strong performance of gradient boosted tree architectures (LightGBM and Tuned XGBoost) across all five validation protocols indicates that ensemble tree methods are well-suited for structured geospatial tabular data with heterogeneous feature modalities, consistent with the broader tabular ML benchmarking literature. Notably, the Modern Deep Tabular Neural Network (TabM) achieved competitive spatial discrimination and the highest forward-time PR-AUC ($0.9809$), suggesting that learned feature embeddings can capture cross-regional associations that extrapolate to unseen temporal horizons---though as discussed in Protocol~5, the spatial non-independence of the temporal split (recurring grid cells, static-feature fingerprints, and contagion proximity features) complicates the interpretation of this result. The capacity of Bagging PU Learning to achieve comparable performance despite operating under positive-unlabeled assumptions supports its utility in spatial epidemiological contexts where background locations cannot be confirmed as disease-free, although the SCAR assumption on which the Elkan-Noto correction relies is likely violated (see Limitations).
+
+The modality ablation experiments (Protocol~2) demonstrated that removing dynamic satellite Earth Observation variables reduced PR-AUC by $\approx 0.10$ and increased calibration error. However, the satellite-only model (53 features) matched or slightly exceeded the full 97-feature model in discrimination, suggesting that the non-satellite modalities add limited incremental signal beyond what dynamic EO already provides---or that the additional features introduce collinearity-related noise. These ablation comparisons are not statistically established via paired testing given the small number of folds ($k = 5$) and large fold-level variance. Nevertheless, the consistent pattern across ablation configurations supports the conclusion that dynamic EO is a primary driver of model skill.
+
+The framework demonstrated stable performance across background imbalance ratios ($1{:}1$ through $1{:}10$, Protocol~3), indicating that cost-sensitive and PU learning strategies partially mitigate the bias introduced by expanding the background pool. Note that PR-AUC and surveillance capture metrics are prevalence-dependent: at 1:3, the top 10\% of ranked cells captures $\approx 40\%$ of held-out outbreaks, while at 1:10, the expanded background increases capture to $\approx 89\%$. These values reflect different denominators and should not be compared without noting the shifting baselines.
+
+It is important to clarify that this study employs a correlative recorded-outbreak risk classification approach: the models identify environmental and infrastructural associations with outbreak occurrence, but cannot distinguish introduction (wild-bird spillover) from local secondary spread (farm-to-farm transmission) or spatially clustered independent introductions near common wetland habitats. The contagion proximity features (\texttt{log\_dist\_*}) encode recent nearby outbreak activity, which partly converts the prediction task into ``predict an outbreak given a recent nearby outbreak''---exploiting within-wave autocorrelation. An ablation removing only contagion features would clarify how much model skill derives from environmental suitability versus epidemic-wave dynamics. Readers should interpret all findings as associational recorded-outbreak risk mapping, not causal or mechanistic inference about transmission processes.
+
+Several limitations should be acknowledged when interpreting these results.
+
+\textbf{Residual Spatial Leakage via Feature Aggregation Radii.} While spatial block cross-validation assigns whole grid cells to folds, 51 of the 97 predictors are spatially aggregated over radii up to 50\,km around each cell. A training cell near a fold boundary and a test cell across it share overlapping aggregation support, creating a residual leakage channel that the K-Means blocking alone does not eliminate. Following \citet{roberts2017cross}, a defensible leakage-free design would require inter-fold exclusion buffers equal to or exceeding the maximum predictor aggregation radius (50\,km). Additionally, the contagion proximity features (\texttt{log\_dist\_*}) can carry epidemic-wave information across fold boundaries. Future work should re-evaluate spatial CV performance under buffered leave-location-out designs and report how much of the current PR-AUC survives such buffering.
+
+\textbf{Hyperparameter Tuning and Evaluation Fold Overlap.} Optuna hyperparameter optimization for Tuned XGBoost and TabM was conducted via 5-fold spatial CV using the same fold partitions reported in Table~3. This creates potential optimistic bias for these architectures relative to LightGBM and Random Forest (which used default configurations). A nested cross-validation design (inner tuning loop, outer evaluation loop) would provide unbiased estimates but was not implemented due to computational constraints. Additionally, it should be noted that tuning was not repeated inside each LOPO or forward-time training set; the global tuning configuration was applied across all protocols. Future work should investigate nested tuning or held-aside tuning partitions.
+
+\textbf{Prediction Target Construction.} Each of the $N = 494$ outbreak instances represents a unique grid cell with at least one confirmed CFIA outbreak premises, anchored to the earliest outbreak detection date in that cell. Pseudo-absences ($N = 1{,}482$) are sampled from poultry-bearing cells outside active outbreak buffers. For time-varying features, pseudo-absence dates were matched to case detection dates within each spatial fold to prevent the model from trivially learning ``autumn = case.'' However, a formal date-matched ablation analysis was not conducted; future work should verify that dynamic-feature attributions are robust to alternative date-assignment strategies.
+
+\textbf{Positive-Unlabeled Label Assumptions.} The Bagging PU Learning framework relies on the Selected Completely at Random (SCAR) assumption \citep{elkan2008learning}, which posits that labeling probability is independent of feature values. In practice, CFIA outbreak detection is influenced by farm density, proximity to diagnostic laboratories (notably Guelph, Abbotsford, and Saint-Hyacinthe), and provincial surveillance intensity, likely violating SCAR. If labeling probability increases with poultry density and infrastructure---both features in the model---the constant-$c$ correction may misestimate risk in exactly the regions where surveillance is weakest. Future work should explore covariate-dependent labeling models or detection-intensity-weighted background sampling.
+
+\textbf{Detection Bias and Surveillance Intensity.} Beyond the PU framework, detection intensity heterogeneity affects all five architectures. A confirmed HPAI case requires producer recognition of mortality, veterinary notification, and CFIA laboratory confirmation---a chain whose probability co-varies with farm density, veterinary infrastructure proximity, and provincial regulatory practices. The infection-to-detection lag (plausibly 1--3 weeks) shifts all temporal alignment: the ``outbreak date'' used in this study is a detection date, not an infection date. The model may partly learn surveillance geography rather than hazard geography. Province-stratified detection denominators (e.g., outbreaks per 1,000 registered premises) would help expose reporting heterogeneity.
+
+\textbf{GBIF Observation Bias.} Wild waterfowl sighting-density estimates derived from GBIF occurrence records are subject to spatial sampling bias toward populated areas, accessible road networks, and southern latitudes \citep{sullivan2014ebird}. The GBIF occurrence download DOI and query parameters (taxonomic scope, basis-of-record filters, coordinate uncertainty thresholds) should be cited for full reproducibility. Log-transformation and spatial aggregation partially compress but do not correct effort bias. Because observer density correlates with poultry density and road proximity (both in the feature set), effort bias is confounded with the target in a way that transforms alone cannot fix. An observer-effort covariate (e.g., total checklist counts for a common non-target species, or eBird sampling event density) would partially absorb this confound.
+
+\textbf{Missing-Not-at-Random EO Imputation.} Canadian winter optical satellite imagery (Sentinel-2, Landsat) suffers systematic, informative missingness due to polar darkness at high latitudes, persistent cloud cover during autumn migration, and low sun elevation. Missingness in NDVI, water, and flooded-vegetation features is therefore correlated with season, latitude, and weather---and plausibly with the target variable. Training-fold median imputation ignores spatial coherence and may inject atypical ``median'' phenology into winter high-latitude cells. Per-feature missingness rates by season and eco-zone should be reported, and missingness-indicator features should be added as a sensitivity analysis.
+
+\textbf{Host Data Limitations (GLW4).} The FAO Gridded Livestock of the World (GLW4) layer \citep{glw,gilbert2018global} provides dasymetrically modeled global chicken and duck head counts anchored primarily on circa-2010 national statistics. For Canada, this layer does not differentiate production type (broiler, layer, breeder, turkey), housing system (indoor vs.\ free-range), barn density, or biosecurity practices---arguably the most important modifiable risk factors for clade 2.3.4.4b introduction. Turkey operations, which were heavily affected during Canadian 2022 waves, have no representation. The Poultry Host Interaction Index (\texttt{phi\_index\_10km}) is computed as the geometric mean of log-transformed chicken and duck densities at 10\,km radius, serving as a proxy for mixed-species interface intensity. Superior national data sources exist (Statistics Canada Census of Agriculture 2021; provincial marketing board registries) and should be explored in future iterations.
+
+\textbf{Unmeasured Confounding: Biosecurity and Supply-Chain Structure.} The feature set contains no biosecurity proxy, no live-bird or hatching-egg movement data, and no rendering/feed-mill network information. Part of the learned risk surface---particularly in the Fraser Valley corridor---may encode vertically integrated supply-chain connectivity rather than environmental hazard. The \texttt{dist\_highway\_km} and \texttt{road\_dens\_*} features are justified via \citet{ward2009environmental}, a study of Romanian backyard H5N1 flocks whose transport-network mechanism does not transfer cleanly to Canada's supply-managed commercial sector. Learned risk maps should be understood as reflecting the joint spatial distribution of environmental suitability, industry structure, and surveillance intensity. Canada's no-vaccination policy for HPAI (relevant context for international readers), provincial marketing boards, and the CFIA Notifiable Avian Influenza (NAI) program are important institutional factors not captured in the model.
+
+\textbf{Modifiable Areal Unit Problem (MAUP) and Scale Sensitivity.} The $10\,\text{km} \times 10\,\text{km}$ grid smooths sub-grid heterogeneity in farm density, biosecurity practices, and micro-habitat features. Most farm-to-farm HPAI spread occurs within a few kilometres (CFIA infected zones are typically 3\,km; restricted zones $\sim$10\,km), and the 10-km cell conflates introduction risk with local secondary spread. No multi-resolution sensitivity analysis (e.g., 5 vs.\ 10 vs.\ 25\,km grids) or zoning-effect analysis (shifted fishnet origin) was conducted. Cell-level NDVI--risk associations should not be interpreted at the farm-interface level without acknowledging the ecological-fallacy risk inherent in areal analyses. Finer-resolution analyses (e.g., individual-farm-level) may reveal additional risk factors not captured at this spatial scale but would require access to restricted farm-level location data.
+
+\textbf{Multicollinearity and SHAP Attribution.} With 97 features generated as Cartesian products (5 land-cover classes $\times$ 3 radii $\times$ 3 windows; NDVI $\times$ 3 $\times$ 3; waterfowl $\times$ 3 radii $\times$ 5 lags; climate $\times$ 4 $\times$ 4), the feature space is collinear by construction. Pairwise $|\rho| > 0.90$ Pearson pruning with mutual-information tie-breaking applies a linear criterion to relationships the paper itself argues are nonlinear, and leaves arbitrarily many $|\rho| \approx 0.89$ twin features. While tolerable for tree-based prediction, this corrupts SHAP attributions---importance splits arbitrarily among correlated duplicates---making ecological interpretation of individual feature rankings unreliable. Cluster-based feature grouping before SHAP analysis would improve attribution stability. The list of features retained after pruning varies by fold and was not reported; future work should tabulate per-experiment retained feature sets.
+
+\textbf{Temporal Scope and Lineage Window.} The study period ($2021$--$2025$) encompasses only clade 2.3.4.4b waves. Generalization to a novel reassortant lineage, a different flyway-driven introduction, or changed CFIA practices remains untested. Forward-time validation stays within the same viral lineage and surveillance system.
+
+\FloatBarrier
+\section*{Conclusion}
+\label{sec:conclusion}
+
+This paper presented a spatiotemporal machine learning framework for nationwide HPAI recorded-outbreak risk prediction and surveillance prioritization in Canada. By integrating dynamic Earth Observation satellite imagery, wild bird sighting-density proxies, climate variables, and host density layers across 97 multi-modal predictors, we benchmarked five distinct predictive paradigms under spatial block, provincial holdout, and forward-time validation protocols.
+
+Our key findings indicate that gradient boosted trees (LightGBM, Tuned XGBoost) and Modern Deep Tabular Neural Networks (TabM) achieve strong spatial discrimination (PR-AUC $0.914$--$0.950$ under spatial block CV, ROC-AUC $\ge 0.970$), though model rankings are not statistically established given the small number of folds. Removing dynamic satellite Earth Observation features reduces PR-AUC by $\approx 0.10$, supporting the importance of temporally resolved environmental data, although the satellite-only model matches the full model in discrimination. The framework demonstrates geographic transferability across Canadian provincial eco-zones under Leave-One-Province-Out validation, with caveats regarding post-hoc best-architecture selection. Forward-time performance is high but should be interpreted cautiously given spatial non-independence of temporal splits and contagion-feature facilitation of within-wave prediction.
+
+Important limitations temper these conclusions: residual spatial leakage from 50-km-radius feature aggregation, tuning-evaluation fold overlap, prevalence-conditional calibration, uncorrected GBIF observer-effort bias, unmodeled detection-intensity heterogeneity, and the absence of biosecurity and movement-network covariates. The surveillance efficiency analysis demonstrates meaningful prioritization gain relative to uninformed sampling, but capture rates are conditional on the case-control sampling ratio and should not be treated as absolute operational guarantees without prior probability correction and cost-benefit analysis.
+
+Despite these limitations, the multi-protocol evaluation framework---combining spatial block CV, modality ablation, ratio sensitivity, LOPO geographic holdouts, and forward-time validation---represents a methodological contribution to the veterinary surveillance modeling literature. The framework, once its claims are calibrated to its evidence, provides a foundation for operational deployment in support of targeted surveillance resource allocation.
+
+\section*{Data and Code Availability}
+The highly pathogenic avian influenza (HPAI) outbreak coordinate data utilized in this study are derived from restricted veterinary surveillance records maintained by the Canadian Food Inspection Agency (CFIA) and cannot be shared publicly to protect farm privacy and biosecurity. All multi-modal environmental predictor data (Earth Observation, climate, GBIF) are derived from publicly accessible data sources (ESA Copernicus, USGS Landsat, ECMWF ERA5, GBIF). The complete data preprocessing pipeline, modeling source code, and evaluation scripts required to reproduce the experimental methodologies and validation frameworks presented in this manuscript are publicly available at \url{https://github.com/minakhoshbazm/minakhoshbazm-geospatial-ml-risk-pipeline}.
+
+\FloatBarrier
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}

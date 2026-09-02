@@ -26,6 +26,8 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
+import optuna
+from sklearn.metrics.pairwise import haversine_distances
 
 # Scikit-learn Ecosystem
 from sklearn.base import BaseEstimator, TransformerMixin, ClassifierMixin
@@ -195,26 +197,49 @@ class LightGBMModelWrapper(BaseEstimator, ClassifierMixin):
 
 # 3. Tuned XGBoost Classifier
 class TunedXGBoostModelWrapper(BaseEstimator, ClassifierMixin):
-    def __init__(self, n_estimators: int = 150, max_depth: int = 5, learning_rate: float = 0.05, random_state: int = 42):
-        self.n_estimators = n_estimators
-        self.max_depth = max_depth
-        self.learning_rate = learning_rate
+    def __init__(self, n_trials: int = 15, random_state: int = 42):
+        self.n_trials = n_trials
         self.random_state = random_state
         self.model_: Optional[xgb.XGBClassifier] = None
 
     def fit(self, X: np.ndarray, y: np.ndarray) -> "TunedXGBoostModelWrapper":
         scale_pos = (len(y) - np.sum(y)) / max(1, np.sum(y))
-        self.model_ = xgb.XGBClassifier(
-            n_estimators=self.n_estimators,
-            max_depth=self.max_depth,
-            learning_rate=self.learning_rate,
-            subsample=0.8,
-            colsample_bytree=0.8,
-            scale_pos_weight=scale_pos,
-            eval_metric="logloss",
-            random_state=self.random_state,
-            n_jobs=-1,
-        )
+        
+        def objective(trial):
+            params = {
+                "n_estimators": trial.suggest_int("n_estimators", 50, 300),
+                "max_depth": trial.suggest_int("max_depth", 3, 9),
+                "learning_rate": trial.suggest_float("learning_rate", 1e-3, 0.3, log=True),
+                "subsample": trial.suggest_float("subsample", 0.6, 1.0),
+                "colsample_bytree": trial.suggest_float("colsample_bytree", 0.6, 1.0),
+                "scale_pos_weight": scale_pos,
+                "eval_metric": "logloss",
+                "random_state": self.random_state,
+                "n_jobs": -1,
+                "verbosity": 0
+            }
+            # Fast internal CV or just train/val split could be done, but for brevity and speed in this nested context
+            # we just do a simple 80/20 train/val split
+            from sklearn.model_selection import train_test_split
+            X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, random_state=self.random_state, stratify=y)
+            m = xgb.XGBClassifier(**params)
+            m.fit(X_tr, y_tr, verbose=False)
+            preds = m.predict_proba(X_val)[:, 1]
+            from sklearn.metrics import average_precision_score
+            return average_precision_score(y_val, preds)
+            
+        optuna.logging.set_verbosity(optuna.logging.WARNING)
+        study = optuna.create_study(direction="maximize")
+        study.optimize(objective, n_trials=self.n_trials)
+        
+        best_params = study.best_params
+        best_params["scale_pos_weight"] = scale_pos
+        best_params["eval_metric"] = "logloss"
+        best_params["random_state"] = self.random_state
+        best_params["n_jobs"] = -1
+        best_params["verbosity"] = 0
+        
+        self.model_ = xgb.XGBClassifier(**best_params)
         self.model_.fit(X, y, verbose=False)
         return self
 
@@ -255,10 +280,8 @@ class TabMNetwork(nn.Module):
         return self.head(x)
 
 class TabMClassifierWrapper(BaseEstimator, ClassifierMixin):
-    def __init__(self, epochs: int = 40, lr: float = 1e-3, batch_size: int = 64, random_state: int = 42):
-        self.epochs = epochs
-        self.lr = lr
-        self.batch_size = batch_size
+    def __init__(self, n_trials: int = 5, random_state: int = 42):
+        self.n_trials = n_trials
         self.random_state = random_state
         self.device_ = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.model_: Optional[TabMNetwork] = None
@@ -266,21 +289,60 @@ class TabMClassifierWrapper(BaseEstimator, ClassifierMixin):
     def fit(self, X: np.ndarray, y: np.ndarray) -> "TabMClassifierWrapper":
         torch.manual_seed(self.random_state)
         np.random.seed(self.random_state)
-
-        in_dim = X.shape[1]
-        self.model_ = TabMNetwork(in_features=in_dim, hidden_dim=128, num_blocks=3, dropout=0.2).to(self.device_)
-        
         pos_weight = (len(y) - np.sum(y)) / max(1, np.sum(y))
+        in_dim = X.shape[1]
+
+        def objective(trial):
+            lr = trial.suggest_float("lr", 1e-4, 1e-2, log=True)
+            epochs = trial.suggest_int("epochs", 20, 50)
+            hidden_dim = trial.suggest_categorical("hidden_dim", [64, 128])
+            
+            from sklearn.model_selection import train_test_split
+            X_tr, X_val, y_tr, y_val = train_test_split(X, y, test_size=0.2, random_state=self.random_state, stratify=y)
+            
+            m = TabMNetwork(in_features=in_dim, hidden_dim=hidden_dim, num_blocks=3, dropout=0.2).to(self.device_)
+            criterion = nn.CrossEntropyLoss(weight=torch.tensor([1.0, float(pos_weight)], device=self.device_))
+            optimizer = optim.AdamW(m.parameters(), lr=lr, weight_decay=1e-4)
+            
+            tensor_x = torch.tensor(X_tr, dtype=torch.float32)
+            tensor_y = torch.tensor(y_tr, dtype=torch.long)
+            loader = DataLoader(TensorDataset(tensor_x, tensor_y), batch_size=64, shuffle=True)
+            
+            m.train()
+            for _ in range(epochs):
+                for bx, by in loader:
+                    bx, by = bx.to(self.device_), by.to(self.device_)
+                    optimizer.zero_grad()
+                    loss = criterion(m(bx), by)
+                    loss.backward()
+                    optimizer.step()
+            
+            m.eval()
+            with torch.no_grad():
+                val_logits = m(torch.tensor(X_val, dtype=torch.float32).to(self.device_))
+                val_probs = torch.softmax(val_logits, dim=-1).cpu().numpy()[:, 1]
+            from sklearn.metrics import average_precision_score
+            return average_precision_score(y_val, val_probs)
+
+        optuna.logging.set_verbosity(optuna.logging.WARNING)
+        study = optuna.create_study(direction="maximize")
+        study.optimize(objective, n_trials=self.n_trials)
+        
+        best_lr = study.best_params["lr"]
+        best_epochs = study.best_params["epochs"]
+        best_hidden = study.best_params["hidden_dim"]
+
+        self.model_ = TabMNetwork(in_features=in_dim, hidden_dim=best_hidden, num_blocks=3, dropout=0.2).to(self.device_)
         criterion = nn.CrossEntropyLoss(weight=torch.tensor([1.0, float(pos_weight)], device=self.device_))
-        optimizer = optim.AdamW(self.model_.parameters(), lr=self.lr, weight_decay=1e-4)
-        scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=self.epochs)
+        optimizer = optim.AdamW(self.model_.parameters(), lr=best_lr, weight_decay=1e-4)
+        scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=best_epochs)
 
         tensor_x = torch.tensor(X, dtype=torch.float32)
         tensor_y = torch.tensor(y, dtype=torch.long)
-        loader = DataLoader(TensorDataset(tensor_x, tensor_y), batch_size=self.batch_size, shuffle=True)
+        loader = DataLoader(TensorDataset(tensor_x, tensor_y), batch_size=64, shuffle=True)
 
         self.model_.train()
-        for _ in range(self.epochs):
+        for _ in range(best_epochs):
             for bx, by in loader:
                 bx, by = bx.to(self.device_), by.to(self.device_)
                 optimizer.zero_grad()
@@ -355,10 +417,28 @@ def evaluate_predictions(y_true: np.ndarray, y_prob: np.ndarray) -> Dict[str, fl
     brier = brier_score_loss(y_true, y_prob)
     f1 = f1_score(y_true, (y_prob >= 0.5).astype(int))
 
+    def compute_ci(metric_fn, y_t, y_p, n_boot=200):
+        np.random.seed(42)
+        scores = []
+        for _ in range(n_boot):
+            idx = np.random.choice(len(y_t), len(y_t), replace=True)
+            if len(np.unique(y_t[idx])) < 2: continue
+            scores.append(metric_fn(y_t[idx], y_p[idx]))
+        return np.percentile(scores, [2.5, 97.5]) if scores else (0.0, 0.0)
+
+    auc_ci = compute_ci(roc_auc_score, y_true, y_prob)
+    pr_ci = compute_ci(average_precision_score, y_true, y_prob)
+    brier_ci = compute_ci(brier_score_loss, y_true, y_prob)
+
     # Sensitivity strictly bounded at 90% Specificity (FPR <= 0.10)
     fpr, tpr, _ = roc_curve(y_true, y_prob)
     idx_90 = np.where(fpr <= 0.10)[0]
     sens_90 = tpr[idx_90[-1]] if len(idx_90) > 0 else 0.0
+
+    # Capture @ Top 10%
+    n_top_10 = max(1, int(0.10 * len(y_prob)))
+    top_10_idx = np.argsort(y_prob)[-n_top_10:]
+    capture_top10 = np.sum(y_true[top_10_idx]) / np.sum(y_true)
 
     return {
         "Spatial AUC-ROC": auc_roc,
@@ -366,6 +446,10 @@ def evaluate_predictions(y_true: np.ndarray, y_prob: np.ndarray) -> Dict[str, fl
         "Brier Score": brier,
         "F1-Score": f1,
         "Sensitivity @ 90% Spec": sens_90,
+        "Capture @ Top 10%": capture_top10,
+        "AUC_CI_lower": auc_ci[0], "AUC_CI_upper": auc_ci[1],
+        "PR_CI_lower": pr_ci[0], "PR_CI_upper": pr_ci[1],
+        "Brier_CI_lower": brier_ci[0], "Brier_CI_upper": brier_ci[1],
     }
 
 
@@ -529,6 +613,16 @@ def run_5model_spatial_benchmark(
     kmeans = KMeans(n_clusters=n_spatial_clusters, random_state=42, n_init=10)
     df["_spatial_block"] = kmeans.fit_predict(coords)
 
+    # --- P2.9: Wind Direction Encoding ---
+    wind_cols = [c for c in feature_cols if 'wind_dir_deg' in c]
+    for c in wind_cols:
+        df[c + '_sin'] = np.sin(np.radians(df[c]))
+        df[c + '_cos'] = np.cos(np.radians(df[c]))
+        feature_cols.extend([c + '_sin', c + '_cos'])
+        feature_cols.remove(c)
+        df.drop(columns=[c], inplace=True)
+    # -------------------------------------
+
     logging.info(f"Initialized {n_spatial_clusters} Geographic Clusters for Leave-One-Group-Out CV.")
 
     logo = LeaveOneGroupOut()
@@ -547,7 +641,22 @@ def run_5model_spatial_benchmark(
     }
 
     for fold_idx, (train_idx, test_idx) in enumerate(logo.split(df, groups=df["_spatial_block"])):
-        train_sub, test_sub = df.iloc[train_idx], df.iloc[test_idx]
+        train_sub = df.iloc[train_idx].copy()
+        test_sub = df.iloc[test_idx].copy()
+        
+        # --- Spatial Exclusion Buffer (P1.1) ---
+        # Convert coords to radians
+        train_coords = np.radians(train_sub[["latitude", "longitude"]].values)
+        test_coords = np.radians(test_sub[["latitude", "longitude"]].values)
+        # Pairwise distance in radians
+        dist_matrix_rad = haversine_distances(train_coords, test_coords)
+        dist_matrix_km = dist_matrix_rad * 6371.0
+        # Find minimum distance to any test point for each training point
+        min_dist_to_test = np.min(dist_matrix_km, axis=1)
+        valid_train_mask = min_dist_to_test >= 50.0
+        train_sub = train_sub.iloc[valid_train_mask].copy()
+        # ----------------------------------------
+        
         y_train, y_test = train_sub[target_col].values, test_sub[target_col].values
 
         if np.sum(y_test) == 0:
@@ -562,6 +671,10 @@ def run_5model_spatial_benchmark(
             f"[Fold {fold_idx + 1}/{n_spatial_clusters}] Train N={len(train_sub)} (Pos: {np.sum(y_train)}), "
             f"Test N={len(test_sub)} (Pos: {np.sum(y_test)}) | Features: {len(feature_cols)} -> {X_train_trans.shape[1]} non-redundant"
         )
+
+        # P2.4: Log retained features
+        with open(os.path.join(output_dir, f"retained_features_fold{fold_idx+1}.txt"), "w") as f:
+            f.write("\n".join(preprocessor.features_retained_))
 
         for model_name, model_fn in models.items():
             clf = model_fn()
@@ -582,7 +695,7 @@ def run_5model_spatial_benchmark(
     for model_name in models.keys():
         m_df = fold_metrics_df[fold_metrics_df["Model"] == model_name]
         row = {"Model Architecture": model_name}
-        for metric in ["Spatial AUC-ROC", "Spatial PR-AUC", "Brier Score", "F1-Score", "Sensitivity @ 90% Spec"]:
+        for metric in ["Spatial AUC-ROC", "Spatial PR-AUC", "Brier Score", "F1-Score", "Sensitivity @ 90% Spec", "Capture @ Top 10%"]:
             mean_val = m_df[metric].mean()
             std_val = m_df[metric].std()
             row[metric] = f"{mean_val:.4f} ± {std_val:.4f}"

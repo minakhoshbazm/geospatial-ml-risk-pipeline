@@ -126,10 +126,13 @@ def evaluate_modality_ablation(df_train: pd.DataFrame, feature_subsets: Dict[str
             "Feature_Count": len(feat_cols),
             "Spatial_PR_AUC": np.mean(fold_praucs),
             "Spatial_PR_AUC_Std": np.std(fold_praucs),
+            "Spatial_PR_AUC_CI_95": 1.96 * np.std(fold_praucs) / np.sqrt(len(fold_praucs)),
             "Spatial_ROC_AUC": np.mean(fold_aucs),
             "Spatial_ROC_AUC_Std": np.std(fold_aucs),
+            "Spatial_ROC_AUC_CI_95": 1.96 * np.std(fold_aucs) / np.sqrt(len(fold_aucs)),
             "Brier_Score": np.mean(fold_briers),
             "Brier_Score_Std": np.std(fold_briers),
+            "Brier_Score_CI_95": 1.96 * np.std(fold_briers) / np.sqrt(len(fold_briers)),
             "F1_Score": np.mean(fold_f1s),
             "Outbreak_Capture_at_10pct": np.mean(fold_top10_captures) * 100
         })
@@ -500,7 +503,8 @@ def run_modality_analysis_pipeline():
         "Satellite EO Only": sat_feats,
         "Static Infrastructure Only": static_feats,
         "Host & Wild Bird Only": poultry_feats + wb_feats,
-        "Satellite + Static + Host (No Climate)": sat_feats + static_feats + poultry_feats + wb_feats
+        "Satellite + Static + Host (No Climate)": sat_feats + static_feats + poultry_feats + wb_feats,
+        "Full Model (No Contagion)": [f for f in all_features if f not in ['log_dist_7d', 'log_dist_14d', 'log_dist_30d']]
     }
 
     # K-Means Spatial Blocks

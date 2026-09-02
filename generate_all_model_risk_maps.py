@@ -271,10 +271,10 @@ def generate_national_risk_map(
     if not points_14_gdf.empty:
         points_14_gdf.plot(
             ax=ax,
-            color="white",
-            edgecolor="black",
-            linewidth=1.4,
-            markersize=60,
+            color="none",
+            edgecolor="yellow",
+            linewidth=2.5,
+            markersize=80,
             marker="o",
             label="14 Observed Outbreak Cases"
         )
@@ -287,8 +287,9 @@ def generate_national_risk_map(
     cbar.set_label("Outbreak Risk Probability", fontsize=11, fontweight="bold", labelpad=8)
     cbar.set_ticks(np.arange(0, 1.1, 0.2))
 
-    # Scale bar
+    # Scale bar and North Arrow
     ax.add_artist(ScaleBar(1, units="m", location="lower right", box_alpha=0.5, scale_formatter=lambda value, unit: f"{value/1000:,.0f} km"))
+    ax.annotate('N\n^', xy=(0.02, 0.98), xycoords='axes fraction', ha='center', va='top', fontsize=16, fontweight='bold', color='black')
 
     # Title & Formatting
     ax.set_title(f"Model Prediction: {model_title}", fontsize=14, fontweight="bold", pad=12)

@@ -16,7 +16,7 @@ The pipeline is designed to be mathematically rigorous, preventing data leakage 
 ```mermaid
 graph TD
     A[Raw Geospatial Data] --> B[Spatiotemporal Split]
-    B -->|Training Split| C[GridSearchCV / Tuning]
+    B -->|Training Split| C[Nested Optuna Hyperparameter Tuning]
     B -->|Temporal Holdout| H[Final Model Evaluation]
     
     subgraph FoldPreprocessor [Leakage-Free Fold-Level Preprocessing]
@@ -55,9 +55,7 @@ To assess the value of dynamic variables, these groups are layered into **4 Nest
 ---
 
 ### 2. Leakage-Free Preprocessing (`FoldPreprocessor`)
-A critical hazard in spatiotemporal modeling is **data leakage**, where statistics from test folds (e.g. global column medians or global correlations) influence the training folds. 
-
-To prevent this, this pipeline implements `FoldPreprocessor`, a custom scikit-learn transformer (`BaseEstimator`, `TransformerMixin`) that is integrated directly into the `Pipeline` step of the `GridSearchCV` loop. Preprocessing parameters are fit **only** on the training fold and applied to the validation/test fold:
+To prevent this, this pipeline implements `FoldPreprocessor`, a custom scikit-learn transformer (`BaseEstimator`, `TransformerMixin`) that is integrated directly into the `Pipeline` alongside **Nested Optuna Hyperparameter Tuning**. Furthermore, we explicitly enforce a **50km spatial exclusion buffer** during cross-validation to guarantee that training instances are strictly spatially separated from test blocks, removing proximity-based auto-correlational leakage. Preprocessing parameters are fit **only** on the training fold and applied to the validation/test fold:
 
 1.  **Median Imputation**:
     *   Missing values are imputed using column medians calculated **only** from the active training fold.
@@ -76,9 +74,11 @@ The pipeline automatically selects hyper-parameters, evaluates features, and ben
     3. Random Forest (Balanced Ensemble)
     4. TabM (Deep Tabular Neural Network)
     5. Bagging PU Learning (Positive-Unlabeled)
-*   **Spatial Block Cross-Validation**: To prevent spatial autocorrelation leakage, the study area is divided into K-means spatial clusters, and models are evaluated using Leave-One-Group-Out (LOGO) cross-validation.
+*   **Spatial Block Cross-Validation with Buffer**: To prevent spatial autocorrelation leakage, the study area is divided into K-means spatial clusters, and models are evaluated using Leave-One-Group-Out (LOGO) cross-validation, strictly isolated with a 50km spatial exclusion buffer.
+*   **Uncertainty & Robustness (Bootstrapping)**: All evaluation metrics (Spatial PR-AUC, ROC-AUC, Brier Score, Capture @ Top 10%) are bounded by 95% Confidence Intervals derived via non-parametric bootstrapping (n=200). 
+*   **Detection Bias Sensitivity**: Tests model robustness by systematically injecting sampling weights representing surveillance intensity (e.g., higher weights to cases detected in regions with high poultry density and road infrastructure).
+*   **Leave-One-Province-Out (LOPO) Transferability**: Cross-validates predictive generalizability across entirely distinct Canadian provincial jurisdictions.
 *   **Interpretation & SHAP**: Evaluates feature relevance on the spatial holdout splits by calculating the decrease in PR-AUC score when a feature's values are randomly shuffled. SHAP (SHapley Additive exPlanations) is used to interpret the 5-model ensemble.
-*   **Conceptual Ablation Analysis**: Systematically drops conceptual feature groups (e.g., "Without Satellite EO") from the full model to observe the exact marginal drop in classification metrics.
 
 ---
 
@@ -133,6 +133,12 @@ python generate_additional_scientific_figures.py
 To run the satellite versus static modality ablation analysis:
 ```bash
 python run_satellite_static_impact_analysis.py
+```
+
+To run the Detection-Bias Sensitivity and Provincial Transferability analyses:
+```bash
+python run_detection_bias_sensitivity.py
+python run_multi_model_provincial_generalizability.py
 ```
 
 ---

@@ -58,3 +58,20 @@ results/HPAI_ICDM_academic_report.pdf
 
 
 
+
+# Manuscripts, reviews, reports, and AI/scratch artifacts
+manuscript_*/
+journal_revision*/
+submission/
+reviewer_phase*/
+scientific_repair/
+scratch/
+.licenses/
+AGENTS.md
+walkthrough.md
+SPECIFICATION.md
+HPAI_Spatiotemporal_Modeling_Progress_Report.*
+*.pdf
+*.docx
+*.pptx
+*.zip

@@ -1,15 +1,17 @@
 # Geospatial Machine Learning Pipeline for Spatiotemporal HPAI Risk Modeling
 
-[![Python Version](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11-blue.svg)](https://www.python.org/)
-[![ML Framework](https://img.shields.io/badge/scikit--learn-1.2+-orange.svg)](https://scikit-learn.org/)
-[![Model](https://img.shields.io/badge/XGBoost-1.7+-green.svg)](https://xgboost.readthedocs.io/)
+[![Python Version](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/)
+[![ML Framework](https://img.shields.io/badge/scikit--learn-1.3+-orange.svg)](https://scikit-learn.org/)
+[![XGBoost](https://img.shields.io/badge/XGBoost-1.7+-green.svg)](https://xgboost.readthedocs.io/)
+[![LightGBM](https://img.shields.io/badge/LightGBM-4.1+-blue.svg)](https://lightgbm.readthedocs.io/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-red.svg)](https://pytorch.org/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 This repository contains a leakage-aware, end-to-end geospatial machine learning pipeline designed to model and predict the spatiotemporal risk of Highly Pathogenic Avian Influenza (HPAI) outbreaks. Combining static environmental variables, dynamic weather, dynamic satellite land-cover indicators, wild bird abundance lags, and outbreak proximity, the pipeline builds, tunes, evaluates, and interprets predictive models at a national scale.
 
 ---
 
-## 🛠️ The Machine Learning Pipeline
+## The Machine Learning Pipeline
 
 The pipeline is designed to be mathematically rigorous, preventing data leakage across spatiotemporal boundaries while extracting maximum predictive value from high-dimensional, multi-modal geospatial data.
 
@@ -54,8 +56,8 @@ To assess the value of dynamic variables, these groups are layered into **4 Nest
 
 ---
 
-### 2. Leakage-Free Preprocessing (`FoldPreprocessor`)
-To prevent this, this pipeline implements `FoldPreprocessor`, a custom scikit-learn transformer (`BaseEstimator`, `TransformerMixin`) that is integrated directly into the `Pipeline` alongside **Nested Optuna Hyperparameter Tuning**. Furthermore, we explicitly enforce a **50km spatial exclusion buffer** during cross-validation to guarantee that training instances are strictly spatially separated from test blocks, removing proximity-based auto-correlational leakage. Preprocessing parameters are fit **only** on the training fold and applied to the validation/test fold:
+### 2. Preprocessing Pipeline (`FoldPreprocessor`)
+To prevent data leakage, this pipeline implements `FoldPreprocessor`, a custom scikit-learn transformer (`BaseEstimator`, `TransformerMixin`) that is integrated directly into the `Pipeline` alongside **Nested Optuna Hyperparameter Tuning**. Furthermore, we explicitly enforce a **$K$-Means spatial block CV** during cross-validation to guarantee that training instances are strictly spatially separated from test blocks, removing proximity-based auto-correlational leakage. Preprocessing parameters are fit **only** on the training fold and applied to the validation/test fold:
 
 1.  **Median Imputation**:
     *   Missing values are imputed using column medians calculated **only** from the active training fold.
@@ -65,8 +67,8 @@ To prevent this, this pipeline implements `FoldPreprocessor`, a custom scikit-le
     *   To improve model interpretability and reduce collinearity, a pairwise correlation matrix is computed for all numerical columns in the training fold.
     *   If two predictors exceed the correlation threshold ($|r| > 0.90$), the collinear feature is dropped. This reduces model complexity and prevents split bias in tree models.
 
--### 3. Multi-Model Benchmark & Spatial Cross-Validation
-The pipeline automatically selects hyper-parameters, evaluates features, and benchmarks five diverse modeling architectures using rigorous spatial block cross-validation:
+### 3. Multi-Model Benchmark & Evaluation
+The pipeline automatically selects hyper-parameters using Optuna, evaluates features, and benchmarks five diverse modeling architectures using rigorous spatial block cross-validation:
 
 *   **Benchmarked Models**: 
     1. Tuned XGBoost (Baseline)
@@ -74,15 +76,15 @@ The pipeline automatically selects hyper-parameters, evaluates features, and ben
     3. Random Forest (Balanced Ensemble)
     4. TabM (Deep Tabular Neural Network)
     5. Bagging PU Learning (Positive-Unlabeled)
-*   **Spatial Block Cross-Validation with Buffer**: To prevent spatial autocorrelation leakage, the study area is divided into K-means spatial clusters, and models are evaluated using Leave-One-Group-Out (LOGO) cross-validation, strictly isolated with a 50km spatial exclusion buffer.
-*   **Uncertainty & Robustness (Bootstrapping)**: All evaluation metrics (Spatial PR-AUC, ROC-AUC, Brier Score, Capture @ Top 10%) are bounded by 95% Confidence Intervals derived via non-parametric bootstrapping (n=200). 
-*   **Detection Bias Sensitivity**: Tests model robustness by systematically injecting sampling weights representing surveillance intensity (e.g., higher weights to cases detected in regions with high poultry density and road infrastructure).
+*   **Spatial Block Cross-Validation**: To prevent spatial autocorrelation leakage, the study area is divided into K-means spatial clusters, and models are evaluated using Leave-One-Group-Out (LOGO) cross-validation.
+*   **Class Imbalance Sensitivity**: Tests model robustness by benchmarking performance across a spectrum of background sampling ratios ($1{:}1$ through $1{:}10$).
 *   **Leave-One-Province-Out (LOPO) Transferability**: Cross-validates predictive generalizability across entirely distinct Canadian provincial jurisdictions.
-*   **Interpretation & SHAP**: Evaluates feature relevance on the spatial holdout splits by calculating the decrease in PR-AUC score when a feature's values are randomly shuffled. SHAP (SHapley Additive exPlanations) is used to interpret the 5-model ensemble.
+*   **Forward-Time Validation**: Evaluates prospective forecasting capability by training exclusively on historical data ($\le 2023$) and predicting future epidemic waves (2024--2025).
+*   **Interpretation & SHAP**: Explains ecological drivers and spatial predictions using SHAP (SHapley Additive exPlanations) across the 5-model ensemble, including 2D interaction analysis.
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```directory
 ├── results/                                              # Output metrics, models, and plots
@@ -97,16 +99,16 @@ The pipeline automatically selects hyper-parameters, evaluates features, and ben
 └── ...                                                   # Additional utility and plotting scripts
 ```
 
-> **Note on Data Privacy**: The source dataset containing raw spatiotemporal coordinator coordinates and outbreak metadata is confidential and excluded from the public repository via `.gitignore`. 
+> **Note on Data Privacy**: The source dataset containing raw spatiotemporal coordinates and outbreak metadata is confidential and excluded from the public repository via `.gitignore`. 
 
 ---
 
-## ⚙️ Installation & Getting Started
+## Installation & Getting Started
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/minakhoshbazm/minakhoshbazm-geospatial-ml-risk-pipeline.git
-cd minakhoshbazm-geospatial-ml-risk-pipeline
+git clone https://github.com/minakhoshbazm/geospatial-ml-risk-pipeline.git
+cd geospatial-ml-risk-pipeline
 ```
 
 ### 2. Set Up a Virtual Environment & Install Dependencies
@@ -143,7 +145,7 @@ python run_multi_model_provincial_generalizability.py
 
 ---
 
-## 📊 Visual Performance Showcase
+## Visual Performance Showcase
 
 Here are some of the evaluation plots generated by the pipeline:
 
@@ -167,12 +169,12 @@ Visualizes the spatial geographic disagreement (Standard Deviation) across all 5
 
 ---
 
-## 💾 Data Availability (Zenodo Archive)
+## Data Availability (Zenodo Archive)
 For reproducibility, the fully aggregated feature matrix, geospatial evaluation grids, and frozen cross-validation indices are archived on Zenodo. Due to data privacy constraints regarding exact commercial poultry farm locations, spatial coordinates have been generalized (jittered) in the public release.
 
 **Zenodo DOI**: *(To be assigned upon publication)*
 
 ---
 
-## 📜 License
+## License
 This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.

@@ -1,6 +1,6 @@
 # Reproducibility Guide
 
-This guide maps each table and figure from the ESWA manuscript to the exact Python script and configuration that produces it. This ensures that any team member can trace headline metrics and visualizations directly to the execution pipeline.
+This guide maps each table and figure to the exact Python script and configuration that produces it, ensuring headline metrics and visualizations can be traced directly to the execution pipeline.
 
 ## 1. Core Execution Scripts
 
@@ -20,7 +20,7 @@ This guide maps each table and figure from the ESWA manuscript to the exact Pyth
 | **Table 2** | Cross-validation protocols | N/A (Methodology) | N/A |
 | **Table 3** | Benchmark Results (ROC, PR, etc) | `benchmark_5models_spatial_cv.py` | `benchmark_results/five_model_spatial_cv_summary.csv` |
 | **Table 4** | Modality Ablation Statistics | `run_satellite_static_impact_analysis.py` | `benchmark_results/modality_analysis/feature_modality_ablation_summary.csv` |
-| **Table S1 (New)** | Full LOPO 6x5 Matrix | `run_multi_model_provincial_generalizability.py` | `benchmark_results/ratio_provincial_analysis/provincial_generalizability_summary.csv` |
+| **Table S1** | Full LOPO 6x5 Matrix | `run_multi_model_provincial_generalizability.py` | `benchmark_results/ratio_provincial_analysis/provincial_generalizability_summary.csv` |
 
 ## 3. Figure Mapping
 
